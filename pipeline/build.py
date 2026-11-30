@@ -6,7 +6,7 @@ Si una diócesis falla o devuelve mucho menos que la vez anterior, se conserva s
 Los nombres de las fuentes se pueden limitar con:  python build.py cadiz sevilla"""
 import json, os, re, sys, datetime, importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import geocode
+import geocode, manual
 from misas_lib import season_empty
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -151,6 +151,7 @@ def main(solo=None):
     return 1 if (problemas and not idx) else 0
 
 def escribir_shard(id_, lista):
+    manual.aplica(lista)
     os.makedirs(DATA, exist_ok=True)
     open(os.path.join(DATA, id_ + '.js'), 'w', encoding='utf8').write(
         "(window.CAMPANA_DATA=window.CAMPANA_DATA||{})[%s]=%s;\n" % (json.dumps(id_), json.dumps(lista, ensure_ascii=False, separators=(',', ':'))))

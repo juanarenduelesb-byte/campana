@@ -1,0 +1,12 @@
+{
+  "_ayuda": "Horarios comunicados directamente a Hoy hay misa. Clave = id de la iglesia en site/data. Los campos sustituyen a los de la fuente en cada actualización.",
+  "on13372436848": {
+    "nota": "Iglesia de Peregrinos (Schoenstatt), Pozuelo de Alarcón",
+    "localidad": "Pozuelo de Alarcón",
+    "h": {"inv": {"lab": [[], [], [], [], []], "visp": [], "fest": ["11:30", "13:00"]},
+          "ver": {"lab": [[], [], [], [], []], "visp": [], "fest": ["11:30", "13:00"]}},
+    "obs": "Los días 18 de cada mes, Misa de Alianza a las 20:00.",
+    "interpretado": true,
+    "manual": "2026-11-30"
+  }
+}
