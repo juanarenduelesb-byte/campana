@@ -4,6 +4,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const nf=new Intl.NumberFormat('es-ES');
+let USR=null, EDIT=null; // horarios aportados por usuarios (/api/cambios) y ficha en edición
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const pad=n=>String(n).padStart(2,'0');
 
@@ -27,7 +28,7 @@ const BASEPL=[['Sotogrande',36.2825,-5.2945],['Gibraltar',36.1408,-5.3536],['Alg
 function misasOrg(c){return 'https://misas.org/buscar/misas/'+encodeURIComponent((c.localidad||c.nombre).toLowerCase())}
 function enrich(c){
   const addr=[c.calle&&(c.calle+(c.num?', '+c.num:'')),c.cp,c.localidad].filter(Boolean).join(', ');
-  return {...c,i:C.length,addr,en:(c.idiomas||[]).includes('en'),k:norm(c.nombre+' '+c.localidad)};
+  return applyUsr({...c,i:C.length,addr,en:(c.idiomas||[]).includes('en'),k:norm(c.nombre+' '+c.localidad)});
 }
 function rebuildPlaces(){
   const PL={};
@@ -126,6 +127,7 @@ const ROWS=[]; // iglesias visibles, ordenadas
 
 // ---------- iconos ----------
 const ICON={
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
   bell:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6a1.4 1.4 0 0 1 1.4 1.4v.45A6.2 6.2 0 0 1 18.2 10.5v3.2l1.75 2.5a1 1 0 0 1-.82 1.58H4.87a1 1 0 0 1-.82-1.58l1.75-2.5v-3.2a6.2 6.2 0 0 1 4.8-6.05V4A1.4 1.4 0 0 1 12 2.6z"/><path d="M9.4 19h5.2a2.6 2.6 0 0 1-5.2 0z"/></svg>',
   go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 21 3l-8.5 18-2-7.5z"/></svg>',
   tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>',
@@ -297,10 +299,83 @@ document.addEventListener('click',e=>{
   const o=e.target.closest('[data-open],[data-sel]'); if(o&&!e.target.closest('a')){select(+(o.dataset.open??o.dataset.sel),true)}
   if(e.target.id==='cx'){SEL=null;render()}
   const sb=e.target.closest('[data-seas]'); if(sb){SEAS=sb.dataset.seas;renderCard()}
+  if(e.target.closest('#cedit')&&SEL!==null){EDIT=SEL;renderEdit(C[SEL])}
 });
 function select(i,pan){
   SEL=i; const c=C[i]; SEAS=null; if(VIEW!=='cerca'){location.hash='cerca'}
   render(); if(pan)MAP.focus(c.lat,c.lon);
+}
+
+// ---------- horarios aportados por usuarios ----------
+// Se superponen a los de la fuente. Si la fuente oficial cambia después del aporte, manda la fuente.
+function applyUsr(c){
+  const u=USR&&USR[c.id]; if(!u)return c;
+  const orig=c._orig||{h:c.h,obs:c.obs,interpretado:c.interpretado};
+  if(u.base&&u.base!==JSON.stringify(orig.h))return c;
+  c._orig=orig; c.h=u.h; c.obs=u.obs; c.interpretado=true; c.usr=u; delete c._s; delete c._u; return c;
+}
+fetch('/api/cambios').then(r=>r.ok?r.json():{}).then(d=>{USR=d||{};C.forEach(applyUsr);render()}).catch(()=>{USR={}});
+const EDN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo y festivos'];
+const EROL=['Párroco o sacerdote','Secretaría parroquial','Miembro de la comunidad','Feligrés','Otro'];
+function parseHoras(v){
+  const out=[];
+  for(const t of v.split(/[,;\/]|\s+y\s+|\s+/).map(x=>x.trim()).filter(Boolean)){
+    const m=t.match(/^(\d{1,2})(?:[:.h']?(\d{2}))?h?$/i);
+    if(!m||+m[1]>23||(m[2]&&+m[2]>59))throw t;
+    out.push(String(+m[1]).padStart(2,'0')+':'+(m[2]||'00'));
+  }
+  return [...new Set(out)].sort();
+}
+const seasVals=t=>[...t.lab,t.visp,t.fest].map(a=>a.join(', '));
+function renderEdit(c){
+  const el=$('#card'), base=c._orig||c, corr=!!(c.usr||base.interpretado);
+  const cur=seasonOf(c,NOW.date).s, a=seasVals(c.h[emptySeason(c.h[cur])?(cur==='ver'?'inv':'ver'):cur]);
+  const distinto=!emptySeason(c.h.inv)&&!emptySeason(c.h.ver)&&JSON.stringify(c.h.inv)!==JSON.stringify(c.h.ver);
+  const rows=(p,v)=>EDN.map((d,i)=>`<label class="erow"><span>${d}</span><input type="text" inputmode="text" id="${p}${i}" value="${esc(v[i]||'')}" placeholder="p. ej. 10:00, 19:30" autocomplete="off"></label>`).join('');
+  el.innerHTML=`<button class="x" type="button" id="ecx" aria-label="Cancelar">×</button><h3>${corr?'Corregir':'Añadir'} horario</h3><p class="sub">${esc(c.nombre)}${c.localidad?' · '+esc(c.localidad):''}</p>
+  <form id="eform" class="eform" novalidate>
+   ${corr?'<p class="note"><b>Vas a cambiar un horario que ya está publicado.</b> Explica bien por qué está mal y de dónde sacas el nuevo: tu cambio se publica al momento con tu nombre.</p>':'<p class="note">Escribe las horas de misa de cada día separadas por comas. Deja vacío el día que no haya misa.</p>'}
+   <fieldset><legend>${distinto?'Horario de invierno':'Horario'}</legend>${rows('ei',a)}</fieldset>
+   <label class="echk"><input type="checkbox" id="eseas" ${distinto?'checked':''}><span>En verano el horario es distinto</span></label>
+   <fieldset id="ever" ${distinto?'':'hidden'}><legend>Horario de verano</legend>${rows('ev',seasVals(c.h.ver))}</fieldset>
+   <label class="efld"><span>Observaciones (opcional)</span><textarea id="eobs" maxlength="500" rows="2" placeholder="p. ej. Los días 18 de cada mes, misa a las 20:00">${esc(c.obs||'')}</textarea></label>
+   <fieldset><legend>Quién lo envía</legend>
+    <label class="efld"><span>Nombre y apellidos</span><input type="text" id="eaut" maxlength="80" autocomplete="name" required></label>
+    <label class="efld"><span>Email (no se publica)</span><input type="email" id="eema" maxlength="160" autocomplete="email" required></label>
+    <label class="efld"><span>Relación con la iglesia</span><select id="erol" required><option value="">Elige una opción</option>${EROL.map(r=>`<option>${r}</option>`).join('')}</select></label>
+    <label class="efld"><span>${corr?'¿Por qué está mal el horario anterior y de dónde sacas el nuevo?':'¿De dónde sacas el horario?'}</span><textarea id="emot" maxlength="600" rows="3" required placeholder="${corr?'p. ej. Soy de la secretaría; desde octubre la misa de 12 pasó a las 12:30 (está en el tablón de la entrada)':'p. ej. Lo pone en el tablón de la entrada / en la web de la parroquia'}"></textarea></label>
+    <input type="text" id="eweb" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+   </fieldset>
+   <label class="echk decl"><input type="checkbox" id="eacc" required><span>Declaro que este horario es cierto según mi conocimiento y acepto que se publiquen mi nombre, mi relación con la iglesia, el motivo y la fecha, y que se guarde un registro del cambio con mi email (ver <a href="legal.html#privacidad" target="_blank" rel="noopener">privacidad</a>).</span></label>
+   <p class="eerr" id="eerr" role="alert" hidden></p>
+   <div class="cacts"><button class="btn guard" type="submit" id="esend">Publicar horario</button><button class="btn ghost" type="button" id="ecan">Cancelar</button></div>
+  </form>`;
+  el.scrollTop=0;
+  $('#eseas').onchange=e=>{$('#ever').hidden=!e.target.checked};
+  const fin=()=>{EDIT=null;renderCard()};
+  $('#ecx').onclick=fin; $('#ecan').onclick=fin;
+  $('#eform').onsubmit=async e=>{
+    e.preventDefault(); const err=$('#eerr'); err.hidden=true; const bad=m=>{err.textContent=m;err.hidden=false;err.scrollIntoView({block:'nearest'})};
+    let h;
+    try{
+      const read=p=>{const v=EDN.map((_,i)=>parseHoras($('#'+p+i).value));return {lab:v.slice(0,5),visp:v[5],fest:v[6]}};
+      const inv=read('ei'); h={inv,ver:$('#eseas').checked?read('ev'):inv};
+    }catch(t){return bad('No entiendo la hora «'+t+'». Escríbela así: 09:30, 19:00')}
+    const body={iglesia:c.id,nombre_iglesia:c.nombre+(c.localidad?' ('+c.localidad+')':''),tipo:corr?'correccion':'nuevo',h,obs:$('#eobs').value,
+      base:JSON.stringify(base.h),autor:$('#eaut').value,email:$('#eema').value,rol:$('#erol').value,motivo:$('#emot').value,acepto:$('#eacc').checked,web:$('#eweb').value};
+    if(body.autor.trim().length<3)return bad('Escribe tu nombre y apellidos.');
+    if(!/^\S+@\S+\.\S+$/.test(body.email.trim()))return bad('Escribe un email válido.');
+    if(!body.rol)return bad('Indica tu relación con la iglesia.');
+    if(body.motivo.trim().length<(corr?20:10))return bad(corr?'Explica con más detalle por qué el horario anterior está mal y de dónde sacas el nuevo.':'Cuenta de dónde sacas el horario.');
+    if(!body.acepto)return bad('Marca la declaración para poder publicarlo.');
+    const btn=$('#esend'); btn.disabled=true; btn.textContent='Publicando…';
+    try{
+      const r=await fetch('/api/cambios',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}), d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.ok)throw new Error(d.error||'No se ha podido guardar. Inténtalo de nuevo.');
+      if(d.cambio){USR=USR||{};USR[c.id]=d.cambio;if(c._orig){Object.assign(c,c._orig);delete c._orig;delete c.usr}applyUsr(c)}
+      EDIT=null; render(); toast('<b>¡Gracias!</b> El horario ya está publicado.');
+    }catch(x){btn.disabled=false;btn.textContent='Publicar horario';bad(x.message)}
+  };
 }
 
 // ---------- ficha ----------
@@ -318,7 +393,8 @@ function weekTable(c,sk){
   return `<table class="wtab">${rows.map(([n,a,hoy])=>`<tr class="${hoy?'hoy':''}"><th>${n}</th><td>${cell(a)}</td></tr>`).join('')}</table>`;
 }
 function renderCard(){
-  const el=$('#card'); if(SEL===null){el.hidden=true;return}
+  const el=$('#card'); if(SEL===null){EDIT=null;el.hidden=true;return}
+  if(EDIT!==null){if(EDIT===SEL&&$('#eform'))return; EDIT=null}
   const c=C[SEL], s=c._s||status(c), d=distKm(LOC.lat,LOC.lon,c.lat,c.lon);
   const cur=seasonOf(c,NOW.date).s, sk=SEAS||cur;
   const up=(c._u||[]).slice(0,4).map(m=>esc(cap((m.k===0?'hoy':m.k===1?'mañana':DOWS[dowOf(m.ds)]+' '+dnum(m.ds))+' '+m.t))).join('<br>');
@@ -328,17 +404,18 @@ function renderCard(){
   <div class="facts"><div class="fact ${s.k==='pronto'||s.k==='curso'?'g':''}"><span>Próxima misa</span><b class="s-${s.k}">${esc(s.t)}${s.d?' · '+esc(s.d):''}</b></div><div class="fact"><span>Distancia</span><b class="num">${fmtKm(d)} · ~${eta(d)} min</b></div>
   ${up?`<div class="fact wide"><span>Siguientes misas</span><b>${up}</b></div>`:''}
   ${c.tel?`<div class="fact"><span>Teléfono</span><b class="num">${esc(telFmt(c.tel))}</b></div>`:''}${c.parroco?`<div class="fact"><span>${esc(c.rol||'Párroco')}</span><b>${esc(c.parroco)}</b></div>`:''}</div>
-  <div class="cacts"><a class="btn guard" href="${route(c)}" target="_blank" rel="noopener">${ICON.go}Cómo llegar</a>${c.tel?`<a class="btn ghost" href="tel:${esc(c.tel.replace(/\D/g,''))}">${ICON.tel}Llamar</a>`:''}<a class="btn ghost" href="${esc(c.url)}" target="_blank" rel="noopener">${ICON.ext}${c.osm?'OpenStreetMap':'Fuente'}</a>${c.web?`<a class="btn ghost" href="${esc(c.web)}" target="_blank" rel="noopener">${ICON.ext}Web</a>`:''}${(!c.interpretado||c.osm)&&!c.manual?`<a class="btn ghost" href="${misasOrg(c)}" target="_blank" rel="noopener">${ICON.ext}Horario en misas.org</a>`:''}${starBtn(c)}</div>
+  <div class="cacts"><a class="btn guard" href="${route(c)}" target="_blank" rel="noopener">${ICON.go}Cómo llegar</a>${c.tel?`<a class="btn ghost" href="tel:${esc(c.tel.replace(/\D/g,''))}">${ICON.tel}Llamar</a>`:''}<a class="btn ghost" href="${esc(c.url)}" target="_blank" rel="noopener">${ICON.ext}${c.osm?'OpenStreetMap':'Fuente'}</a>${c.web?`<a class="btn ghost" href="${esc(c.web)}" target="_blank" rel="noopener">${ICON.ext}Web</a>`:''}${(!c.interpretado||c.osm)&&!c.manual?`<a class="btn ghost" href="${misasOrg(c)}" target="_blank" rel="noopener">${ICON.ext}Horario en misas.org</a>`:''}<button class="btn ghost" type="button" id="cedit">${ICON.edit}${c.usr||(c._orig||c).interpretado?'Corregir horario':'Añadir horario'}</button>${starBtn(c)}</div>
   <h3 class="sub2" style="margin:16px 0 4px;font-size:15px">Horario semanal</h3>
   ${hasBoth?`<div class="seas"><button type="button" data-seas="inv" aria-pressed="${sk==='inv'}">Invierno${cur==='inv'?' · ahora':''}</button><button type="button" data-seas="ver" aria-pressed="${sk==='ver'}">Verano${cur==='ver'?' · ahora':''}</button></div>`:''}
   ${weekTable(c,hasBoth?sk:(emptySeason(c.h.inv)?'ver':'inv'))}
-  ${c.obs?`<p class="note"><b>Observaciones de la parroquia:</b> ${esc(c.obs)}</p>`:''}
+  ${c.obs?`<p class="note"><b>Observaciones${c.usr?'':' de la parroquia'}:</b> ${esc(c.obs)}</p>`:''}
+  ${c.usr?`<p class="note usr"><b>Horario ${c.usr.tipo==='nuevo'?'añadido':'corregido'} por ${esc(c.usr.autor)}</b> (${esc(c.usr.rol.toLowerCase())}) el ${esc(c.usr.creado.slice(0,10).split('-').reverse().join('/'))}. Motivo: «${esc(c.usr.motivo)}». No lo ha comprobado Hoy hay misa.</p>${c._orig&&!emptySeason(c._orig.h.inv)?`<details class="note"><summary>Ver el horario de la fuente (${esc(c.fuente)})</summary>${weekTable({...c,h:c._orig.h},'inv')}</details>`:''}`:''}
   ${c.texto?`<details class="note"><summary>Texto original publicado</summary><p>${esc(c.texto)}</p></details>`:''}
-  ${c.osm&&!c.interpretado?'<p class="note"><b>No tengo horario oficial de esta iglesia.</b> Su diócesis aún no está incluida. Consulta el horario en misas.org, en la web de la parroquia o llamando.</p>':''}
-  ${c.manual?`<p class="note"><b>Horario comunicado a Hoy hay misa</b> por la propia comunidad (${esc(c.manual.split('-').reverse().join('/'))}). Puede cambiar en festivos: compruébalo si vas un día especial.</p>`:''}
-  ${c.osm&&c.interpretado&&!c.manual?'<p class="note"><b>Horario colaborativo de OpenStreetMap</b>, no de la diócesis: compruébalo antes de ir.</p>':''}
+  ${c.osm&&!c.interpretado?'<p class="note"><b>No tengo horario oficial de esta iglesia.</b> Su diócesis aún no está incluida. Si lo conoces, pulsa «Añadir horario»; si no, consúltalo en misas.org, en la web de la parroquia o llamando.</p>':''}
+  ${c.manual&&!c.usr?`<p class="note"><b>Horario comunicado a Hoy hay misa</b> por la propia comunidad (${esc(c.manual.split('-').reverse().join('/'))}). Puede cambiar en festivos: compruébalo si vas un día especial.</p>`:''}
+  ${c.osm&&c.interpretado&&!c.manual&&!c.usr?'<p class="note"><b>Horario colaborativo de OpenStreetMap</b>, no de la diócesis: compruébalo antes de ir.</p>':''}
   ${!c.osm&&!c.interpretado?'<p class="note"><b>No he podido interpretar el horario.</b> Consulta la fuente oficial o llama a la parroquia.</p>':''}
-  ${c.id.startsWith('m')&&c.interpretado?'<p class="note">Horario interpretado automáticamente desde un texto libre de la diócesis. Si algo no cuadra, manda el texto original que aparece arriba.</p>':''}
+  ${c.id.startsWith('m')&&c.interpretado&&!c.usr?'<p class="note">Horario interpretado automáticamente desde un texto libre de la diócesis. Si algo no cuadra, manda el texto original que aparece arriba.</p>':''}
   ${c.res?'<p class="note"><b>Capilla de una residencia de mayores.</b> Confirma con la parroquia si se puede asistir sin ser residente.</p>':''}
   ${c.aprox?'<p class="note">La ubicación en el mapa es aproximada (se ha situado por la localidad o la calle).</p>':''}
   ${s.k!=='nd'&&c._u&&c._u[0]&&c._u[0].fb?'<p class="note">La parroquia no publica horario de esta temporada: se muestra el de la otra.</p>':''}

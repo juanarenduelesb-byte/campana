@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Registro de cambios · Hoy hay misa</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#FAF6F2;color:#24151A}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:#6E5A60;margin:0 0 20px}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+input,select,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #d9c9c3;min-height:44px;box-sizing:border-box}
+button{background:#6B1426;color:#fff;border:0;font-weight:600;cursor:pointer}
+button.sec{background:#fff;color:#6B1426;border:1px solid #6B1426}
+.c{background:#fff;border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 0 #e5d6d1}
+.c.revertido{opacity:.55}
+.c h2{font-size:17px;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.c dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:8px 0;font-size:14px}
+.c dt{color:#6E5A60}.c dd{margin:0;overflow-wrap:anywhere}
+.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:#f1e6e1;color:#6B1426;text-transform:uppercase}
+.tag.revertido{background:#eee;color:#555}
+.err{color:#8a1020}
+</style>
+</head>
+<body>
+<main>
+<h1>Registro de cambios</h1>
+<p class="sub">Horarios añadidos o corregidos por usuarios. Solo tú puedes ver esta página con tu clave.</p>
+<form id="login"><input type="password" id="tok" placeholder="Clave de administración" autocomplete="current-password" aria-label="Clave de administración" required><button type="submit">Entrar</button></form>
+<form id="filtros" hidden><input type="search" id="q" placeholder="Buscar iglesia, autor, email…" aria-label="Buscar"><select id="est" aria-label="Estado"><option value="">Todos</option><option value="activo">Activos</option><option value="revertido">Revertidos</option></select><button type="button" class="sec" id="recargar">Recargar</button></form>
+<p id="msg" role="status"></p>
+<div id="lista"></div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

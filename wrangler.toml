@@ -1,0 +1,13 @@
+# Configuración de Cloudflare Pages (proyecto "campana"): web estática en site/ y API en functions/
+name = "campana"
+pages_build_output_dir = "site"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hoyhaymisa"
+database_id = "23f1cc0d-1356-43fd-b430-ada6076eb216"
+
+[vars]
+# sha256 de la clave de administración (la clave no está en el repositorio)
+ADMIN_HASH = "0ac8875a9d9c172be907077b14dc6b3cc05141d879b192b78c94885b16b97ef2"

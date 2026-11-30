@@ -413,6 +413,20 @@ body.anim section:not([hidden]) > .title{animation:rise .7s var(--ease) both}
   .wrow .acts{grid-column:2}
   .status>span:first-child{width:100%;margin:0 0 4px}
 }
+/* aportar horario */
+.eform{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.eform fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 14px 14px;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.eform legend{font-weight:600;font-size:14px;padding:0 6px}
+.erow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);align-items:center;gap:10px;font-size:14px}
+.efld{display:flex;flex-direction:column;gap:5px;font-size:14px}
+.eform input[type=text],.eform input[type=email],.eform select,.eform textarea{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:inherit;min-height:44px}
+.eform textarea{resize:vertical}
+.echk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}
+.echk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#6B1426}
+.decl{padding:12px;border-radius:12px;background:var(--paper)}
+.eerr{margin:0;padding:10px 12px;border-radius:10px;background:#fbe3e3;color:#8a1020;font-size:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.note.usr{box-shadow:inset 3px 0 0 var(--wine)}
 /* inicio */
 @keyframes hhm-spin{to{transform:rotate(360deg)}}
 @keyframes hhm-rise{0%{transform:translateY(46px);opacity:.0}100%{transform:translateY(0);opacity:1}}
