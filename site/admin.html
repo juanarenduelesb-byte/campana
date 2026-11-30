@@ -23,16 +23,23 @@ button.sec{background:#fff;color:#6B1426;border:1px solid #6B1426}
 .tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:#f1e6e1;color:#6B1426;text-transform:uppercase}
 .tag.revertido{background:#eee;color:#555}
 .err{color:#8a1020}
+.tabs{display:flex;gap:6px;margin:0 0 18px}.tabs button{background:#fff;color:#6B1426;border:1px solid #d9c9c3}.tabs button.on{background:#6B1426;color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.nueva{background:#fff6d8;padding:10px;border-radius:10px;font-family:monospace;font-size:16px}
 </style>
 </head>
 <body>
 <main>
-<h1>Registro de cambios</h1>
-<p class="sub">Horarios añadidos o corregidos por usuarios. Solo tú puedes ver esta página con tu clave.</p>
+<h1>Administración</h1>
+<p class="sub">Solo tú puedes ver esta página con tu clave.</p>
+<nav class="tabs" id="tabs" hidden><button type="button" data-tab="cuentas" class="on">Cuentas de retiros</button><button type="button" data-tab="cambios">Cambios de horario</button></nav>
 <form id="login"><input type="password" id="tok" placeholder="Clave de administración" autocomplete="current-password" aria-label="Clave de administración" required><button type="submit">Entrar</button></form>
+<section id="t-cuentas" hidden><form id="ufil"><input type="search" id="uq" placeholder="Buscar nombre o email…" aria-label="Buscar cuenta"><select id="urol" aria-label="Tipo"><option value="">Todas</option><option value="pend">Pendientes de verificar</option><option value="cura">Sacerdotes</option><option value="espacio">Espacios</option><option value="organizador">Organizadores</option><option value="asistente">Asistentes</option></select></form><p id="umsg"></p><div id="ulista"></div></section>
+<section id="t-cambios" hidden>
 <form id="filtros" hidden><input type="search" id="q" placeholder="Buscar iglesia, autor, email…" aria-label="Buscar"><select id="est" aria-label="Estado"><option value="">Todos</option><option value="activo">Activos</option><option value="revertido">Revertidos</option></select><button type="button" class="sec" id="recargar">Recargar</button></form>
 <p id="msg" role="status"></p>
 <div id="lista"></div>
+</section>
 </main>
 <script src="admin.js"></script>
 </body>

@@ -89,7 +89,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding-bottom:40px}
 
 <section id="privacidad">
 <h2>Política de privacidad</h2>
-<p class="intro">En resumen: para consultar horarios, Hoy hay misa no te pide ningún dato ni guarda nada sobre ti en ningún servidor. Solo si decides añadir o corregir un horario guardamos tu nombre, tu email y el registro de ese cambio.</p>
+<p class="intro">En resumen: para consultar horarios, Hoy hay misa no te pide ningún dato ni guarda nada sobre ti en ningún servidor. Solo si añades o corriges un horario, o si te creas una cuenta en Retiros, guardamos los datos que nos das para eso.</p>
 <h3>1. Responsable</h3>
 <p>Juan Álvarez-Rendueles Basagoiti, con los datos indicados en el <a href="#aviso-legal">aviso legal</a>. Contacto de privacidad: <a href="mailto:juanarenduelesb@gmail.com">juanarenduelesb@gmail.com</a>. Esta política cumple el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
 <h3>2. Qué datos tratamos</h3>
@@ -101,6 +101,9 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding-bottom:40px}
 <tr><td>Visitas la web</td><td>Datos técnicos de conexión (dirección IP, navegador)</td><td>Registros del proveedor de alojamiento, Cloudflare, para servir la web y protegerla de ataques.</td><td>Interés legítimo en la seguridad del servicio (art. 6.1.f RGPD).</td></tr>
 <tr><td>Marcas una iglesia como favorita</td><td>El identificador de la iglesia</td><td>Solo en tu navegador, y solo si aceptas guardar preferencias. Si no, se pierde al cerrar la web.</td><td>Tu consentimiento.</td></tr>
 <tr><td>Añades o corriges un horario</td><td>Nombre y apellidos, email, tu relación con la iglesia, el motivo del cambio, el horario enviado, la fecha, el navegador y una huella cifrada e irreversible de tu dirección IP</td><td>En una base de datos de Cloudflare (D1) a la que solo accede el responsable. Se publican tu nombre, tu relación con la iglesia, el motivo y la fecha junto al horario; el email y la huella de IP no se publican. Se conservan mientras el horario esté publicado y, después, hasta dos años como registro del cambio.</td><td>Tu consentimiento, que das al marcar la declaración (art. 6.1.a RGPD), y nuestro interés legítimo en saber quién ha hecho cada cambio y evitar abusos (art. 6.1.f). Puedes retirarlo escribiéndonos: retiraremos tu nombre y, si lo pides, el cambio.</td></tr>
+<tr><td>Te creas una cuenta en Retiros</td><td>Nombre, email, contraseña (guardada cifrada de forma irreversible), tipo de cuenta, fecha de nacimiento, ciudad y, si eres sacerdote o tienes un espacio, diócesis y presentación</td><td>Base de datos de Cloudflare (D1). Se muestran a otros usuarios solo tu nombre, tu tipo de cuenta, tu ciudad y, si las has puesto, tu diócesis y presentación. <b>Tu email, tu fecha de nacimiento y tu contraseña no se muestran a nadie.</b> Se conservan mientras tengas la cuenta; puedes borrarla tú mismo desde «Mi panel».</td><td>Ejecución de las condiciones que aceptas al registrarte (art. 6.1.b RGPD). Los usuarios de 14 a 17 años pueden registrarse por sí mismos (art. 7 LOPDGDD); los menores de 14 deben ser inscritos por su padre, madre o tutor.</td></tr>
+<tr><td>Te inscribes en un retiro, organizas uno, publicas un espacio o reservas</td><td>Nombre de las personas inscritas, datos del retiro o del espacio, fotos que subes, fechas de reserva y disponibilidad</td><td>Base de datos de Cloudflare. El organizador ve los nombres de sus inscritos; el responsable de un espacio ve quién le pide una reserva. El público ve los datos del retiro o del espacio y las plazas libres, no quién se ha inscrito.</td><td>Ejecución del servicio que pides (art. 6.1.b RGPD).</td></tr>
+<tr><td>Usas los mensajes de Retiros</td><td>El texto de tus mensajes, con quién hablas y cuándo</td><td>Base de datos de Cloudflare. Solo lo ven las dos personas de la conversación. Solo lo consultamos si hay una denuncia de abuso o nos lo exige la ley.</td><td>Ejecución del servicio (art. 6.1.b RGPD) e interés legítimo en evitar abusos (art. 6.1.f).</td></tr>
 <tr><td>Nos escribes</td><td>Tu correo y lo que nos cuentes</td><td>Nuestro buzón, el tiempo necesario para responderte y, después, hasta un año.</td><td>Tu consentimiento y nuestro interés legítimo en atender solicitudes.</td></tr>
 </tbody></table></div>
 <p>No usamos analítica, publicidad, perfiles ni decisiones automatizadas. No vendemos ni cedemos datos.</p>
@@ -114,12 +117,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding-bottom:40px}
 
 <section id="cookies">
 <h2>Política de cookies</h2>
-<p class="intro">Hoy hay misa no usa cookies de analítica, de publicidad ni de terceros. Solo guarda en tu navegador lo que aceptes.</p>
+<p class="intro">Hoy hay misa no usa cookies de analítica, de publicidad ni de terceros. Solo guarda en tu navegador lo que aceptes y, si inicias sesión en Retiros, la cookie que mantiene tu sesión abierta.</p>
 <div class="wrap-t"><table>
 <thead><tr><th>Nombre</th><th>Tipo</th><th>Finalidad</th><th>Duración</th><th>¿Requiere consentimiento?</th></tr></thead>
 <tbody>
 <tr><td><code>campana.consent</code></td><td>Técnica, propia (almacenamiento local)</td><td>Recordar tu elección en el aviso de cookies para no volver a preguntarte.</td><td>12 meses</td><td>No (necesaria)</td></tr>
-<tr><td><code>campana.fav</code>, <code>campana.theme</code>, <code>campana.ret</code></td><td>Preferencias, propia (almacenamiento local)</td><td>Recordar tus retiros, tus iglesias favoritas y si prefieres el modo claro u oscuro.</td><td>Hasta que las borres o retires el consentimiento</td><td>Sí</td></tr>
+<tr><td><code>hhm_s</code></td><td>Técnica, propia (cookie de sesión, solo HTTPS, inaccesible para scripts)</td><td>Mantener abierta tu sesión en Retiros si inicias sesión.</td><td>30 días o hasta que cierres sesión</td><td>No (necesaria para el servicio que pides)</td></tr>
+<tr><td><code>campana.fav</code>, <code>campana.theme</code></td><td>Preferencias, propia (almacenamiento local)</td><td>Recordar tus iglesias favoritas y si prefieres el modo claro u oscuro.</td><td>Hasta que las borres o retires el consentimiento</td><td>Sí</td></tr>
 <tr><td><code>campana.rad</code>, <code>campana.filt</code>, <code>campana.ord</code></td><td>Preferencias, propia (almacenamiento de sesión)</td><td>Mantener el radio, el filtro y el orden de la lista mientras tienes la pestaña abierta.</td><td>Se borran al cerrar la pestaña</td><td>Sí</td></tr>
 </tbody></table></div>
 <h3>Cómo aceptar, rechazar o cambiar tu elección</h3>
@@ -130,7 +134,9 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding-bottom:40px}
 <section id="terminos">
 <h2>Términos de uso</h2>
 <h3>1. El servicio</h3>
-<p>Hoy hay misa es gratuita, no requiere registro y se ofrece tal cual. Puede interrumpirse por mantenimiento o por fallos de las fuentes.</p>
+<p>Hoy hay misa es gratuita y se ofrece tal cual. Consultar horarios no requiere registro. Puede interrumpirse por mantenimiento o por fallos de las fuentes.</p>
+<h3>Retiros</h3>
+<p>La sección Retiros pone en contacto a organizadores, sacerdotes, responsables de espacios y asistentes. Hoy hay misa no organiza los retiros ni gestiona cobros: cada organizador responde de su retiro (programa, precio, seguridad, seguros y, si hay menores, autorizaciones y cuidado), y cada responsable de un espacio responde de lo que publica y de las condiciones de su reserva. Las cuentas de sacerdote y de espacio se revisan antes de mostrarse, pero <b>no comprobamos la identidad de ningún usuario</b>: usa el sentido común antes de quedar con alguien o de pagar nada. Puedes crearte una cuenta desde los 14 años; las cuentas de organizador, sacerdote y espacio son solo para mayores de edad. Está prohibido usar los mensajes para publicidad no solicitada, acoso o cualquier fin ajeno a los retiros. Podemos suspender cuentas que incumplan estas condiciones. Para avisar de un abuso, escríbenos a <a href="mailto:juanarenduelesb@gmail.com">juanarenduelesb@gmail.com</a>.</p>
 <h3>2. Responsabilidad</h3>
 <p>Los horarios proceden de las fuentes indicadas en <a href="#fuentes">Fuentes y licencias</a>. <b>La información válida es siempre la que publica la parroquia o la diócesis.</b> No respondemos de los perjuicios derivados de usar información desactualizada o errónea, más allá de lo que exige la ley.</p>
 <h3>3. Uso adecuado</h3>
