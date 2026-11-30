@@ -273,7 +273,7 @@ ruta('GET', 'auth/mis-datos', async (c) => {     // derecho de acceso y portabil
     espacios: await q('SELECT id, nombre, descripcion, ciudad, direccion, capacidad, precio, servicios FROM espacios WHERE propietario = ?', y.id),
     reservas: await q('SELECT espacio, inicio, fin, estado, personas, mensaje, creado FROM reservas WHERE usuario = ?', y.id),
     mensajesEnviados: await q('SELECT texto, creado FROM mensajes WHERE autor = ?', y.id),
-    cartasRecibidas: await q('SELECT i.asistente AS para, r.titulo, ca.nombre AS de, ca.texto, ca.archivo_nombre, ca.creado FROM cartas ca JOIN inscripciones i ON i.id = ca.insc JOIN retiros r ON r.id = ca.retiro WHERE i.usuario = ? AND r.cartas_abiertas = 1 AND ca.oculta = 0', y.id),
+    cartasRecibidas: await q('SELECT i.asistente AS para, r.titulo, ca.nombre AS de, ca.texto, ca.archivo_nombre, ca.creado FROM cartas ca JOIN inscripciones i ON i.id = ca.insc JOIN retiros r ON r.id = ca.retiro WHERE i.usuario = ? AND (r.cartas_abiertas = 1 OR r.fin <= ?) AND ca.oculta = 0', y.id, ahoraLocal()),
   };
   return new Response(JSON.stringify(out, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'content-disposition': 'attachment; filename="mis-datos-hoyhaymisa.json"', 'cache-control': 'no-store' } });
 });
@@ -659,9 +659,9 @@ ruta('GET', 'panel', async (c) => {
   out.inscripciones = (await c.DB.prepare(SEL_RETIRO.replace('FROM retiros r', ', i.id AS insc, i.asistente, i.estado AS insc_estado FROM inscripciones i JOIN retiros r ON r.id = i.retiro') + ' WHERE i.usuario = ? AND r.fin >= ? ORDER BY r.inicio').bind(y.id, d).all()).results
     .map(r => ({ ...retiroPub(r), insc: r.insc, asistente: r.asistente, inscEstado: r.insc_estado }));
   out.cartas = (await c.DB.prepare(`SELECT i.id AS insc, i.asistente, r.id AS retiro, r.titulo, r.inicio, r.fin, r.cartas_abiertas,
-    CASE WHEN r.cartas_abiertas = 1 THEN (SELECT COUNT(*) FROM cartas ca WHERE ca.insc = i.id AND ca.oculta = 0) END AS n
-    FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.usuario = ? AND i.estado = 'inscrito' AND r.estado = 'publicado' AND r.demo = 0 AND r.fin >= ? ORDER BY r.inicio DESC`).bind(y.id, diaMas(d, -365)).all()).results
-    .map(x => ({ insc: x.insc, asistente: x.asistente, retiro: { id: x.retiro, titulo: x.titulo, inicio: x.inicio, fin: x.fin }, abiertas: !!x.cartas_abiertas, n: x.n }));
+    CASE WHEN r.cartas_abiertas = 1 OR r.fin <= ? THEN (SELECT COUNT(*) FROM cartas ca WHERE ca.insc = i.id AND ca.oculta = 0) END AS n
+    FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.usuario = ? AND i.estado = 'inscrito' AND r.estado = 'publicado' AND r.demo = 0 AND r.fin >= ? ORDER BY r.inicio DESC`).bind(ahoraLocal(), y.id, diaMas(d, -365)).all()).results
+    .map(x => ({ insc: x.insc, asistente: x.asistente, retiro: { id: x.retiro, titulo: x.titulo, inicio: x.inicio, fin: x.fin }, abiertas: x.n !== null, n: x.n }));
   if (tiene(y, 'organizador')) {
     out.retiros = (await c.DB.prepare(SEL_RETIRO + ` WHERE r.organizador = ? AND r.fin >= ? ORDER BY r.estado DESC, r.inicio`).bind(y.id, d).all()).results.map(retiroPub);
     out.pasados = (await c.DB.prepare(SEL_RETIRO + ` WHERE r.organizador = ? AND r.fin < ? ORDER BY r.inicio DESC LIMIT 20`).bind(y.id, d).all()).results.map(retiroPub);
@@ -690,7 +690,8 @@ ruta('GET', 'panel', async (c) => {
 
 // ---------- cartas (palanca) ----------
 // Cada inscripción tiene un enlace para escribirle cartas que circula entre familia y amigos.
-// El organizador ve quién ha escrito, nunca el contenido. Al abrirlas, solo la cuenta que hizo la inscripción las lee.
+// El organizador ve quién ha escrito, nunca el contenido. Se abren cuando él las entrega o, como tarde, al terminar el retiro;
+// solo las lee la cuenta que hizo la inscripción.
 const MAX_ADJ = 1_500_000;
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let x = n; for (let k = 0; k < 8; k++) x = x & 1 ? 0xEDB88320 ^ (x >>> 1) : x >>> 1; t[n] = x >>> 0; } return t; })();
 const crc32 = u => { let x = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) x = CRC[(x ^ u[i]) & 255] ^ (x >>> 8); return (x ^ 0xFFFFFFFF) >>> 0; };
@@ -778,7 +779,7 @@ ruta('GET', 'retiros/:id/cartas', async (c, b, q, p) => {
   if (sin.length) await c.DB.batch(sin.map(x => c.DB.prepare('UPDATE inscripciones SET cartas_token = ? WHERE id = ? AND cartas_token IS NULL').bind(rnd(18), x.id)));
   const L = (await c.DB.prepare(`SELECT i.id, i.asistente, i.estado, i.cartas_token AS token, u.nombre AS cuenta FROM inscripciones i JOIN usuarios u ON u.id = i.usuario WHERE i.retiro = ? ORDER BY i.estado DESC, i.asistente`).bind(r.id).all()).results;
   const C = (await c.DB.prepare('SELECT id, insc, nombre, creado, archivo_nombre IS NOT NULL AS adj, oculta FROM cartas WHERE retiro = ? ORDER BY id').bind(r.id).all()).results;
-  return { abiertas: !!r.cartas_abiertas, demo: !!r.demo, lista: L.map(i => ({ ...i, cartas: C.filter(x => x.insc === i.id).map(x => ({ id: x.id, nombre: x.nombre, creado: x.creado, adjunto: !!x.adj, oculta: !!x.oculta })) })) };
+  return { abiertas: !!r.cartas_abiertas || r.fin <= ahoraLocal(), terminado: r.fin <= ahoraLocal(), demo: !!r.demo, lista: L.map(i => ({ ...i, cartas: C.filter(x => x.insc === i.id).map(x => ({ id: x.id, nombre: x.nombre, creado: x.creado, adjunto: !!x.adj, oculta: !!x.oculta })) })) };
 });
 ruta('POST', 'retiros/:id/cartas', async (c, b, q, p) => {
   const [y, r] = await miRetiroOrg(c, +p.id); noDemo(r);
@@ -807,7 +808,7 @@ ruta('POST', 'inscripciones/:id/nuevo-enlace', async (c, b, q, p) => {   // si e
 async function cartasDe(c, id) {
   const y = need(c);
   const i = await c.DB.prepare(SEL_CARTA_INSC + ' WHERE i.id = ? AND i.usuario = ?').bind(+id, y.id).first(); if (!i) fail(404, 'No he encontrado esas cartas.');
-  if (!i.cartas_abiertas) fail(403, 'Las cartas todavía están cerradas. Se abrirán cuando el organizador lo decida.');
+  if (!i.cartas_abiertas && i.fin > ahoraLocal()) fail(403, 'Las cartas todavía están cerradas. Se abrirán cuando el organizador las entregue o, como tarde, al terminar el retiro.');
   return i;
 }
 ruta('GET', 'cartas/leer/:insc', async (c, b, q, p) => {
