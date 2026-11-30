@@ -13,7 +13,7 @@ const RT = (function () {
     cura: ['Soy sacerdote', 'Publica tu disponibilidad y recibe invitaciones. Tu email y tu teléfono nunca se muestran.'],
     espacio: ['Tengo un espacio', 'Publica tu casa o centro con fotos, precios y calendario de reservas.'],
   };
-  let PREV = '', RID = 0, ME = null, MEP = null, SUB = '', CALM = null, POLL = null, CACHE = {};
+  let PREV = '', RID = 0, ME = null, MEP = null, SUB = '', CALM = null, POLL = null, CACHE = {}, SEL = null;
   const el = () => document.getElementById('rt');
   const e = s => (typeof window.esc === 'function' ? window.esc(s) : String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]));
   const nl = s => e(s).replace(/\n/g, '<br>');
@@ -21,6 +21,9 @@ const RT = (function () {
   const go = h => { if (location.hash === '#' + h) route(h.replace(/^retiros\/?/, '')); else location.hash = h; };
   const has = p => !!ME && (p === 'asistente' || (ME.roles || []).includes(p));
   const pend = p => !!ME && (ME.solicita || []).includes(p);
+  const invDe = id => { try { return sessionStorage.getItem('rt-inv-' + id) || ''; } catch { return ''; } };
+  const guardaInv = (id, t) => { try { sessionStorage.setItem('rt-inv-' + id, t); } catch {} };
+  const GEST = n => n === 'dueno' || n === 'coordinador';
   const fmtE = n => (n == null || n === '') ? '' : new Intl.NumberFormat('es-ES').format(n) + ' €';
 
   // ---------- API ----------
@@ -59,6 +62,7 @@ const RT = (function () {
   const pd = s => { const [d, h = '00:00'] = s.split('T'); const [Y, M, D] = d.split('-').map(Number); const [hh, mm] = h.split(':').map(Number); return new Date(Y, M - 1, D, hh, mm); };
   const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const hoyS = () => ymd(new Date());
+  const ahoraS = () => { const d = new Date(); return ymd(d) + 'T' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
   const hora = s => s.slice(11, 16);
   const fDia = s => { const d = pd(s); return `${DS[d.getDay()]} ${d.getDate()} ${MESC[d.getMonth()]}`; };
   const fLarga = s => { const d = pd(s); return `${d.getDate()} de ${MES[d.getMonth()]}`; };
@@ -90,6 +94,8 @@ const RT = (function () {
     euro: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M5 10.5h8M5 13.5h8"/></svg>',
     escudo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>',
     bandera: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+    estrella: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>',
+    llave: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>',
     carta: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>',
     candado: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
   };
@@ -125,7 +131,7 @@ const RT = (function () {
   const gcal = r => 'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Europe/Madrid&text=' + encodeURIComponent('Retiro: ' + r.titulo) +
     '&dates=' + r.inicio.replace(/[-:]/g, '') + '00/' + r.fin.replace(/[-:]/g, '') + '00&location=' + encodeURIComponent([r.lugar, r.ciudad].filter(Boolean).join(', ')) +
     '&details=' + encodeURIComponent(location.origin + '/#retiros/r/' + r.id);
-  const calBtns = r => `<div class="rt-calbtns"><a class="btn ghost sm" href="/api/r/ics/retiro/${r.id}.ics" download="retiro-${r.id}.ics">${I.cal}Añadir al calendario</a><a class="btn ghost sm" href="${gcal(r)}" target="_blank" rel="noopener">Google Calendar</a></div>`;
+  const calBtns = r => `<div class="rt-calbtns"><a class="btn ghost sm" href="/api/r/ics/retiro/${r.id}.ics${r.inv ? '?inv=' + encodeURIComponent(r.inv) : ''}" download="retiro-${r.id}.ics">${I.cal}Añadir al calendario</a><a class="btn ghost sm" href="${gcal(r)}" target="_blank" rel="noopener">Google Calendar</a></div>`;
   const ini = n => String(n).replace(/^(P\.|Padre|D\.|Don|Dña\.|Fr\.|Mons\.|Hna\.)\s+/i, '').split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase();
   const pnom = n => String(n).replace(/^(P\.|Padre|D\.|Don|Dña\.|Fr\.|Mons\.|Hna\.)\s+/i, '').split(/\s+/)[0];
   const norm2 = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -181,8 +187,10 @@ const RT = (function () {
   // ---------- ficha de retiro ----------
   async function vRetiro(id) {
     const g = RID;
-    const r = await api('GET', 'retiros/' + id);
-    const cancel = r.estado === 'cancelado', mis = r.misInscripciones || [];
+    const iv = invDe(id), r = await api('GET', 'retiros/' + id + (iv ? '?inv=' + encodeURIComponent(iv) : ''));
+    if (r.inv) guardaInv(id, r.inv);
+    const cancel = r.estado === 'cancelado', mis = r.misInscripciones || [], acabado = r.fin <= ahoraS();
+    const participa = mis.some(i => i.estado === 'inscrito') || !!r.miNivel;
     let ins = '';
     if (cancel) ins = '<p class="rt-alert">Este retiro se ha cancelado.</p>';
     else if (r.demo) ins = '<p class="rt-alert">Esto es un <b>ejemplo</b> para que veas cómo funciona. Los retiros reales admiten inscripción aquí mismo.</p>';
@@ -206,8 +214,9 @@ const RT = (function () {
     const edad = r.edadMin != null || r.edadMax != null ? (r.edadMin != null && r.edadMax != null ? `De ${r.edadMin} a ${r.edadMax} años` : r.edadMin != null ? `Desde ${r.edadMin} años` : `Hasta ${r.edadMax} años`) : '';
     if (g !== RID) return;
     el().innerHTML = `${volver('retiros', 'Retiros')}<article class="rt-det">
-      <div class="rt-dhead"><p class="rt-when">${cancel ? 'Cancelado' : e(quedan(r))} ${demoTag(r)}</p><h1 class="rt-h1">${e(r.titulo)}</h1>${r.publico || edad ? `<p class="rt-pub">${I.gente}${e([r.publico, edad].filter(Boolean).join(' · '))}</p>` : ''}</div>
-      ${r.soyOrganizador ? `<div class="rt-orgbar glass"><span>Eres el organizador.</span><a class="btn guard sm" href="#retiros/gestion/${r.id}">Gestionar inscritos</a><a class="btn ghost sm" href="#retiros/editar/${r.id}">Editar</a></div>` : ''}
+      <div class="rt-dhead"><p class="rt-when">${cancel ? 'Cancelado' : acabado ? 'Terminado' : e(quedan(r))} ${demoTag(r)}${r.oculto ? ' <em class="tag">Privado · solo con invitación</em>' : ''}</p><h1 class="rt-h1">${e(r.titulo)}</h1>${r.publico || edad ? `<p class="rt-pub">${I.gente}${e([r.publico, edad].filter(Boolean).join(' · '))}</p>` : ''}</div>
+      ${r.miNivel ? `<div class="rt-orgbar glass"><span>${r.soyOrganizador ? 'Eres el organizador.' : r.miNivel === 'coordinador' ? 'Eres del equipo (coordinación).' : 'Eres del equipo.'}</span>${GEST(r.miNivel) ? `<a class="btn guard sm" href="#retiros/gestion/${r.id}">Gestionar</a><a class="btn ghost sm" href="#retiros/editar/${r.id}">Editar</a>` : ''}<a class="btn ghost sm" href="#retiros/dia/${r.id}">Día del retiro</a></div>` : ''}
+      ${participa && (r.grupo || (acabado && !r.soyOrganizador)) && !r.demo ? `<div class="rt-orgbar glass">${r.grupo ? `<a class="btn ghost sm" href="#retiros/grupo/${r.id}">${I.chat}Grupo del retiro</a>` : ''}${acabado && !r.soyOrganizador ? `<a class="btn ghost sm" href="#retiros/valorar/${r.id}">${I.estrella}Valorar el retiro</a>` : ''}</div>` : ''}
       <div class="rt-cols"><div class="rt-main">
         <div class="rt-facts"><div>${I.cal}<span><b>${e(rango(r.inicio, r.fin))}</b><small>Hora de España</small></span></div>
         <div>${I.pin}<span><b>${e(r.espacio ? r.espacio.nombre : r.lugar || r.ciudad)}</b><small>${e(r.ciudad)}${r.espacio ? ` · <a href="#retiros/espacio/${r.espacio.id}">ver espacio</a>` : ''}</small></span></div>
@@ -217,13 +226,13 @@ const RT = (function () {
         <h3 class="rt-h3">${I.cura}Quién acompaña</h3>${cura}
         <h3 class="rt-h3">${I.gente}Organiza</h3><div class="rt-person">${I.gente}<span><b>${e(r.organizador.nombre)}</b>${ME && !r.soyOrganizador && !r.demo ? `<small><a href="#retiros/mensajes/${r.organizador.id}">Escribir al organizador</a></small>` : ''}</span></div>
         ${info(I.escudo, 'Normas del retiro', r.normas)}${info(I.euro, 'Cancelación y devoluciones', r.cancelacion)}
-      </div><aside class="rt-side glass">${plazasBar(r)}${ins}<div id="rt-fins"></div>${!cancel ? calBtns(r) : ''}<button type="button" class="lnk" id="rt-share">Compartir retiro</button></aside></div></article>`;
+      </div><aside class="rt-side glass">${plazasBar(r)}${ins}<div id="rt-fins"></div>${!cancel ? calBtns(r) : ''}<button type="button" class="lnk" id="rt-share">${r.oculto ? 'Invitar a alguien' : 'Compartir retiro'}</button>${r.oculto ? '<p class="rt-small">Es un retiro privado: no aparece en la web. Solo puede verlo quien tenga el enlace de invitación.</p>' : ''}</aside></div></article>`;
     const bI = document.getElementById('rt-ins'); if (bI) bI.onclick = () => loginPara('retiros/r/' + r.id);
     const bA = document.getElementById('rt-abre'); if (bA) bA.onclick = () => { bA.hidden = true; fichaInscripcion(r, mis.length > 0); };
     el().querySelectorAll('[data-baja]').forEach(b => b.onclick = async () => { if (!confirm('¿Cancelar esta inscripción? Si hay lista de espera, la plaza pasará a la siguiente persona.')) return; await act(() => api('POST', `retiros/${r.id}/desinscribir`, { inscripcion: +b.dataset.baja }), 'Inscripción cancelada.'); vRetiro(r.id); });
     const fOf = document.getElementById('rt-ofrecer'); if (fOf) form(fOf, async d => { await api('POST', `retiros/${r.id}/ofrecer`, d); T('Te has ofrecido. El organizador ha recibido un mensaje.'); vRetiro(r.id); });
     const bq = document.getElementById('rt-quitar'); if (bq) bq.onclick = async () => { const m = prompt('¿Quieres explicar el motivo? (se enviará por mensaje)', ''); if (m === null) return; await act(() => api('POST', `retiros/${r.id}/quitar-cura`, { mensaje: m })); vRetiro(r.id); };
-    document.getElementById('rt-share').onclick = async () => { const u = location.origin + '/#retiros/r/' + r.id; try { if (navigator.share) await navigator.share({ title: r.titulo, url: u }); else { await navigator.clipboard.writeText(u); T('Enlace copiado.'); } } catch (x) {} };
+    document.getElementById('rt-share').onclick = async () => { const u = r.inv ? location.origin + '/#retiros/i/' + r.inv : location.origin + '/#retiros/r/' + r.id; try { if (navigator.share) await navigator.share({ title: r.titulo, url: u }); else { await navigator.clipboard.writeText(u); T('Enlace copiado.'); } } catch (x) {} };
   }
 
   function fichaInscripcion(r, otro) {
@@ -239,11 +248,13 @@ const RT = (function () {
       <fieldset><legend>Contacto de emergencia</legend><div class="rt-two">${campo('emergenciaNombre', 'Nombre', { req: 1, max: 80, half: 1 })}${campo('emergenciaTel', 'Teléfono', { type: 'tel', req: 1, max: 30, half: 1, im: 'tel' })}</div></fieldset>
       <fieldset id="rt-tutor" hidden><legend>Menor de edad: autorización</legend><div id="rt-tutorc"></div>
         ${chk('tutorOk', 'Como padre, madre o tutor, <b>autorizo</b> su participación en el retiro y que, en caso de urgencia, los responsables actúen y busquen atención médica.')}</fieldset>
-      <fieldset><legend>Salud y alimentación</legend>${campo('salud', 'Alergias, intolerancias, dieta o medicación', { area: 1, rows: 2, max: 800, opt: 1, ph: 'p. ej. alergia a frutos secos, vegetariano, toma insulina' })}
-        ${chk('saludOk', 'Consiento expresamente que el organizador use estos datos de salud solo para cuidar de quien va al retiro. Se borran 30 días después.', { cls: 'small' })}</fieldset>
+      ${campo('invita', '¿Quién te ha invitado?', { max: 100, opt: 1, ph: 'Nombre de quien te habló del retiro' })}
+      <fieldset><legend>Salud y alimentación</legend>${campo('dieta', 'Alergias o intolerancias alimentarias y dieta', { area: 1, rows: 2, max: 400, opt: 1, ph: 'p. ej. celiaquía, alergia a frutos secos, vegetariano' })}
+        ${campo('salud', 'Otra información de salud', { area: 1, rows: 2, max: 800, opt: 1, ph: 'p. ej. toma insulina, asma, movilidad reducida' })}
+        ${chk('saludOk', 'Consiento expresamente que el organizador y su equipo usen estos datos solo para cuidar de quien va al retiro, y que la cocina de la casa conozca las alergias y la dieta (con el nombre y la inicial del apellido). Se borran 30 días después.', { cls: 'small' })}</fieldset>
       ${chk('imagenOk', 'Acepto salir en fotos o vídeos del retiro que el organizador pueda compartir (opcional).', { cls: 'small' })}
       ${r.normas ? chk('normasOk', 'He leído y acepto las normas del retiro.', { req: 1 }) : ''}
-      <p class="rt-small">${I.escudo} Solo el organizador verá esta ficha.</p>
+      <p class="rt-small">${I.escudo} Solo verán esta ficha el organizador y quienes él autorice de su equipo.</p>
       <p class="eerr" hidden></p><button class="btn guard wide" type="submit">${r.libres > 0 ? 'Confirmar inscripción' : 'Apuntarme a la lista de espera'}</button></form>`;
     const f = document.getElementById('rt-insf');
     const tutor = () => {
@@ -255,8 +266,8 @@ const RT = (function () {
     f.querySelectorAll('[data-quien]').forEach(b => b.onclick = () => setQuien(b.dataset.quien));
     f.nacimiento.onchange = tutor; setQuien(quien);
     form(f, async d => {
-      if (d.salud && !d.saludOk) throw new Error('Marca el consentimiento de salud o deja vacío ese campo.');
-      d.propio = quien === 'yo';
+      if ((d.salud || d.dieta) && !d.saludOk) throw new Error('Marca el consentimiento de salud o deja vacíos esos campos.');
+      d.propio = quien === 'yo'; d.inv = r.inv || invDe(r.id);
       const x = await api('POST', `retiros/${r.id}/inscribir`, d);
       T(x.espera ? `<b>Estás en la lista de espera</b> (puesto ${x.posicion}). Si se libera una plaza, te avisamos por mensaje.` : `<b>¡Inscrito!</b> Quedan ${x.libres} plazas. Añádelo a tu calendario.`, 7000);
       vRetiro(r.id);
@@ -269,38 +280,54 @@ const RT = (function () {
     const g = RID;
     if (!ME) return loginPara();
     const r = await api('GET', 'retiros/' + id);
-    if (!r.soyOrganizador) { if (g === RID) el().innerHTML = vacio('Solo el organizador puede gestionar este retiro.'); return; }
+    if (!GEST(r.miNivel)) { if (g !== RID) return; if (r.miNivel) return go('retiros/dia/' + id); el().innerHTML = vacio('Solo el organizador y su equipo de coordinación pueden gestionar este retiro.'); return; }
+    const dueno = r.miNivel === 'dueno', empezado = r.inicio <= ahoraS();
     const L = r.inscritosLista || [], ins = L.filter(i => i.estado === 'inscrito'), esp = L.filter(i => i.estado === 'espera');
-    const pagados = ins.filter(i => i.pagado).length, salud = ins.filter(i => i.salud).length, menores = ins.filter(i => i.tutor).length;
+    const pagados = ins.filter(i => i.pagado).length, salud = ins.filter(i => i.salud || i.dieta).length, menores = ins.filter(i => i.tutor).length;
     const pendCura = (r.peticiones || []).filter(p => p.estado === 'pendiente');
     const fila = (i, n) => `<tr><td>${n}</td><td><b>${e(i.asistente)}</b>${i.asistente !== i.cuenta ? `<br><small>por ${e(i.cuenta)}</small>` : ''}</td><td>${i.edad ?? '—'}</td>
       <td>${i.telefono ? `<a href="tel:${e(i.telefono.replace(/[^\d+]/g, ''))}">${e(i.telefono)}</a>` : '—'}</td><td><small>${e(i.emergencia || '—')}</small></td>
-      <td>${i.salud ? `<span class="tag warn">${e(i.salud)}</span>` : '—'}</td><td>${i.tutor ? `<small>${e(i.tutor)}</small>` : '—'}</td><td>${i.imagen ? 'Sí' : 'No'}</td>
+      <td>${i.dieta || i.salud ? [i.dieta, i.salud].filter(Boolean).map(x => `<span class="tag warn">${e(x)}</span>`).join(' ') : '—'}</td><td><small>${e(i.invita || '—')}</small></td><td>${i.tutor ? `<small>${e(i.tutor)}</small>` : '—'}</td><td>${i.imagen ? 'Sí' : 'No'}</td>
       <td>${i.estado === 'inscrito' ? `<label class="tgl"><input type="checkbox" data-pago="${i.id}" ${i.pagado ? 'checked' : ''}><span>${i.pagado ? 'Pagado' : 'Pendiente'}</span></label>` : '<em class="tag">Espera</em>'}</td>
       <td><button type="button" class="lnk" data-quita="${i.id}">Anular</button></td></tr>`;
-    const thead = '<thead><tr><th>#</th><th>Asistente</th><th>Edad</th><th>Teléfono</th><th>Emergencia</th><th>Salud</th><th>Tutor</th><th>Fotos</th><th>Pago</th><th></th></tr></thead>';
+    const thead = '<thead><tr><th>#</th><th>Asistente</th><th>Edad</th><th>Teléfono</th><th>Emergencia</th><th>Salud y dieta</th><th>Invita</th><th>Tutor</th><th>Fotos</th><th>Pago</th><th></th></tr></thead>';
     if (g !== RID) return;
     el().innerHTML = `${volver('retiros/r/' + r.id, 'Ver ficha pública')}<h1 class="rt-h1">${e(r.titulo)}</h1><p class="rt-pub">${I.cal}${e(rango(r.inicio, r.fin))} · ${e(r.ciudad)} ${demoTag(r)}${r.estado === 'cancelado' ? ' <em class="tag">Cancelado</em>' : ''}</p>
       <div class="rt-stats"><div><b>${ins.length}<small>/${r.plazas}</small></b><span>Inscritos</span></div><div><b>${esp.length}</b><span>Lista de espera</span></div>
         <div><b>${ins.length - pagados}</b><span>Pagos pendientes</span></div><div><b>${salud}</b><span>Alergias o dieta</span></div><div><b>${menores}</b><span>Menores</span></div>
         <div class="${r.cura ? 'ok' : 'warn'}"><b>${r.cura ? I.ok : '!'}</b><span>${r.cura ? e(r.cura.nombre) : 'Sin sacerdote'}</span></div></div>
-      <div class="rt-acts"><a class="btn ghost sm" href="#retiros/editar/${r.id}">Editar retiro</a><button type="button" class="btn ghost sm" id="rt-csv">Descargar lista (CSV)</button>${!r.espacio ? '<a class="btn ghost sm" href="#retiros/espacios">Reservar espacio</a>' : ''}${r.estado !== 'cancelado' ? '<button type="button" class="btn ghost sm" id="rt-cancel">Cancelar retiro</button>' : ''}</div>
-      ${!r.cura && r.estado !== 'cancelado' ? `<section class="rt-box glass"><h3>Sacerdote</h3>${pendCura.length ? `<ul class="rt-rows">${pendCura.map(p => `<li><span><b>${e(p.nombre)}</b> · ${p.origen === 'cura' ? 'se ha ofrecido' : 'invitado, esperando respuesta'}</span>${p.origen === 'cura' ? `<span><button class="btn guard sm" data-pet="${p.id}" data-ac="1">Aceptar</button><button class="btn ghost sm" data-pet="${p.id}" data-ac="0">No, gracias</button></span>` : `<a class="btn ghost sm" href="#retiros/mensajes/${p.cura}">Escribir</a>`}</li>`).join('')}</ul>` : ''}
+      <div class="rt-acts"><a class="btn guard sm" href="#retiros/dia/${r.id}">${I.llave}Día del retiro</a><a class="btn ghost sm" href="#retiros/editar/${r.id}">Editar retiro</a><button type="button" class="btn ghost sm" id="rt-csv">Descargar lista (CSV)</button>${!r.espacio && dueno ? '<a class="btn ghost sm" href="#retiros/espacios">Reservar espacio</a>' : ''}${r.estado !== 'cancelado' && dueno ? '<button type="button" class="btn ghost sm" id="rt-cancel">Cancelar retiro</button>' : ''}</div>
+      ${r.oculto && r.estado !== 'cancelado' ? `<section class="rt-box glass"><h3>Invitación ${'<em class="tag">Retiro privado</em>'}</h3><p class="rt-small">No aparece en la web. Comparte este enlace solo con quien quieras invitar; quien lo tenga puede verlo y apuntarse.</p>
+        <div class="rt-acts"><a class="btn guard sm" href="https://wa.me/?text=${encodeURIComponent(`Te invito al retiro «${r.titulo}» (${rango(r.inicio, r.fin)}). Toda la información y la inscripción, aquí: ${location.origin}/#retiros/i/${r.invitacion}`)}" target="_blank" rel="noopener">${I.chat}Invitar por WhatsApp</a><button type="button" class="btn ghost sm" data-cpl="${e(location.origin + '/#retiros/i/' + r.invitacion)}">Copiar enlace</button>${dueno ? '<button type="button" class="lnk" data-nuevoinv="retiro">Crear enlace nuevo</button>' : ''}</div></section>` : ''}
+      <section class="rt-box glass" id="rt-equipo"><h3>Equipo</h3><p class="rt-small">Cargando…</p></section>
+      ${!r.cura && r.estado !== 'cancelado' && dueno ? `<section class="rt-box glass"><h3>Sacerdote</h3>${pendCura.length ? `<ul class="rt-rows">${pendCura.map(p => `<li><span><b>${e(p.nombre)}</b> · ${p.origen === 'cura' ? 'se ha ofrecido' : 'invitado, esperando respuesta'}</span>${p.origen === 'cura' ? `<span><button class="btn guard sm" data-pet="${p.id}" data-ac="1">Aceptar</button><button class="btn ghost sm" data-pet="${p.id}" data-ac="0">No, gracias</button></span>` : `<a class="btn ghost sm" href="#retiros/mensajes/${p.cura}">Escribir</a>`}</li>`).join('')}</ul>` : ''}
         <p class="rt-small">Sacerdotes sin compromisos esas fechas. Si acepta tu invitación, queda confirmado y bloqueado en su agenda.</p><div id="rt-curasdisp"><p class="rt-small">Buscando…</p></div></section>` : ''}
       ${r.estado !== 'cancelado' && L.length ? '<section class="rt-box glass" id="rt-cartasg"><h3>Cartas</h3><p class="rt-small">Cargando…</p></section>' : ''}
       <section class="rt-box glass"><h3>Escribir a los inscritos</h3><form id="rt-bc" class="eform">${campo('texto', 'Mensaje', { area: 1, rows: 3, max: 2000, req: 1, ph: 'p. ej. Recordad traer saco de dormir. Salimos a las 18:00 desde la parroquia.' })}
-        <div class="rt-two">${campo('a', 'Para', { sel: [['inscritos', 'Inscritos'], ['espera', 'Lista de espera'], ['todos', 'Todos']], half: 1 })}<div class="efld half"><span>&nbsp;</span><button class="btn guard" type="submit">Enviar a cada uno</button></div></div><p class="eerr" hidden></p></form></section>
+        <div class="rt-two">${campo('a', 'Para', { sel: [['inscritos', 'Inscritos'], ['espera', 'Lista de espera'], ['todos', 'Todos los inscritos'], ['equipo', 'El equipo']], half: 1 })}<div class="efld half"><span>&nbsp;</span><button class="btn guard" type="submit">Enviar a cada uno</button></div></div><p class="eerr" hidden></p></form></section>
       <section class="rt-box glass"><h3>Inscritos (${ins.length})</h3>${ins.length ? `<div class="rt-tablew"><table class="rt-tabla">${thead}<tbody>${ins.map((i, n) => fila(i, n + 1)).join('')}</tbody></table></div>` : '<p class="rt-small">Todavía no hay inscritos. Comparte el enlace del retiro.</p>'}
         <p class="rt-small">${I.escudo} Los datos de salud, contacto y tutores se borran solos 30 días después del retiro. Úsalos solo para este retiro.</p></section>
+      ${r.estado !== 'cancelado' && !r.demo ? `<section class="rt-box glass"><h3>Después del retiro</h3>
+        <ul class="rt-rows"><li><span><b>Grupo del retiro</b><br><small>Un chat para seguir en contacto. Cada participante decide si se une; todos los mensajes los ve el grupo y se pueden denunciar.</small></span><span>${r.grupo ? `<a class="btn ghost sm" href="#retiros/grupo/${r.id}">Abrir el grupo</a><button type="button" class="lnk" data-grupo="0">Cerrarlo</button>` : '<button type="button" class="btn guard sm" data-grupo="1">Abrir el grupo</button>'}</span></li></ul>
+        <div id="rt-vals">${empezado ? '<p class="rt-small">Cargando valoraciones…</p>' : '<p class="rt-small">Cuando empiece el retiro, los participantes podrán valorarlo (de forma anónima para ti) y opinar sobre la casa.</p>'}</div></section>` : ''}
       ${esp.length ? `<section class="rt-box glass"><h3>Lista de espera (${esp.length})</h3><p class="rt-small">Cuando alguien cancela, la primera persona de la lista pasa a inscrita y recibe un mensaje. Para dar más plazas, sube el número de plazas en «Editar retiro».</p><div class="rt-tablew"><table class="rt-tabla">${thead}<tbody>${esp.map((i, n) => fila(i, n + 1)).join('')}</tbody></table></div></section>` : ''}`;
-    document.getElementById('rt-csv').onclick = () => csv([['Nº', 'Estado', 'Asistente', 'Edad', 'Teléfono', 'Emergencia', 'Salud/dieta', 'Tutor', 'Fotos', 'Pagado', 'Inscrito por', 'Fecha']]
-      .concat(L.map((i, n) => [n + 1, i.estado, i.asistente, i.edad ?? '', i.telefono, i.emergencia, i.salud, i.tutor, i.imagen ? 'Sí' : 'No', i.pagado ? 'Sí' : 'No', i.cuenta, i.creado.slice(0, 10)])), `inscritos-${r.id}.csv`);
+    document.getElementById('rt-csv').onclick = () => csv([['Nº', 'Estado', 'Asistente', 'Edad', 'Teléfono', 'Emergencia', 'Salud/dieta', 'Tutor', 'Fotos', 'Pagado', 'Inscrito por', 'Fecha', 'Le invita']]
+      .concat(L.map((i, n) => [n + 1, i.estado, i.asistente, i.edad ?? '', i.telefono, i.emergencia, [i.dieta, i.salud].filter(Boolean).join(' · '), i.tutor, i.imagen ? 'Sí' : 'No', i.pagado ? 'Sí' : 'No', i.cuenta, i.creado.slice(0, 10), i.invita || ''])), `inscritos-${r.id}.csv`);
     const bc = document.getElementById('rt-cancel'); if (bc) bc.onclick = async () => { const m = prompt('¿Cancelar el retiro? Se avisará por mensaje a todos los inscritos y al sacerdote. Puedes escribir un motivo:', ''); if (m === null) return; await act(() => api('POST', `retiros/${r.id}/cancelar`, { motivo: m }), 'Retiro cancelado.'); vGestion(id); };
     el().querySelectorAll('[data-pago]').forEach(c => c.onchange = async () => { if (await act(() => api('POST', 'inscripciones/' + c.dataset.pago, { pagado: c.checked }))) c.nextElementSibling.textContent = c.checked ? 'Pagado' : 'Pendiente'; });
     el().querySelectorAll('[data-quita]').forEach(b => b.onclick = async () => { const m = prompt('¿Anular esta inscripción? Se avisará por mensaje. Motivo (opcional):', ''); if (m === null) return; await act(() => api('POST', `retiros/${r.id}/desinscribir`, { inscripcion: +b.dataset.quita, motivo: m }), 'Inscripción anulada.'); vGestion(id); });
     el().querySelectorAll('[data-pet]').forEach(b => b.onclick = async () => { await act(() => api('POST', `peticiones/${b.dataset.pet}/responder`, { acepta: b.dataset.ac === '1' }), b.dataset.ac === '1' ? 'Sacerdote confirmado.' : 'Respuesta enviada.'); vGestion(id); });
     form(document.getElementById('rt-bc'), async d => { const x = await api('POST', `retiros/${r.id}/mensaje`, d); T(`Mensaje enviado a ${x.enviados} ${x.enviados === 1 ? 'persona' : 'personas'}.`); document.getElementById('rt-bc').reset(); });
     const cg = document.getElementById('rt-cartasg'); if (cg) cartasGestion(r, cg).catch(x => { cg.innerHTML = vacio(e(x.message)); });
+    el().querySelectorAll('[data-cpl]').forEach(b => b.onclick = () => copiar(b.dataset.cpl));
+    el().querySelectorAll('[data-nuevoinv]').forEach(b => b.onclick = async () => { if (!confirm('¿Crear un enlace nuevo? El anterior dejará de funcionar.')) return; if (await act(() => api('POST', `retiros/${r.id}/nuevo-enlace`, { tipo: b.dataset.nuevoinv }), 'Enlace nuevo creado.')) vGestion(id); });
+    el().querySelectorAll('[data-grupo]').forEach(b => b.onclick = async () => { const ab = b.dataset.grupo === '1'; if (!ab && !confirm('¿Cerrar el grupo? Nadie podrá escribir hasta que lo vuelvas a abrir.')) return; if (await act(() => api('POST', `retiros/${r.id}/grupo/abrir`, { abrir: ab }), ab ? 'Grupo abierto. Los participantes lo verán en la ficha del retiro y en su panel.' : 'Grupo cerrado.')) vGestion(id); });
+    equipoGestion(r, document.getElementById('rt-equipo')).catch(x => { const q = document.getElementById('rt-equipo'); if (q) q.innerHTML = vacio(e(x.message)); });
+    const vb = document.getElementById('rt-vals');
+    if (vb && empezado) api('GET', `retiros/${r.id}/valoraciones`).then(v => { if (g !== RID) return; const est = n => n == null ? '—' : `${String(n).replace('.', ',')} / 5`;
+      vb.innerHTML = v.n ? `<div class="rt-stats"><div><b>${est(v.media)}</b><span>Valoración media (${v.n})</span></div>${r.espacio ? `<div><b>${est(v.mediaEspacio)}</b><span>La casa</span></div>` : ''}</div>
+        ${v.comentarios.length ? `<h4>Lo que dicen (anónimo)</h4><ul class="rt-quien">${v.comentarios.map(x => `<li>${'★'.repeat(x.nota)} ${e(x.texto)}</li>`).join('')}</ul>` : ''}${v.espacio.length ? `<h4>Sobre la casa</h4><ul class="rt-quien">${v.espacio.map(x => `<li>${'★'.repeat(x.nota)} ${e(x.texto)}</li>`).join('')}</ul>` : ''}`
+        : '<p class="rt-small">Todavía no hay valoraciones. Los participantes ven el botón «Valorar el retiro» en su panel cuando termina.</p>'; }).catch(() => {});
     const cd = document.getElementById('rt-curasdisp');
     if (cd) {
       const C = (await api('GET', 'curas')).filter(c => !c.demo);
@@ -317,9 +344,9 @@ const RT = (function () {
   async function vFormRetiro(id) {
     const g = RID;
     if (!ME) return loginPara();
-    if (!has('organizador')) { if (g === RID) el().innerHTML = vacio('Para publicar retiros activa el perfil de organizador.', '<a class="btn guard sm" href="#retiros/panel/cuenta">Activar en Mi panel</a>'); return; }
+    if (!id && !has('organizador')) { if (g === RID) el().innerHTML = vacio('Para publicar retiros activa el perfil de organizador.', '<a class="btn guard sm" href="#retiros/panel/cuenta">Activar en Mi panel</a>'); return; }
     const r = id ? await api('GET', 'retiros/' + id) : { plazas: 40, espera: true };
-    if (id && !r.soyOrganizador) { if (g === RID) el().innerHTML = vacio('Solo el organizador puede editar este retiro.'); return; }
+    if (id && !GEST(r.miNivel)) { if (g === RID) el().innerHTML = vacio('Solo el organizador y la coordinación pueden editar este retiro.'); return; }
     if (g !== RID) return;
     el().innerHTML = `${volver(id ? 'retiros/gestion/' + id : 'retiros/panel/organizador', id ? 'Volver a la gestión' : 'Mi panel')}<h1 class="rt-h1">${id ? 'Editar retiro' : 'Nuevo retiro'}</h1>
     <form id="rt-fr" class="eform rt-form glass">
@@ -329,6 +356,7 @@ const RT = (function () {
       <div class="rt-two">${campo('inicio', 'Empieza', { type: 'datetime-local', req: 1, v: r.inicio, half: 1 })}${campo('fin', 'Termina', { type: 'datetime-local', req: 1, v: r.fin, half: 1 })}</div>
       <div class="rt-two">${campo('lugar', 'Lugar', { max: 200, v: r.lugar, ph: 'Casa de ejercicios…', half: 1, opt: 1 })}${campo('ciudad', 'Ciudad', { req: 1, max: 80, v: r.ciudad, half: 1 })}</div>
       ${campo('descripcion', 'Descripción', { area: 1, rows: 4, max: 4000, v: r.descripcion, opt: 1, ph: 'Qué es este retiro y a quién va dirigido' })}
+      ${chk('oculto', '<b>Retiro privado, solo con invitación.</b> No aparece en la lista ni en el calendario de la web: solo puede verlo y apuntarse quien reciba el enlace de invitación (como Emaús o Effetá).', { v: r.oculto })}
       <h3>Plazas e inscripción</h3>
       <div class="rt-two">${campo('plazas', 'Plazas', { type: 'number', req: 1, min: 1, maxv: 5000, v: r.plazas, half: 1 })}${campo('precio', 'Precio', { max: 120, v: r.precio, opt: 1, ph: '60 € (alojamiento y comidas)', half: 1 })}</div>
       <div class="rt-two">${campo('edadMin', 'Edad mínima', { type: 'number', min: 0, maxv: 120, v: r.edadMin, half: 1, opt: 1 })}${campo('edadMax', 'Edad máxima', { type: 'number', min: 0, maxv: 120, v: r.edadMax, half: 1, opt: 1 })}</div>
@@ -419,7 +447,7 @@ const RT = (function () {
   function precioCab(s) { return s.precioPersona ? `<b>${fmtE(s.precioPersona)}</b> persona/noche` : s.precioNoche ? `<b>${fmtE(s.precioNoche)}</b> noche` : s.precio ? e(s.precio) : 'Precio a consultar'; }
   function tarjetaEspacio(s) {
     return `<a class="rt-ec glass" href="#retiros/espacio/${s.id}"><div class="ph">${s.portada ? `<img src="${fotoUrl(s.portada)}" alt="" loading="lazy">` : I.casa}${s.demo ? '<em class="tag demo">Ejemplo</em>' : ''}</div>
-      <div class="bd"><b>${e(s.nombre)}</b><small>${I.pin}${e(s.ciudad)}</small><small>${I.gente}Hasta ${s.capacidad} personas${s.habitaciones ? ` · ${s.habitaciones} habitaciones` : ''}</small><span class="pr">${precioCab(s)}</span></div></a>`;
+      <div class="bd"><b>${e(s.nombre)}</b>${s.nnotas ? `<small class="rt-nota">★ ${String(s.nota).replace('.', ',')} · ${s.nnotas} ${s.nnotas === 1 ? 'valoración' : 'valoraciones'}</small>` : ''}<small>${I.pin}${e(s.ciudad)}</small><small>${I.gente}Hasta ${s.capacidad} personas${s.habitaciones ? ` · ${s.habitaciones} habitaciones` : ''}</small><span class="pr">${precioCab(s)}</span></div></a>`;
   }
   async function vEspacios() {
     const g = RID;
@@ -464,6 +492,7 @@ const RT = (function () {
           ${s.servicios ? `<h3 class="rt-h3">Qué ofrece</h3><ul class="rt-chips">${s.servicios.split(/[,\n]/).map(x => x.trim()).filter(Boolean).map(x => `<li>${I.ok}${e(x)}</li>`).join('')}</ul>` : ''}
           ${s.normas ? `<h3 class="rt-h3">${I.escudo}Normas de la casa</h3><div class="rt-desc sm">${nl(s.normas)}</div>` : ''}
           ${s.precio ? `<h3 class="rt-h3">${I.euro}Precios</h3><p>${e(s.precio)}</p>` : ''}
+          ${s.nnotas ? `<h3 class="rt-h3">${I.estrella}★ ${String(s.nota).replace('.', ',')} · ${s.nnotas} ${s.nnotas === 1 ? 'valoración' : 'valoraciones'} de organizadores y participantes</h3>${(s.resenas || []).length ? `<div class="rt-resenas">${s.resenas.map(x => `<blockquote><span>${'★'.repeat(x.nota)}</span>${nl(x.texto)}<small>Participante de un retiro · ${e(MES[+x.mes.slice(5, 7) - 1])} ${x.mes.slice(0, 4)}</small></blockquote>`).join('')}</div>` : ''}` : ''}
           ${s.mio ? `<section class="rt-box glass"><h3>Tu espacio</h3><div class="rt-acts"><a class="btn guard sm" href="#retiros/espacio-editar/${s.id}">Editar datos, precios y fotos</a><a class="btn ghost sm" href="#retiros/panel/espacio">Mi panel</a></div>
             <h4>Reservas y bloqueos</h4>${reservasMias.length ? `<ul class="rt-rows">${reservasMias.map(x => `<li><span><b>${e(rango(x.inicio, x.fin))}</b> · ${x.estado === 'bloqueo' ? 'Bloqueado por ti' + (x.mensaje ? ': ' + e(x.mensaje) : '') : e(x.quien) + (x.personas ? ` · ${x.personas} personas` : '') + (x.retiro_titulo ? ` · «${e(x.retiro_titulo)}»` : '')} <em class="tag${x.estado === 'confirmada' ? ' ok' : ''}">${est[x.estado]}</em>${x.mensaje && x.estado !== 'bloqueo' ? `<br><small>${e(x.mensaje)}</small>` : ''}</span><span>${x.estado === 'pendiente' ? `<button class="btn guard sm" data-res="${x.id}" data-a="confirmar">Confirmar</button><button class="btn ghost sm" data-res="${x.id}" data-a="rechazar">Rechazar</button>` : `<button class="btn ghost sm" data-res="${x.id}" data-a="cancelar">${x.estado === 'bloqueo' ? 'Desbloquear' : 'Cancelar'}</button>`}${x.estado !== 'bloqueo' ? `<a class="btn ghost sm" href="#retiros/mensajes/${x.usuario}">Escribir</a>` : ''}</span></li>`).join('')}</ul>` : '<p class="rt-small">No tienes reservas próximas.</p>'}</section>` : ''}
         </div><aside class="rt-side glass book"><p class="rt-price">${precioCab(s)}</p>${mesGrid(CALM.getFullYear(), CALM.getMonth(), marca, { mini: 1, sel })}
@@ -687,6 +716,166 @@ const RT = (function () {
     box.querySelectorAll('[data-nuevo]').forEach(b => b.onclick = async () => { if (!confirm('¿Crear un enlace nuevo? El anterior dejará de funcionar y tendrás que enviar el nuevo.')) return; if (await act(() => api('POST', `inscripciones/${b.dataset.nuevo}/nuevo-enlace`, {}), 'Enlace nuevo creado.')) re(); });
   }
 
+  // ---------- equipo ----------
+  const MINI = m => m || 'Sin ministerio';
+  async function equipoGestion(r, box) {
+    const g = RID, d = await api('GET', `retiros/${r.id}/equipo`);
+    if (g !== RID || !box || !document.body.contains(box)) return;
+    const dueno = d.nivel === 'dueno', url = d.token ? location.origin + '/#retiros/equipo/' + d.token : '';
+    const grupos = {}; d.lista.forEach(m => { const k = m.rol === 'coordinador' ? 'Coordinación' : MINI(m.ministerio); (grupos[k] = grupos[k] || []).push(m); });
+    box.innerHTML = `<h3>Equipo <em class="tag">${d.lista.length + 1} ${d.lista.length ? 'personas' : 'persona'}</em></h3>
+      <p class="rt-small">Los servidores se unen con este enlace (hace falta cuenta y ser mayor de edad). <b>Coordinación</b> gestiona el retiro contigo: inscritos, fichas, cartas y habitaciones. <b>Servidores</b> solo ven el día del retiro (llegadas y habitaciones) y, si les das permiso, las alergias y la dieta.</p>
+      ${url ? `<div class="rt-acts"><a class="btn guard sm" href="https://wa.me/?text=${encodeURIComponent(`Únete al equipo del retiro «${r.titulo}» en Hoy hay misa: ${url}`)}" target="_blank" rel="noopener">${I.chat}Invitar al equipo</a><button type="button" class="btn ghost sm" data-cpe="${e(url)}">Copiar enlace</button>${dueno ? '<button type="button" class="lnk" data-nuevoeq>Crear enlace nuevo</button>' : ''}</div>` : ''}
+      <ul class="rt-rows"><li><span><b>${e(d.organizador.nombre)}</b> <em class="tag ok">Organizador</em></span></li>
+      ${Object.keys(grupos).sort().map(k => grupos[k].map(m => `<li><span><b>${e(m.nombre)}</b> <em class="tag${m.rol === 'coordinador' ? ' ok' : ''}">${e(k)}</em>${m.salud && m.rol !== 'coordinador' ? ' <em class="tag warn">Ve alergias</em>' : ''}${m.dieta ? `<br><small>Dieta: ${e(m.dieta)}</small>` : ''}</span>
+        <span>${dueno ? `<select data-min="${m.id}" aria-label="Ministerio">${['', ...d.ministerios].map(x => `<option value="${e(x)}"${x === m.ministerio ? ' selected' : ''}>${e(x || 'Ministerio…')}</option>`).join('')}</select>
+          <select data-rol="${m.id}" aria-label="Permisos"><option value="servidor"${m.rol === 'servidor' && !m.salud ? ' selected' : ''}>Servidor</option><option value="servidor+salud"${m.rol === 'servidor' && m.salud ? ' selected' : ''}>Servidor + alergias</option><option value="coordinador"${m.rol === 'coordinador' ? ' selected' : ''}>Coordinación</option></select>
+          <button type="button" class="lnk" data-saca="${m.id}">Quitar</button>` : ''}${m.yo && !dueno ? `<button type="button" class="lnk" data-saca="${m.id}" data-yo="1">Salir del equipo</button>` : ''}${!m.yo ? `<a class="btn ghost sm" href="#retiros/mensajes/${m.usuario}">Escribir</a>` : ''}</span></li>`).join('')).join('')}</ul>`;
+    const re = () => equipoGestion(r, box);
+    box.querySelectorAll('[data-cpe]').forEach(b => b.onclick = () => copiar(b.dataset.cpe));
+    box.querySelectorAll('[data-nuevoeq]').forEach(b => b.onclick = async () => { if (!confirm('¿Crear un enlace nuevo para el equipo? El anterior dejará de funcionar.')) return; if (await act(() => api('POST', `retiros/${r.id}/nuevo-enlace`, { tipo: 'equipo' }), 'Enlace nuevo creado.')) re(); });
+    const guarda = async id => { const m = d.lista.find(x => x.id === +id), rol = box.querySelector(`[data-rol="${id}"]`).value, min = box.querySelector(`[data-min="${id}"]`).value;
+      if (await act(() => api('POST', 'equipo/' + id, { rol: rol === 'coordinador' ? 'coordinador' : 'servidor', salud: rol === 'servidor+salud', ministerio: min }), 'Guardado.')) re(); };
+    box.querySelectorAll('[data-rol],[data-min]').forEach(x => x.onchange = () => guarda(x.dataset.rol || x.dataset.min));
+    box.querySelectorAll('[data-saca]').forEach(b => b.onclick = async () => { if (!confirm(b.dataset.yo ? '¿Salir del equipo de este retiro?' : '¿Quitar a esta persona del equipo?')) return; if (await act(() => api('DELETE', 'equipo/' + b.dataset.saca))) { if (b.dataset.yo) go('retiros/panel'); else re(); } });
+  }
+  async function vEquipoUnirse(token) {
+    const g = RID, d = await api('GET', 'equipo/unirse/' + encodeURIComponent(token)), r = d.retiro;
+    if (g !== RID) return;
+    if (d.yaEstoy) return go('retiros/dia/' + r.id);
+    el().innerHTML = `<div class="rt-carta"><p class="rt-eyebrow">${I.gente}Equipo del retiro</p><h1 class="rt-h1">${e(r.titulo)}</h1><p class="rt-pub">${I.cal}${e(rango(r.inicio, r.fin))} · ${e(r.ciudad)} · organiza ${e(r.organizador.nombre)}</p>
+      <p class="rt-lead">Te han invitado a servir en este retiro. Al unirte verás el día del retiro (llegadas, habitaciones) y podrás hablar con el organizador. Él decide tu ministerio y tus permisos.</p>
+      ${!ME ? `<section class="rt-box glass"><p>Para unirte necesitas una cuenta (gratis, un minuto).</p><a class="btn guard" href="#retiros/entrar?sig=${encodeURIComponent('retiros/equipo/' + token)}">Entrar o crear cuenta</a></section>`
+        : edadDe(ME.nacimiento) < 18 ? vacio('Para formar parte del equipo hay que ser mayor de edad.')
+        : `<section class="rt-box glass"><form id="rt-eqf" class="eform">${campo('ministerio', '¿En qué vas a ayudar?', { sel: [['', 'Aún no lo sé'], ...d.ministerios.map(x => [x, x])] })}
+          ${campo('dieta', 'Alergias o dieta (para la cocina)', { opt: 1, max: 400, ph: 'p. ej. sin gluten, vegetariano' })}
+          ${chk('ok', 'Consiento que el organizador, su equipo y la cocina de la casa conozcan mi dieta o alergias para este retiro. Se borran 30 días después.', { cls: 'small' })}
+          <p class="eerr" hidden></p><button class="btn guard" type="submit">Unirme al equipo</button></form></section>`}</div>`;
+    const f = document.getElementById('rt-eqf');
+    if (f) form(f, async v => { if (v.dieta && !v.ok) throw new Error('Marca el consentimiento o deja vacía la dieta.'); await api('POST', 'equipo/unirse/' + encodeURIComponent(token), v); T('<b>¡Ya eres del equipo!</b>'); go('retiros/dia/' + r.id); });
+  }
+
+  // ---------- día del retiro ----------
+  const COMIDA_ORDEN = { Desayuno: 0, Comida: 1, Cena: 2 };
+  function tablaComidas(cs, total) {
+    const dias = {}; cs.forEach(x => { (dias[x.dia] = dias[x.dia] || []).push(x.comida); });
+    return `<div class="rt-tablew"><table class="rt-tabla rt-comidas"><thead><tr><th>Día</th><th>Desayuno</th><th>Comida</th><th>Cena</th></tr></thead><tbody>${Object.keys(dias).map(d => `<tr><td><b>${e(fDia(d + 'T12:00'))}</b></td>${['Desayuno', 'Comida', 'Cena'].map(c => `<td>${dias[d].includes(c) ? `<b>${total}</b>` : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  async function vDia(id, tab) {
+    const g = RID;
+    if (!ME) return loginPara('retiros/dia/' + id);
+    const d = await api('GET', `retiros/${id}/dia`), r = d.retiro, gest = GEST(d.nivel);
+    if (g !== RID) return;
+    tab = ['llegadas', 'habitaciones', 'cocina'].includes(tab) ? tab : 'llegadas';
+    const P = d.personas, I_ = P.filter(x => x.tipo === 'i'), H = d.habitaciones;
+    const enHab = h => P.filter(x => x.habitacion === h);
+    const llegados = I_.filter(x => x.llegada).length;
+    let h = `${volver(gest ? 'retiros/gestion/' + id : 'retiros/r/' + id, gest ? 'Gestión del retiro' : 'Ficha del retiro')}<p class="rt-eyebrow">${I.llave}Día del retiro</p><h1 class="rt-h1">${e(r.titulo)}</h1><p class="rt-pub">${I.cal}${e(rango(r.inicio, r.fin))}</p>
+      <div class="rt-seg rt-tabs">${[['llegadas', `Llegadas ${llegados}/${I_.length}`], ['habitaciones', 'Habitaciones'], ['cocina', 'Cocina']].map(([k, t]) => `<a href="#retiros/dia/${id}/${k}" aria-pressed="${k === tab}">${t}</a>`).join('')}</div>`;
+    if (tab === 'llegadas') {
+      h += `<section class="rt-box glass"><div class="rt-prog"><b>${llegados}</b> de ${I_.length} han llegado<div class="bar"><i style="width:${I_.length ? Math.round(llegados / I_.length * 100) : 0}%"></i></div></div>
+        <input type="search" id="rt-busca" class="rt-search" placeholder="Buscar por nombre…" autocomplete="off">
+        <ul class="rt-rows rt-llegadas">${I_.map(x => `<li data-n="${e(norm2(x.nombre))}" class="${x.llegada ? 'ok' : ''}"><label><input type="checkbox" data-lleg="${x.id}" ${x.llegada ? 'checked' : ''}><span><b>${e(x.nombre)}</b>${x.edad != null ? ` · ${x.edad} años` : ''}${x.habitacion ? ` · ${e((H.find(z => z.id === x.habitacion) || {}).nombre || '')}` : ''}${x.dieta ? `<br><small class="warn">${e(x.dieta)}</small>` : ''}</span></label>${x.llegada ? `<small>${e(x.llegada.slice(11, 16))}</small>` : ''}</li>`).join('') || '<li>No hay inscritos.</li>'}</ul>
+        <p class="rt-small">Se actualiza solo cada pocos segundos: podéis marcar llegadas desde varios móviles a la vez.</p></section>`;
+    }
+    if (tab === 'habitaciones') {
+      const sin = P.filter(x => !x.habitacion && (x.tipo === 'i' || x.tipo === 'e'));
+      const chip = x => `<button type="button" class="rt-chip${SEL && SEL.tipo === x.tipo && SEL.id === x.id ? ' sel' : ''}" draggable="${gest}" data-p="${x.tipo}:${x.id}">${e(x.nombre)}${x.equipo ? ` <small>${e(x.equipo)}</small>` : x.edad != null ? ` <small>${x.edad}</small>` : ''}</button>`;
+      h += `${gest ? `<section class="rt-box glass"><form id="rt-habf" class="eform"><div class="rt-two">${campo('nombre', 'Añadir habitaciones', { req: 1, max: 600, half: 1, ph: 'Hab. 1, Hab. 2, Hab. 3…', help: 'Separa varias con comas.' })}${campo('camas', 'Camas en cada una', { type: 'number', min: 1, maxv: 200, v: 2, half: 1 })}</div><p class="eerr" hidden></p><button class="btn guard sm" type="submit">${I.mas}Añadir</button></form>
+        <p class="rt-small">Arrastra cada nombre a su habitación. En el móvil: toca un nombre y luego la habitación.</p></section>` : ''}
+        <section class="rt-box glass rt-drop" data-hab="0"><h3>Sin habitación <em class="tag">${sin.length}</em></h3><div class="rt-chips2">${sin.map(chip).join('') || '<small>Todos tienen habitación.</small>'}</div></section>
+        <div class="rt-habs">${H.map(x => { const L = enHab(x.id); return `<section class="rt-box glass rt-drop${L.length >= x.camas ? ' full' : ''}" data-hab="${x.id}"><h3>${e(x.nombre)} <em class="tag${L.length >= x.camas ? ' ok' : ''}">${L.length}/${x.camas}</em>${gest ? ` <button type="button" class="lnk" data-borrah="${x.id}">Borrar</button>` : ''}</h3><div class="rt-chips2">${L.map(chip).join('') || '<small>Vacía</small>'}</div></section>`; }).join('') || (gest ? '' : vacio('Todavía no se han repartido habitaciones.'))}</div>`;
+    }
+    if (tab === 'cocina') {
+      const D = P.filter(x => x.dieta);
+      h += `<section class="rt-box glass rt-print"><h3>Para la cocina</h3><div class="rt-stats"><div><b>${d.total}</b><span>Personas en total</span></div><div><b>${I_.length}</b><span>Asistentes</span></div><div><b>${d.total - I_.length}</b><span>Equipo, organizador y sacerdote</span></div><div class="${D.length ? 'warn' : ''}"><b>${d.veoSalud ? D.length : '—'}</b><span>Dietas o alergias</span></div></div>
+        ${d.comidas.length ? tablaComidas(d.comidas, d.total) : ''}
+        <p class="rt-small">Comidas calculadas con el horario del retiro (desayuno 9:00, comida 14:00, cena 21:00). Ajusta con la casa si vuestro horario es distinto.</p>
+        <h4>Dietas y alergias</h4>${d.veoSalud ? (D.length ? `<ul class="rt-quien">${D.map(x => `<li><b>${e(x.nombre)}</b>: ${e(x.dieta)}</li>`).join('')}</ul>` : '<p class="rt-small">Nadie ha indicado alergias ni dieta.</p>') : '<p class="rt-small">No tienes permiso para ver alergias. Pídeselo al organizador.</p>'}
+        <div class="rt-acts"><button type="button" class="btn ghost sm" onclick="window.print()">Imprimir</button>${gest ? (d.cocinaToken ? `<button type="button" class="btn guard sm" data-cpl="${e(location.origin + '/#retiros/cocina/' + d.cocinaToken)}">Copiar enlace para la casa</button><button type="button" class="lnk" data-coc="0">Dejar de compartir</button>` : '<button type="button" class="btn guard sm" data-coc="1">Compartir con la casa</button>') : ''}</div>
+        ${gest ? '<p class="rt-small">El enlace para la casa muestra los números y las dietas con el nombre y la inicial del apellido, sin el resto de la ficha. Deja de funcionar dos días después del retiro.</p>' : ''}</section>`;
+    }
+    el().innerHTML = h;
+    const re = () => { if (g === RID) vDia(id, tab); };
+    el().querySelectorAll('[data-cpl]').forEach(b => b.onclick = () => copiar(b.dataset.cpl));
+    el().querySelectorAll('[data-coc]').forEach(b => b.onclick = async () => { let x; if (await act(async () => { x = await api('POST', `retiros/${id}/cocina`, { activar: b.dataset.coc === '1' }); })) { if (x.token) copiar(location.origin + '/#retiros/cocina/' + x.token, 'Enlace copiado: envíaselo a la casa.'); re(); } });
+    if (tab === 'llegadas') {
+      const bs = document.getElementById('rt-busca'); bs.oninput = () => { const q = norm2(bs.value); el().querySelectorAll('.rt-llegadas li[data-n]').forEach(li => li.hidden = q && !li.dataset.n.includes(q)); };
+      el().querySelectorAll('[data-lleg]').forEach(c => c.onchange = async () => { if (await act(() => api('POST', `retiros/${id}/llegada`, { id: +c.dataset.lleg, llegado: c.checked }))) { const q = bs.value; await vDia(id, tab); const b2 = document.getElementById('rt-busca'); if (b2 && q) { b2.value = q; b2.oninput(); } } else c.checked = !c.checked; });
+      POLL = setInterval(() => { if (!document.hidden && !document.activeElement?.matches('#rt-busca')) re(); }, 10000);
+    }
+    if (tab === 'habitaciones' && gest) {
+      const f = document.getElementById('rt-habf'); form(f, async v => { await api('POST', `retiros/${id}/habitaciones`, v); re(); });
+      el().querySelectorAll('[data-borrah]').forEach(b => b.onclick = async () => { if (!confirm('¿Borrar esta habitación? Quienes estén en ella quedarán sin habitación.')) return; if (await act(() => api('DELETE', 'habitaciones/' + b.dataset.borrah))) re(); });
+      const asigna = async (p, hab) => { const [tipo, pid] = p.split(':'); SEL = null; if (await act(() => api('POST', `retiros/${id}/asignar`, { tipo, id: +pid, habitacion: +hab || null }))) re(); };
+      el().querySelectorAll('[data-p]').forEach(c => {
+        c.ondragstart = ev => { ev.dataTransfer.setData('text/plain', c.dataset.p); c.classList.add('drag'); };
+        c.onclick = ev => { ev.stopPropagation(); const [tipo, pid] = c.dataset.p.split(':'); SEL = SEL && SEL.tipo === tipo && SEL.id === +pid ? null : { tipo, id: +pid }; el().querySelectorAll('[data-p]').forEach(x => x.classList.toggle('sel', !!SEL && x.dataset.p === `${SEL.tipo}:${SEL.id}`)); el().classList.toggle('rt-eligiendo', !!SEL); };
+      });
+      el().querySelectorAll('.rt-drop').forEach(z => {
+        z.ondragover = ev => { ev.preventDefault(); z.classList.add('over'); }; z.ondragleave = () => z.classList.remove('over');
+        z.ondrop = ev => { ev.preventDefault(); z.classList.remove('over'); const p = ev.dataTransfer.getData('text/plain'); if (p) asigna(p, z.dataset.hab); };
+        z.onclick = () => { if (SEL) asigna(`${SEL.tipo}:${SEL.id}`, z.dataset.hab); };
+      });
+    }
+  }
+  async function vCocina(token) {     // informe público para la casa
+    const g = RID, d = await api('GET', 'cocina/' + encodeURIComponent(token));
+    if (g !== RID) return;
+    el().innerHTML = `<div class="rt-print"><p class="rt-eyebrow">${I.casa}Informe para la cocina</p><h1 class="rt-h1">${e(d.retiro.titulo)}</h1><p class="rt-pub">${I.cal}${e(rango(d.retiro.inicio, d.retiro.fin))}${d.retiro.lugar ? ' · ' + e(d.retiro.lugar) : ''}</p>
+      <section class="rt-box glass"><div class="rt-stats"><div><b>${d.total}</b><span>Personas</span></div><div class="${d.dietas.length ? 'warn' : ''}"><b>${d.dietas.length}</b><span>Dietas o alergias</span></div></div>
+      ${tablaComidas(d.comidas, d.total)}<h4>Dietas y alergias</h4>${d.dietas.length ? `<ul class="rt-quien">${d.dietas.map(x => `<li><b>${e(x.nombre)}</b>: ${e(x.dieta)}</li>`).join('')}</ul>` : '<p class="rt-small">Nadie ha indicado alergias ni dieta.</p>'}
+      <div class="rt-acts"><button type="button" class="btn ghost sm" onclick="window.print()">Imprimir</button></div>
+      <p class="rt-small">${I.escudo} Datos de salud: úsalos solo para preparar las comidas de este retiro y no los guardes después.</p></section></div>`;
+  }
+
+  // ---------- después del retiro ----------
+  const estrellas = (n, campo) => `<div class="rt-stars" role="radiogroup">${[1, 2, 3, 4, 5].map(i => `<label><input type="radio" name="${campo}" value="${i}"${i === n ? ' checked' : ''}><span aria-label="${i} de 5">★</span></label>`).join('')}</div>`;
+  async function vValorar(id) {
+    const g = RID;
+    if (!ME) return loginPara('retiros/valorar/' + id);
+    const r = await api('GET', 'retiros/' + id + (invDe(id) ? '?inv=' + encodeURIComponent(invDe(id)) : ''));
+    if (g !== RID) return;
+    el().innerHTML = `${volver('retiros/panel', 'Mi panel')}<div class="rt-carta"><p class="rt-eyebrow">${I.estrella}Valorar</p><h1 class="rt-h1">${e(r.titulo)}</h1><p class="rt-pub">${I.cal}${e(rango(r.inicio, r.fin))}</p>
+      <section class="rt-box glass"><form id="rt-valf" class="eform">
+        <fieldset><legend>¿Qué tal el retiro?</legend>${estrellas(0, 'nota')}${campo('texto', 'Cuéntale al organizador', { area: 1, rows: 4, max: 2000, opt: 1, ph: 'Lo que más te ha ayudado, lo que mejorarías…', help: 'El organizador lo lee de forma anónima: no ve quién lo ha escrito.' })}</fieldset>
+        ${r.espacio ? `<fieldset><legend>La casa: ${e(r.espacio.nombre)}</legend>${estrellas(0, 'espNota')}${campo('espTexto', 'Tu opinión sobre la casa', { area: 1, rows: 3, max: 1000, opt: 1, ph: 'Habitaciones, comida, capilla, limpieza…' })}
+          ${chk('espPublica', 'Publicar mi opinión sobre la casa en su página (sin mi nombre), para ayudar a otros organizadores.', { cls: 'small' })}</fieldset>` : ''}
+        <p class="eerr" hidden></p><button class="btn guard" type="submit">Enviar valoración</button></form></section></div>`;
+    form(document.getElementById('rt-valf'), async v => { if (!v.nota) throw new Error('Elige de 1 a 5 estrellas.'); await api('POST', `retiros/${id}/valorar`, v); T('<b>¡Gracias!</b> Tu valoración ayuda a mejorar los próximos retiros.'); go('retiros/panel'); });
+  }
+  async function vGrupo(id) {
+    const g = RID;
+    if (!ME) return loginPara('retiros/grupo/' + id);
+    const d = await api('GET', `retiros/${id}/grupo`), r = d.retiro;
+    if (g !== RID) return;
+    const cab = `${volver('retiros/r/' + id, 'Ficha del retiro')}<p class="rt-eyebrow">${I.chat}Grupo del retiro</p><h1 class="rt-h1">${e(r.titulo)}</h1>`;
+    if (!d.abierto) { el().innerHTML = cab + vacio('El organizador todavía no ha abierto el grupo de este retiro.'); return; }
+    if (!d.miembro) {
+      el().innerHTML = cab + `<section class="rt-box glass"><p>Un chat para seguir en contacto con quienes vivisteis el retiro.</p><p class="rt-small">${I.escudo} Si te unes, los demás miembros verán tu nombre y tus mensajes. El organizador puede borrar mensajes y cualquiera puede denunciar uno. Puedes salir cuando quieras.</p><button type="button" class="btn guard" id="rt-unir">Unirme al grupo</button></section>`;
+      document.getElementById('rt-unir').onclick = async () => { if (await act(() => api('POST', `retiros/${id}/grupo/unirme`, {}))) vGrupo(id); };
+      return;
+    }
+    let M = d.mensajes, ult = M.length ? M[M.length - 1].id : 0;
+    const msg = m => `<div class="rt-msg${m.autor === d.yo ? ' yo' : ''}" data-mid="${m.id}">${m.autor !== d.yo ? `<b>${e(m.nombre)}</b>` : ''}<p>${nl(m.texto)}</p><small>${e(fC(m.creado))}${m.autor === d.yo || d.gestor ? ` · <button type="button" class="lnk" data-borra="${m.id}">Borrar</button>` : ''}${m.autor !== d.yo ? ` · <button type="button" class="lnk" data-denuncia="${m.id}">Denunciar</button>` : ''}</small></div>`;
+    el().innerHTML = cab + `<p class="rt-pub">${I.gente}${d.miembros.length} ${d.miembros.length === 1 ? 'miembro' : 'miembros'}: ${e(d.miembros.map(m => pnom(m.nombre)).join(', '))}</p>
+      <section class="rt-box glass rt-grupo"><div class="rt-hilo" id="rt-hilo">${M.map(msg).join('') || '<p class="rt-small" id="rt-vacio">Todavía no hay mensajes. ¡Rompe el hielo!</p>'}</div>
+      <form id="rt-gf" class="rt-escribe"><textarea name="texto" rows="2" maxlength="2000" required placeholder="Escribe al grupo…"></textarea><button class="btn guard" type="submit">Enviar</button></form></section>
+      <button type="button" class="lnk" id="rt-salir">Salir del grupo</button>`;
+    const hilo = document.getElementById('rt-hilo'); hilo.scrollTop = hilo.scrollHeight;
+    const bind = () => {
+      hilo.querySelectorAll('[data-borra]').forEach(b => b.onclick = async () => { if (!confirm('¿Borrar este mensaje?')) return; if (await act(() => api('DELETE', 'grupo/mensajes/' + b.dataset.borra))) b.closest('.rt-msg').remove(); });
+      hilo.querySelectorAll('[data-denuncia]').forEach(b => b.onclick = async () => { const m = M.find(x => x.id === +b.dataset.denuncia); const mo = prompt('¿Por qué denuncias este mensaje? Lo revisaremos.', ''); if (!mo) return; await act(() => api('POST', 'reportes', { sobre: m.autor, motivo: mo, contexto: `Grupo del retiro «${r.titulo}» (#${id}): ${m.texto}` }), 'Denuncia enviada. Gracias.'); });
+    };
+    bind();
+    const tira = async () => { const x = await api('GET', `retiros/${id}/grupo?desde=${ult}`).catch(() => null); if (!x || g !== RID || !x.mensajes || !x.mensajes.length) return; const v = document.getElementById('rt-vacio'); if (v) v.remove(); M = M.concat(x.mensajes); ult = M[M.length - 1].id; const abajo = hilo.scrollHeight - hilo.scrollTop - hilo.clientHeight < 80; hilo.insertAdjacentHTML('beforeend', x.mensajes.map(msg).join('')); bind(); if (abajo) hilo.scrollTop = hilo.scrollHeight; };
+    const f = document.getElementById('rt-gf');
+    f.texto.onkeydown = ev => { if (ev.key === 'Enter' && !ev.shiftKey && window.matchMedia('(pointer:fine)').matches) { ev.preventDefault(); f.requestSubmit(); } };
+    f.onsubmit = async ev => { ev.preventDefault(); const t = f.texto.value.trim(); if (!t) return; f.texto.value = ''; if (!(await act(() => api('POST', `retiros/${id}/grupo`, { texto: t })))) f.texto.value = t; await tira(); hilo.scrollTop = hilo.scrollHeight; };
+    document.getElementById('rt-salir').onclick = async () => { if (!confirm('¿Salir del grupo? Podrás volver a unirte.')) return; if (await act(() => api('POST', `retiros/${id}/grupo/unirme`, { salir: true }))) go('retiros/r/' + id); };
+    POLL = setInterval(() => { if (!document.hidden) tira(); }, 8000);
+  }
+
   async function vPanel(tab) {
     const g = RID;
     if (!ME) return loginPara('retiros/panel');
@@ -705,6 +894,9 @@ const RT = (function () {
       const rp = (P.reservasEspacios || []).filter(x => x.estado === 'pendiente').length; if (rp) avisos.push(`<a href="#retiros/panel/espacio">${rp} ${rp > 1 ? 'solicitudes' : 'solicitud'} de reserva por responder</a>`);
       h += avisos.length ? `<div class="rt-avisos">${avisos.map(a => `<p>${I.reloj}${a}</p>`).join('')}</div>` : '';
       h += sec('Mis inscripciones', lst(P.inscripciones, r => tarjetaRetiro(r, `<p class="rt-small">Plaza de ${e(r.asistente)} ${r.inscEstado === 'espera' ? '<em class="tag">Lista de espera</em>' : '<em class="tag ok">Confirmada</em>'}</p>`), 'No estás inscrito en ningún retiro. <a href="#retiros">Busca uno</a>.'));
+      if ((P.valorar || []).length) h += sec('¿Qué tal fue?', `<ul class="rt-rows">${P.valorar.map(x => `<li><span>${I.estrella}<b>${e(x.titulo)}</b><br><small>${e(rango(x.inicio, x.fin))}</small></span><a class="btn guard sm" href="#retiros/valorar/${x.id}">Valorar</a></li>`).join('')}</ul>`);
+      if ((P.equipo || []).length) h += sec('Equipos en los que sirves', `<ul class="rt-rows">${P.equipo.map(x => `<li><span><b>${e(x.titulo)}</b> <em class="tag${x.rol === 'coordinador' ? ' ok' : ''}">${x.rol === 'coordinador' ? 'Coordinación' : e(x.ministerio || 'Servidor')}</em><br><small>${e(rango(x.inicio, x.fin))} · organiza ${e(x.organizador.nombre)}</small></span><span>${GEST(x.rol) ? `<a class="btn guard sm" href="#retiros/gestion/${x.id}">Gestionar</a>` : ''}<a class="btn ghost sm" href="#retiros/dia/${x.id}">Día del retiro</a></span></li>`).join('')}</ul>`);
+      if ((P.grupos || []).length) h += sec('Grupos', `<ul class="rt-rows">${P.grupos.map(x => `<li><span>${I.chat}<b>${e(x.titulo)}</b><br><small>${x.n} ${x.n === 1 ? 'mensaje' : 'mensajes'}</small></span><a class="btn ghost sm" href="#retiros/grupo/${x.id}">Abrir</a></li>`).join('')}</ul>`);
       if ((P.cartas || []).length) h += sec('Cartas', `<ul class="rt-rows">${P.cartas.map(x => x.abiertas
         ? `<li><span>${I.carta}<b>${x.n} ${x.n === 1 ? 'carta' : 'cartas'}</b> para ${e(x.asistente)}<br><small>${e(x.retiro.titulo)}</small></span>${x.n ? `<span><a class="btn guard sm" href="#retiros/cartas/${x.insc}">Leer</a><a class="btn ghost sm" href="/api/r/cartas/leer/${x.insc}/zip" download>Descargar (zip)</a></span>` : ''}</li>`
         : `<li class="rt-lock"><span>${I.candado}<b>Cartas para ${e(x.asistente)}</b><br><small>${e(x.retiro.titulo)} · se abrirán cuando el organizador las entregue o al terminar el retiro</small></span></li>`).join('')}</ul>`);
@@ -831,7 +1023,7 @@ const RT = (function () {
     SUB = sub || ''; clearInterval(POLL); const g = ++RID; FID = 0;
     const [path, qs = ''] = SUB.split('?'), seg = path.split('#')[0].split('/').filter(Boolean);
     if ((seg[0] || '') + '/' + (seg[1] || '') !== PREV) CALM = null; PREV = (seg[0] || '') + '/' + (seg[1] || '');
-    const tab = { '': 'retiros', r: 'retiros', nuevo: 'panel', editar: 'panel', gestion: 'panel', calendario: 'calendario', curas: 'curas', cura: 'curas', espacios: 'espacios', espacio: 'espacios', 'espacio-nuevo': 'panel', 'espacio-editar': 'panel', mensajes: 'mensajes', panel: 'panel', entrar: 'panel', carta: 'retiros', cartas: 'panel' }[seg[0] || ''] || 'retiros';
+    const tab = { '': 'retiros', r: 'retiros', nuevo: 'panel', editar: 'panel', gestion: 'panel', calendario: 'calendario', curas: 'curas', cura: 'curas', espacios: 'espacios', espacio: 'espacios', 'espacio-nuevo': 'panel', 'espacio-editar': 'panel', mensajes: 'mensajes', panel: 'panel', entrar: 'panel', carta: 'retiros', cartas: 'panel', i: 'retiros', equipo: 'panel', dia: 'panel', cocina: 'retiros', valorar: 'panel', grupo: 'panel' }[seg[0] || ''] || 'retiros';
     document.querySelectorAll('#subnav-ret a').forEach(a => { const on = a.dataset.t === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (typeof window.moveInd === 'function') requestAnimationFrame(window.moveInd);
     if (!el()) return;
@@ -853,6 +1045,12 @@ const RT = (function () {
       else if (a === 'espacio-editar' && b) await vFormEspacio(+b);
       else if (a === 'mensajes') await vMensajes(b);
       else if (a === 'carta' && b) await vCarta(b);
+      else if (a === 'i' && b) { const x = await api('GET', 'invitacion/' + encodeURIComponent(b)); guardaInv(x.id, b); if (g === RID) { history.replaceState(null, '', '#retiros/r/' + x.id); await vRetiro(x.id); } }
+      else if (a === 'equipo' && b) await vEquipoUnirse(b);
+      else if (a === 'dia' && b) await vDia(+b, seg[2]);
+      else if (a === 'cocina' && b) await vCocina(b);
+      else if (a === 'valorar' && b) await vValorar(+b);
+      else if (a === 'grupo' && b) await vGrupo(+b);
       else if (a === 'cartas' && b) await vCartas(+b);
       else if (a === 'panel') await vPanel(b);
       else if (a === 'entrar') { if (ME) go('retiros/panel'); else vEntrar(qs); }

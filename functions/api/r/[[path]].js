@@ -85,8 +85,9 @@ const salir = `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 // Minimización: borra salud, contacto y tutor de las inscripciones de retiros que terminaron hace más de 30 días.
 async function limpiaSensibles(c) {
   if (Math.random() > 0.1) return;
-  await c.DB.prepare(`UPDATE inscripciones SET salud = '', emergencia = '', tutor = '', telefono = '' WHERE (salud != '' OR emergencia != '' OR tutor != '' OR telefono != '') AND retiro IN (SELECT id FROM retiros WHERE fin < ?)`).bind(diaMas(hoy(), -DIAS_SALUD)).run();
+  await c.DB.prepare(`UPDATE inscripciones SET salud = '', emergencia = '', tutor = '', telefono = '', dieta = '' WHERE (salud != '' OR emergencia != '' OR tutor != '' OR telefono != '' OR dieta != '') AND retiro IN (SELECT id FROM retiros WHERE fin < ?)`).bind(diaMas(hoy(), -DIAS_SALUD)).run();
   await c.DB.prepare('DELETE FROM cartas WHERE retiro IN (SELECT id FROM retiros WHERE fin < ?)').bind(diaMas(hoy(), -365)).run();
+  await c.DB.prepare(`UPDATE equipo SET dieta = '' WHERE dieta != '' AND retiro IN (SELECT id FROM retiros WHERE fin < ?)`).bind(diaMas(hoy(), -DIAS_SALUD)).run();
 }
 
 // ---------- mensajes internos ----------
@@ -114,7 +115,7 @@ const retiroPub = r => ({
   id: r.id, titulo: r.titulo, descripcion: r.descripcion, publico: r.publico, inicio: r.inicio, fin: r.fin, lugar: r.lugar, ciudad: r.ciudad,
   plazas: r.plazas, inscritos: r.inscritos, libres: Math.max(0, r.plazas - r.inscritos), enEspera: r.en_espera, precio: r.precio, estado: r.estado,
   edadMin: r.edad_min, edadMax: r.edad_max, limite: r.limite, programa: r.programa, llevar: r.llevar, encuentro: r.encuentro,
-  cancelacion: r.cancelacion, normas: r.normas, espera: !!r.espera, demo: !!r.demo,
+  cancelacion: r.cancelacion, normas: r.normas, espera: !!r.espera, demo: !!r.demo, oculto: !!r.oculto, grupo: !!r.grupo,
   abierto: r.estado === 'publicado' && r.inicio > ahoraLocal() && (!r.limite || r.limite >= hoy()),
   organizador: { id: r.organizador, nombre: r.org_nombre }, cura: r.cura ? { id: r.cura, nombre: r.cura_nombre } : null,
   espacio: r.espacio ? { id: r.espacio, nombre: r.espacio_nombre } : null,
@@ -127,7 +128,7 @@ function leeRetiro(b) {
     plazas: int(b.plazas, 1, 5000, 'El número de plazas'), precio: txt(b.precio, 120), espacio: b.espacio ? int(b.espacio, 1, 1e9, 'El espacio') : null,
     edad_min: intOpt(b.edadMin, 0, 120, 'La edad mínima'), edad_max: intOpt(b.edadMax, 0, 120, 'La edad máxima'),
     limite: String(b.limite || ''), programa: txt(b.programa, 4000), llevar: txt(b.llevar, 2000), encuentro: txt(b.encuentro, 1000),
-    cancelacion: txt(b.cancelacion, 1500), normas: txt(b.normas, 2000), espera: b.espera === false || b.espera === 'no' ? 0 : 1,
+    cancelacion: txt(b.cancelacion, 1500), normas: txt(b.normas, 2000), espera: b.espera === false || b.espera === 'no' ? 0 : 1, oculto: b.oculto === true ? 1 : 0,
   };
   if (!FH.test(r.inicio) || !FH.test(r.fin)) fail(400, 'Indica la fecha y hora de inicio y de fin.');
   if (r.fin <= r.inicio) fail(400, 'El fin tiene que ser posterior al inicio.');
@@ -141,6 +142,19 @@ async function conflictosCura(c, cura, ini, fin, excepto = 0) {
   if (r) return `ya tiene otro retiro esas fechas («${r.titulo}», ${fechaTxt(r.inicio)})`;
   const d = await c.DB.prepare(`SELECT 1 FROM disponibilidad WHERE cura = ? AND tipo = 'ocupado' AND inicio < ? AND ? < fin`).bind(cura, fin, ini).first();
   return d ? 'ha marcado esas fechas como no disponibles' : '';
+}
+// Equipo: el organizador principal («dueno»), coordinadores (gestionan casi todo) y servidores (día del retiro).
+const NIV = { servidor: 1, coordinador: 2, dueno: 3 };
+async function nivelEn(c, r, uid) {
+  if (!uid) return null;
+  if (r.organizador === uid) return { nivel: 'dueno', salud: true };
+  const m = await c.DB.prepare('SELECT rol, salud FROM equipo WHERE retiro = ? AND usuario = ?').bind(r.id, uid).first();
+  return m ? { nivel: m.rol, salud: m.rol === 'coordinador' || !!m.salud } : null;
+}
+async function puede(c, r, min) {
+  const y = need(c), a = await nivelEn(c, r, y.id);
+  if (!a || NIV[a.nivel] < NIV[min]) fail(403, min === 'dueno' ? 'Solo el organizador principal puede hacer esto.' : 'No tienes permiso para esto en este retiro.');
+  return { y, ...a };
 }
 // Pasa a «inscrito» a quien lleve más tiempo en lista de espera mientras queden plazas.
 async function promueve(c, r) {
@@ -250,6 +264,10 @@ ruta('POST', 'auth/borrar', async (c, b) => {
       await enviar(c, y.id, i.usuario, `El retiro «${r.titulo}» (${fechaTxt(r.inicio)}) se ha cancelado porque el organizador ha cerrado su cuenta.`);
   await c.DB.batch([
     c.DB.prepare('DELETE FROM cartas WHERE insc IN (SELECT id FROM inscripciones WHERE usuario = ?)').bind(y.id),
+    c.DB.prepare('DELETE FROM equipo WHERE usuario = ?').bind(y.id),
+    c.DB.prepare('DELETE FROM grupo_miembros WHERE usuario = ?').bind(y.id),
+    c.DB.prepare('DELETE FROM grupo_mensajes WHERE autor = ?').bind(y.id),
+    c.DB.prepare('DELETE FROM valoraciones WHERE usuario = ?').bind(y.id),
     c.DB.prepare('DELETE FROM inscripciones WHERE usuario = ?').bind(y.id),
     c.DB.prepare('DELETE FROM sesiones WHERE usuario = ?').bind(y.id),
     c.DB.prepare('DELETE FROM disponibilidad WHERE cura = ?').bind(y.id),
@@ -267,12 +285,15 @@ ruta('GET', 'auth/mis-datos', async (c) => {     // derecho de acceso y portabil
   const q = async (sql, ...a) => (await c.DB.prepare(sql).bind(...a).all()).results;
   const out = {
     cuenta: { ...publicoU(y), email: y.email, nacimiento: y.nacimiento, creado: y.creado, solicita: lista(y.solicita) },
-    inscripciones: await q('SELECT i.asistente, i.estado, i.nacimiento, i.telefono, i.emergencia, i.salud, i.tutor, i.imagen, i.pagado, i.creado, r.titulo, r.inicio FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.usuario = ?', y.id),
+    inscripciones: await q('SELECT i.asistente, i.estado, i.nacimiento, i.telefono, i.emergencia, i.salud, i.dieta, i.invita, i.tutor, i.imagen, i.pagado, i.creado, r.titulo, r.inicio FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.usuario = ?', y.id),
     retirosOrganizados: await q('SELECT * FROM retiros WHERE organizador = ?', y.id),
     disponibilidad: await q('SELECT inicio, fin, tipo, nota FROM disponibilidad WHERE cura = ?', y.id),
     espacios: await q('SELECT id, nombre, descripcion, ciudad, direccion, capacidad, precio, servicios FROM espacios WHERE propietario = ?', y.id),
     reservas: await q('SELECT espacio, inicio, fin, estado, personas, mensaje, creado FROM reservas WHERE usuario = ?', y.id),
     mensajesEnviados: await q('SELECT texto, creado FROM mensajes WHERE autor = ?', y.id),
+    equipo: await q('SELECT r.titulo, e.rol, e.ministerio, e.dieta, e.creado FROM equipo e JOIN retiros r ON r.id = e.retiro WHERE e.usuario = ?', y.id),
+    valoraciones: await q('SELECT r.titulo, v.nota, v.texto, v.esp_nota, v.esp_texto, v.esp_publica, v.creado FROM valoraciones v JOIN retiros r ON r.id = v.retiro WHERE v.usuario = ?', y.id),
+    mensajesEnGrupos: await q('SELECT r.titulo, g.texto, g.creado FROM grupo_mensajes g JOIN retiros r ON r.id = g.retiro WHERE g.autor = ?', y.id),
     cartasRecibidas: await q('SELECT i.asistente AS para, r.titulo, ca.nombre AS de, ca.texto, ca.archivo_nombre, ca.creado FROM cartas ca JOIN inscripciones i ON i.id = ca.insc JOIN retiros r ON r.id = ca.retiro WHERE i.usuario = ? AND (r.cartas_abiertas = 1 OR r.fin <= ?) AND ca.oculta = 0', y.id, ahoraLocal()),
   };
   return new Response(JSON.stringify(out, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'content-disposition': 'attachment; filename="mis-datos-hoyhaymisa.json"', 'cache-control': 'no-store' } });
@@ -283,41 +304,55 @@ ruta('GET', 'retiros', async (c, b, q) => {
   await limpiaSensibles(c);
   const desde = FD.test(q.get('desde') || '') ? q.get('desde') : hoy();
   const hasta = FD.test(q.get('hasta') || '') ? q.get('hasta') + 'T23:59' : '9999';
-  const { results } = await c.DB.prepare(SEL_RETIRO + ` WHERE r.estado = 'publicado' AND r.fin >= ? AND r.inicio <= ? ORDER BY r.demo, r.inicio LIMIT 300`).bind(desde, hasta).all();
+  const { results } = await c.DB.prepare(SEL_RETIRO + ` WHERE r.estado = 'publicado' AND r.oculto = 0 AND r.fin >= ? AND r.inicio <= ? ORDER BY r.demo, r.inicio LIMIT 300`).bind(desde, hasta).all();
   return results.map(retiroPub);
 });
 ruta('GET', 'retiros/:id', async (c, b, q, p) => {
-  const r = await getRetiro(c, +p.id), out = retiroPub(r), y = c.yo;
+  const r = await getRetiro(c, +p.id), out = retiroPub(r), y = c.yo, a = y ? await nivelEn(c, r, y.id) : null;
+  if (r.oculto) {
+    const ok = (q.get('inv') && q.get('inv') === r.invitacion) || a || (y && (r.cura === y.id || await c.DB.prepare('SELECT 1 FROM inscripciones WHERE retiro = ? AND usuario = ?').bind(r.id, y.id).first()));
+    if (!ok) fail(404, 'Este retiro es privado. Para verlo necesitas el enlace de invitación de quien te invita.');
+    out.inv = r.invitacion;
+  }
   if (y) {
     out.misInscripciones = (await c.DB.prepare('SELECT id, asistente, estado, pagado FROM inscripciones WHERE retiro = ? AND usuario = ? ORDER BY id').bind(r.id, y.id).all()).results;
-    out.soyOrganizador = r.organizador === y.id; out.soyCura = r.cura === y.id;
-    if (out.soyOrganizador) {
+    out.soyOrganizador = r.organizador === y.id; out.soyCura = r.cura === y.id; out.miNivel = a ? a.nivel : null; out.veoSalud = !!(a && a.salud);
+    if (a && NIV[a.nivel] >= 2) {
       out.inscritosLista = (await c.DB.prepare(`SELECT i.*, u.nombre AS cuenta FROM inscripciones i JOIN usuarios u ON u.id = i.usuario WHERE i.retiro = ? ORDER BY i.estado DESC, i.id`).bind(r.id).all()).results
-        .map(i => ({ ...i, edad: i.nacimiento ? edadEn(i.nacimiento, r.inicio) : null }));
+        .map(i => ({ ...i, cartas_token: undefined, edad: i.nacimiento ? edadEn(i.nacimiento, r.inicio) : null }));
       out.peticiones = (await c.DB.prepare(`SELECT p.id, p.origen, p.estado, p.creado, u.id AS cura, u.nombre FROM peticiones p JOIN usuarios u ON u.id = p.cura WHERE p.retiro = ? ORDER BY p.id DESC`).bind(r.id).all()).results;
+      out.invitacion = r.invitacion; out.equipoToken = r.equipo_token;
+    } else if (a) {
+      out.inscritosLista = (await c.DB.prepare(`SELECT id, asistente, estado, nacimiento, invita, dieta, salud, habitacion, llegada FROM inscripciones WHERE retiro = ? ORDER BY estado DESC, asistente`).bind(r.id).all()).results
+        .map(i => ({ id: i.id, asistente: i.asistente, estado: i.estado, invita: i.invita, habitacion: i.habitacion, llegada: i.llegada, edad: i.nacimiento ? edadEn(i.nacimiento, r.inicio) : null, ...(a.salud ? { dieta: i.dieta, salud: i.salud } : {}) }));
     }
+    if (out.misInscripciones.length || a) out.miGrupo = !!(await c.DB.prepare('SELECT 1 FROM grupo_miembros WHERE retiro = ? AND usuario = ?').bind(r.id, y.id).first());
     if (tiene(y, 'cura')) out.miPeticion = await c.DB.prepare(`SELECT id, origen, estado FROM peticiones WHERE retiro = ? AND cura = ? ORDER BY id DESC LIMIT 1`).bind(r.id, y.id).first();
   }
   return out;
 });
+ruta('GET', 'invitacion/:token', async (c, b, q, p) => {   // enlace de invitación de un retiro privado
+  const r = /^[\w-]{20,64}$/.test(p.token) ? await c.DB.prepare('SELECT id FROM retiros WHERE invitacion = ?').bind(p.token).first() : null;
+  if (!r) fail(404, 'Este enlace de invitación no es válido o ha caducado. Pide uno nuevo a quien te invitó.');
+  return { id: r.id };
+});
 ruta('POST', 'retiros', async (c, b) => {
   const y = need(c, 'organizador'), r = leeRetiro(b);
   await limite(c, 'ret:' + y.id, 20, 60 * 24);
-  const x = await c.DB.prepare(`INSERT INTO retiros (organizador, titulo, descripcion, publico, inicio, fin, lugar, ciudad, espacio, plazas, precio, edad_min, edad_max, limite, programa, llevar, encuentro, cancelacion, normas, espera)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id`)
-    .bind(y.id, r.titulo, r.descripcion, r.publico, r.inicio, r.fin, r.lugar, r.ciudad, r.espacio, r.plazas, r.precio, r.edad_min, r.edad_max, r.limite, r.programa, r.llevar, r.encuentro, r.cancelacion, r.normas, r.espera).first();
+  const x = await c.DB.prepare(`INSERT INTO retiros (organizador, titulo, descripcion, publico, inicio, fin, lugar, ciudad, espacio, plazas, precio, edad_min, edad_max, limite, programa, llevar, encuentro, cancelacion, normas, espera, oculto, invitacion, equipo_token)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id`)
+    .bind(y.id, r.titulo, r.descripcion, r.publico, r.inicio, r.fin, r.lugar, r.ciudad, r.espacio, r.plazas, r.precio, r.edad_min, r.edad_max, r.limite, r.programa, r.llevar, r.encuentro, r.cancelacion, r.normas, r.espera, r.oculto, rnd(18), rnd(18)).first();
   return [{ ok: true, id: x.id }, 201];
 });
 ruta('PUT', 'retiros/:id', async (c, b, q, p) => {
-  const y = need(c, 'organizador'), old = await getRetiro(c, +p.id);
-  if (old.organizador !== y.id) fail(403, 'Solo el organizador puede editar este retiro.');
+  const old = await getRetiro(c, +p.id), { y } = await puede(c, old, 'coordinador');
   if (old.estado !== 'publicado') fail(400, 'Este retiro está cancelado.');
   const r = leeRetiro(b);
   if (r.plazas < old.inscritos) fail(400, `Ya hay ${old.inscritos} inscritos: no puedes dejar menos plazas.`);
   const cambianFechas = r.inicio !== old.inicio || r.fin !== old.fin;
   if (old.cura && cambianFechas) { const cf = await conflictosCura(c, old.cura, r.inicio, r.fin, old.id); if (cf) fail(409, `El sacerdote confirmado ${cf}. Habla con él antes de cambiar las fechas.`); }
-  await c.DB.prepare(`UPDATE retiros SET titulo=?, descripcion=?, publico=?, inicio=?, fin=?, lugar=?, ciudad=?, espacio=?, plazas=?, precio=?, edad_min=?, edad_max=?, limite=?, programa=?, llevar=?, encuentro=?, cancelacion=?, normas=?, espera=? WHERE id = ?`)
-    .bind(r.titulo, r.descripcion, r.publico, r.inicio, r.fin, r.lugar, r.ciudad, r.espacio || old.espacio, r.plazas, r.precio, r.edad_min, r.edad_max, r.limite, r.programa, r.llevar, r.encuentro, r.cancelacion, r.normas, r.espera, old.id).run();
+  await c.DB.prepare(`UPDATE retiros SET titulo=?, descripcion=?, publico=?, inicio=?, fin=?, lugar=?, ciudad=?, espacio=?, plazas=?, precio=?, edad_min=?, edad_max=?, limite=?, programa=?, llevar=?, encuentro=?, cancelacion=?, normas=?, espera=?, oculto=?, invitacion = COALESCE(invitacion, ?), equipo_token = COALESCE(equipo_token, ?) WHERE id = ?`)
+    .bind(r.titulo, r.descripcion, r.publico, r.inicio, r.fin, r.lugar, r.ciudad, r.espacio || old.espacio, r.plazas, r.precio, r.edad_min, r.edad_max, r.limite, r.programa, r.llevar, r.encuentro, r.cancelacion, r.normas, r.espera, r.oculto, rnd(18), rnd(18), old.id).run();
   if (r.plazas > old.plazas) await promueve(c, { ...old, plazas: r.plazas });
   if (cambianFechas) {
     const aviso = `Cambio de fechas en «${r.titulo}»: ahora es del ${fechaTxt(r.inicio)} al ${fechaTxt(r.fin)}. Si estás suscrito a tu calendario de Hoy hay misa, se actualizará solo.`;
@@ -327,8 +362,7 @@ ruta('PUT', 'retiros/:id', async (c, b, q, p) => {
   return { ok: true };
 });
 ruta('POST', 'retiros/:id/cancelar', async (c, b, q, p) => {
-  const y = need(c, 'organizador'), r = await getRetiro(c, +p.id);
-  if (r.organizador !== y.id) fail(403, 'Solo el organizador puede cancelar este retiro.');
+  const r = await getRetiro(c, +p.id), { y } = await puede(c, r, 'dueno');
   await c.DB.batch([
     c.DB.prepare(`UPDATE retiros SET estado = 'cancelado' WHERE id = ?`).bind(r.id),
     c.DB.prepare(`UPDATE peticiones SET estado = 'cancelada' WHERE retiro = ? AND estado = 'pendiente'`).bind(r.id),
@@ -359,44 +393,46 @@ ruta('POST', 'retiros/:id/inscribir', async (c, b, q, p) => {
     if (b.tutorOk !== true) fail(400, 'Para un menor hace falta la autorización del padre, madre o tutor.');
     tutor = propio ? `${txt(b.tutorNombre, 80, 3, 'El nombre del padre, madre o tutor')} · ${tel(b.tutorTel, 'Teléfono del padre, madre o tutor')}` : `${y.nombre} (titular de la cuenta) · ${telefono}`;
   }
-  const salud = txt(b.salud, 800);
-  if (salud && b.saludOk !== true) fail(400, 'Para guardar alergias, dieta o medicación necesitamos tu consentimiento expreso.');
+  if (r.oculto && String(b.inv || '') !== r.invitacion && !(await nivelEn(c, r, y.id))) fail(403, 'Este retiro es privado: para apuntarte necesitas el enlace de invitación.');
+  const salud = txt(b.salud, 800), dieta = txt(b.dieta, 400), invita = txt(b.invita, 100);
+  if ((salud || dieta) && b.saludOk !== true) fail(400, 'Para guardar alergias, dieta o medicación necesitamos tu consentimiento expreso.');
   if (r.normas && b.normasOk !== true) fail(400, 'Tienes que aceptar las normas del retiro.');
   const n = (await c.DB.prepare('SELECT COUNT(*) n FROM inscripciones WHERE retiro = ? AND usuario = ?').bind(r.id, y.id).first()).n;
   if (n >= 8) fail(400, 'Puedes inscribir como máximo a 8 personas desde una cuenta.');
   if (await c.DB.prepare('SELECT 1 FROM inscripciones WHERE retiro = ? AND usuario = ? AND asistente = ?').bind(r.id, y.id, asis).first()) fail(409, `${asis} ya está inscrito en este retiro.`);
-  const cols = '(retiro, usuario, asistente, estado, nacimiento, telefono, emergencia, salud, tutor, imagen)';
-  const vals = [r.id, y.id, asis, nac, telefono, emergencia, salud, tutor, b.imagenOk === true ? 1 : 0];
-  let x = await c.DB.prepare(`INSERT INTO inscripciones ${cols} SELECT ?, ?, ?, 'inscrito', ?, ?, ?, ?, ?, ?
+  const cols = '(retiro, usuario, asistente, estado, nacimiento, telefono, emergencia, salud, tutor, imagen, dieta, invita)';
+  const vals = [r.id, y.id, asis, nac, telefono, emergencia, salud, tutor, b.imagenOk === true ? 1 : 0, dieta, invita];
+  let x = await c.DB.prepare(`INSERT INTO inscripciones ${cols} SELECT ?, ?, ?, 'inscrito', ?, ?, ?, ?, ?, ?, ?, ?
     WHERE (SELECT COUNT(*) FROM inscripciones WHERE retiro = ? AND estado = 'inscrito') < (SELECT plazas FROM retiros WHERE id = ?) RETURNING id`).bind(...vals, r.id, r.id).first();
   if (x) return [{ ok: true, libres: r.plazas - r.inscritos - 1 }, 201];
   if (!r.espera) fail(409, 'Lo siento, no quedan plazas.');
-  x = await c.DB.prepare(`INSERT INTO inscripciones ${cols} VALUES (?, ?, ?, 'espera', ?, ?, ?, ?, ?, ?) RETURNING id`).bind(...vals).first();
+  x = await c.DB.prepare(`INSERT INTO inscripciones ${cols} VALUES (?, ?, ?, 'espera', ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`).bind(...vals).first();
   const pos = (await c.DB.prepare(`SELECT COUNT(*) n FROM inscripciones WHERE retiro = ? AND estado = 'espera' AND id <= ?`).bind(r.id, x.id).first()).n;
   return [{ ok: true, espera: true, posicion: pos }, 201];
 });
 ruta('POST', 'retiros/:id/desinscribir', async (c, b, q, p) => {
   const y = need(c), r = await getRetiro(c, +p.id), id = int(b.inscripcion, 1, 1e12, 'La inscripción');
   const i = await c.DB.prepare('SELECT * FROM inscripciones WHERE id = ? AND retiro = ?').bind(id, r.id).first();
-  if (!i || (i.usuario !== y.id && r.organizador !== y.id)) fail(404, 'No he encontrado esa inscripción.');
+  const ga = await nivelEn(c, r, y.id), gestor = !!ga && NIV[ga.nivel] >= 2;
+  if (!i || (i.usuario !== y.id && !gestor)) fail(404, 'No he encontrado esa inscripción.');
   await c.DB.batch([c.DB.prepare('DELETE FROM cartas WHERE insc = ?').bind(id), c.DB.prepare('DELETE FROM inscripciones WHERE id = ?').bind(id)]);
-  if (r.organizador === y.id && i.usuario !== y.id) await enviar(c, y.id, i.usuario, `He anulado la inscripción de ${i.asistente} en «${r.titulo}».${b.motivo ? ' ' + txt(b.motivo, 400) : ''}`);
+  if (gestor && i.usuario !== y.id) await enviar(c, y.id, i.usuario, `He anulado la inscripción de ${i.asistente} en «${r.titulo}».${b.motivo ? ' ' + txt(b.motivo, 400) : ''}`);
   if (i.estado === 'inscrito') await promueve(c, r);
   return { ok: true };
 });
 ruta('POST', 'inscripciones/:id', async (c, b, q, p) => {     // el organizador marca pago o nota
-  const y = need(c, 'organizador');
-  const i = await c.DB.prepare('SELECT i.*, r.organizador FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.id = ?').bind(+p.id).first();
-  if (!i || i.organizador !== y.id) fail(404, 'No he encontrado esa inscripción.');
+  const i = await c.DB.prepare('SELECT * FROM inscripciones WHERE id = ?').bind(+p.id).first(); if (!i) fail(404, 'No he encontrado esa inscripción.');
+  await puede(c, await getRetiro(c, i.retiro), 'coordinador');
   await c.DB.prepare('UPDATE inscripciones SET pagado = ?, nota = ? WHERE id = ?').bind(b.pagado === undefined ? i.pagado : (b.pagado ? 1 : 0), b.nota === undefined ? i.nota : txt(b.nota, 300), i.id).run();
   return { ok: true };
 });
 ruta('POST', 'retiros/:id/mensaje', async (c, b, q, p) => {     // mensaje a los inscritos
-  const y = need(c, 'organizador'), r = await getRetiro(c, +p.id);
-  if (r.organizador !== y.id) fail(403, 'Solo el organizador puede escribir a los inscritos.');
+  const r = await getRetiro(c, +p.id), { y } = await puede(c, r, 'coordinador');
   const texto = txt(b.texto, 2000, 2, 'El mensaje'), quien = b.a === 'espera' ? 'espera' : b.a === 'todos' ? null : 'inscrito';
   await limite(c, 'bcast:' + y.id, 10, 60);
-  const { results } = await c.DB.prepare(`SELECT DISTINCT usuario FROM inscripciones WHERE retiro = ?${quien ? ' AND estado = ?' : ''}`).bind(...(quien ? [r.id, quien] : [r.id])).all();
+  const { results } = b.a === 'equipo'
+    ? await c.DB.prepare('SELECT usuario FROM equipo WHERE retiro = ? UNION SELECT ? AS usuario').bind(r.id, r.organizador).all()
+    : await c.DB.prepare(`SELECT DISTINCT usuario FROM inscripciones WHERE retiro = ?${quien ? ' AND estado = ?' : ''}`).bind(...(quien ? [r.id, quien] : [r.id])).all();
   for (const i of results) await enviar(c, y.id, i.usuario, `[${r.titulo}] ${texto}`);
   return { ok: true, enviados: results.length };
 });
@@ -414,7 +450,7 @@ ruta('GET', 'curas/:id', async (c, b, q, p) => {
   if (!u) fail(404, 'No he encontrado a ese sacerdote.');
   const desde = ahoraLocal();
   const disp = (await c.DB.prepare(`SELECT id, inicio, fin, tipo, CASE WHEN tipo = 'libre' THEN nota ELSE '' END AS nota FROM disponibilidad WHERE cura = ? AND fin >= ? ORDER BY inicio`).bind(u.id, desde).all()).results;
-  const ret = (await c.DB.prepare(`SELECT id, titulo, inicio, fin, ciudad FROM retiros WHERE cura = ? AND estado = 'publicado' AND fin >= ? ORDER BY inicio`).bind(u.id, desde).all()).results;
+  const ret = (await c.DB.prepare(`SELECT CASE WHEN oculto = 1 THEN NULL ELSE id END AS id, CASE WHEN oculto = 1 THEN 'Retiro privado' ELSE titulo END AS titulo, inicio, fin, ciudad FROM retiros WHERE cura = ? AND estado = 'publicado' AND fin >= ? ORDER BY inicio`).bind(u.id, desde).all()).results;
   return { ...publicoU(u), disponibilidad: disp, retiros: ret };
 });
 ruta('POST', 'disponibilidad', async (c, b) => {
@@ -489,10 +525,12 @@ ruta('POST', 'retiros/:id/quitar-cura', async (c, b, q, p) => {
 
 // Espacios
 const SEL_ESP = `SELECT e.*, u.nombre AS prop_nombre, (SELECT id FROM fotos f WHERE f.espacio = e.id ORDER BY f.orden, f.id LIMIT 1) AS portada,
-  (SELECT COUNT(*) FROM fotos f WHERE f.espacio = e.id) AS nfotos FROM espacios e JOIN usuarios u ON u.id = e.propietario`;
+  (SELECT COUNT(*) FROM fotos f WHERE f.espacio = e.id) AS nfotos,
+  (SELECT ROUND(AVG(v.esp_nota), 1) FROM valoraciones v JOIN retiros t ON t.id = v.retiro WHERE t.espacio = e.id AND v.esp_nota IS NOT NULL) AS nota,
+  (SELECT COUNT(v.esp_nota) FROM valoraciones v JOIN retiros t ON t.id = v.retiro WHERE t.espacio = e.id) AS nnotas FROM espacios e JOIN usuarios u ON u.id = e.propietario`;
 const espPub = e => ({ id: e.id, nombre: e.nombre, descripcion: e.descripcion, ciudad: e.ciudad, direccion: e.direccion, capacidad: e.capacidad, precio: e.precio, servicios: e.servicios,
   precioNoche: e.precio_noche, precioPersona: e.precio_persona, habitaciones: e.habitaciones, camas: e.camas, entrada: e.entrada, salida: e.salida, normas: e.normas,
-  activo: !!e.activo, demo: !!e.demo, portada: e.portada, nfotos: e.nfotos, propietario: { id: e.propietario, nombre: e.prop_nombre } });
+  activo: !!e.activo, demo: !!e.demo, portada: e.portada, nfotos: e.nfotos, nota: e.nota, nnotas: e.nnotas, propietario: { id: e.propietario, nombre: e.prop_nombre } });
 function leeEspacio(b) {
   const hh = v => { const s = String(v || ''); if (s && !/^\d{2}:\d{2}$/.test(s)) fail(400, 'Revisa las horas de entrada y salida.'); return s; };
   return { nombre: txt(b.nombre, 120, 3, 'El nombre'), descripcion: txt(b.descripcion, 4000), ciudad: txt(b.ciudad, 80, 2, 'La ciudad'), direccion: txt(b.direccion, 200),
@@ -508,6 +546,7 @@ async function miEspacio(c, id) {
   if (!tiene(y, 'espacio') && !pide(y, 'espacio')) fail(403, 'Necesitas el perfil de espacio.');
   return [y, e];
 }
+const pnomInicial = n => { const w = String(n || '').replace(/^(P\.|Padre|D\.|Dña\.)\s+/i, '').split(/\s+/); return w[0] + (w[1] ? ' ' + w[1][0] + '.' : ''); };
 const caducaPend = () => new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 19) + 'Z';
 ruta('GET', 'espacios', async (c) => (await c.DB.prepare(SEL_ESP + ` WHERE e.activo = 1 AND (',' || u.roles || ',') LIKE '%,espacio,%' AND u.bloqueado = 0 ORDER BY e.demo, e.id DESC`).all()).results.map(espPub));
 ruta('GET', 'espacios/:id', async (c, b, q, p) => {
@@ -517,6 +556,9 @@ ruta('GET', 'espacios/:id', async (c, b, q, p) => {
   out.fotos = (await c.DB.prepare('SELECT id FROM fotos WHERE espacio = ? ORDER BY orden, id').bind(e.id).all()).results.map(f => f.id);
   out.ocupado = (await c.DB.prepare(`SELECT inicio, fin, estado FROM reservas WHERE espacio = ? AND fin >= ? AND (estado IN ('confirmada','bloqueo') OR (estado = 'pendiente' AND creado > ?)) ORDER BY inicio`).bind(e.id, hoy(), caducaPend()).all()).results;
   out.mio = mio;
+  out.resenas = (await c.DB.prepare(`SELECT v.esp_nota AS nota, v.esp_texto AS texto, v.creado, u.nombre FROM valoraciones v JOIN retiros t ON t.id = v.retiro JOIN usuarios u ON u.id = v.usuario
+    WHERE t.espacio = ? AND v.esp_publica = 1 AND v.esp_texto != '' AND u.bloqueado = 0 ORDER BY v.id DESC LIMIT 30`).bind(e.id).all()).results
+    .map(x => ({ nota: x.nota, texto: x.texto, mes: x.creado.slice(0, 7) }));
   if (mio) out.reservas = (await c.DB.prepare(`SELECT r.*, u.nombre AS quien, t.titulo AS retiro_titulo FROM reservas r JOIN usuarios u ON u.id = r.usuario LEFT JOIN retiros t ON t.id = r.retiro WHERE r.espacio = ? AND r.fin >= ? ORDER BY r.inicio`).bind(e.id, hoy()).all()).results;
   if (c.yo && !mio) out.misReservas = (await c.DB.prepare(`SELECT id, inicio, fin, estado, personas FROM reservas WHERE espacio = ? AND usuario = ? AND fin >= ? ORDER BY inicio`).bind(e.id, c.yo.id, hoy()).all()).results;
   return out;
@@ -617,8 +659,10 @@ async function motivoNoEscribir(c, y, o) {
   if (o.demo) return 'Es una cuenta de ejemplo: no recibe mensajes.';
   if (tiene(o, 'cura') && !tiene(y, 'organizador')) return 'Solo los organizadores de retiros pueden escribir primero a los sacerdotes.';
   if (!lista(o.roles).length) {   // protege a los asistentes (pueden ser menores): solo les escribe primero el organizador de un retiro en el que estén
-    const ok = await c.DB.prepare('SELECT 1 FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.usuario = ? AND r.organizador = ? LIMIT 1').bind(o.id, y.id).first();
-    if (!ok) return 'Solo puedes escribir primero a esta persona si está inscrita en uno de tus retiros.';
+    const gest = `(r.organizador = ? OR EXISTS (SELECT 1 FROM equipo q WHERE q.retiro = r.id AND q.usuario = ? AND q.rol = 'coordinador'))`;
+    const ok = await c.DB.prepare(`SELECT 1 FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.usuario = ? AND ${gest} LIMIT 1`).bind(o.id, y.id, y.id).first()
+      || await c.DB.prepare(`SELECT 1 FROM equipo e JOIN retiros r ON r.id = e.retiro WHERE e.usuario = ? AND ${gest} LIMIT 1`).bind(o.id, y.id, y.id).first();
+    if (!ok) return 'Solo puedes escribir primero a esta persona si está inscrita en uno de tus retiros o es de tu equipo.';
   }
   return '';
 }
@@ -662,6 +706,13 @@ ruta('GET', 'panel', async (c) => {
     CASE WHEN r.cartas_abiertas = 1 OR r.fin <= ? THEN (SELECT COUNT(*) FROM cartas ca WHERE ca.insc = i.id AND ca.oculta = 0) END AS n
     FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.usuario = ? AND i.estado = 'inscrito' AND r.estado = 'publicado' AND r.demo = 0 AND r.fin >= ? ORDER BY r.inicio DESC`).bind(ahoraLocal(), y.id, diaMas(d, -365)).all()).results
     .map(x => ({ insc: x.insc, asistente: x.asistente, retiro: { id: x.retiro, titulo: x.titulo, inicio: x.inicio, fin: x.fin }, abiertas: x.n !== null, n: x.n }));
+  out.equipo = (await c.DB.prepare(SEL_RETIRO.replace('FROM retiros r', ', q.rol AS eq_rol, q.ministerio AS eq_min FROM equipo q JOIN retiros r ON r.id = q.retiro') + ' WHERE q.usuario = ? AND r.fin >= ? ORDER BY r.inicio').bind(y.id, diaMas(d, -30)).all()).results
+    .map(r => ({ ...retiroPub(r), rol: r.eq_rol, ministerio: r.eq_min }));
+  out.grupos = (await c.DB.prepare(`SELECT r.id, r.titulo, r.inicio, r.fin, (SELECT COUNT(*) FROM grupo_mensajes g WHERE g.retiro = r.id) AS n FROM grupo_miembros m JOIN retiros r ON r.id = m.retiro WHERE m.usuario = ? AND r.grupo = 1 ORDER BY r.fin DESC`).bind(y.id).all()).results;
+  out.valorar = (await c.DB.prepare(`SELECT r.id, r.titulo, r.inicio, r.fin, r.espacio, e.nombre AS espacio_nombre FROM retiros r LEFT JOIN espacios e ON e.id = r.espacio
+    WHERE r.estado = 'publicado' AND r.demo = 0 AND r.fin <= ? AND r.fin >= ? AND r.organizador != ?
+      AND (r.id IN (SELECT retiro FROM inscripciones WHERE usuario = ? AND estado = 'inscrito') OR r.id IN (SELECT retiro FROM equipo WHERE usuario = ?))
+      AND r.id NOT IN (SELECT retiro FROM valoraciones WHERE usuario = ?) ORDER BY r.fin DESC`).bind(ahoraLocal(), diaMas(d, -60), y.id, y.id, y.id, y.id).all()).results;
   if (tiene(y, 'organizador')) {
     out.retiros = (await c.DB.prepare(SEL_RETIRO + ` WHERE r.organizador = ? AND r.fin >= ? ORDER BY r.estado DESC, r.inicio`).bind(y.id, d).all()).results.map(retiroPub);
     out.pasados = (await c.DB.prepare(SEL_RETIRO + ` WHERE r.organizador = ? AND r.fin < ? ORDER BY r.inicio DESC LIMIT 20`).bind(y.id, d).all()).results.map(retiroPub);
@@ -772,7 +823,7 @@ ruta('POST', 'carta/:token', async (c, b, q, p) => {
   return [{ ok: true }, 201];
 });
 // Organizador: enlaces y quién ha escrito (sin contenido).
-async function miRetiroOrg(c, id) { const y = need(c, 'organizador'), r = await getRetiro(c, id); if (r.organizador !== y.id) fail(404, 'Ese retiro no existe.'); return [y, r]; }
+async function miRetiroOrg(c, id) { const r = await getRetiro(c, id), a = await puede(c, r, 'coordinador'); return [a.y, r]; }
 ruta('GET', 'retiros/:id/cartas', async (c, b, q, p) => {
   const [, r] = await miRetiroOrg(c, +p.id);
   const sin = (await c.DB.prepare('SELECT id FROM inscripciones WHERE retiro = ? AND cartas_token IS NULL').bind(r.id).all()).results;
@@ -793,14 +844,14 @@ ruta('POST', 'retiros/:id/cartas', async (c, b, q, p) => {
   return { ok: true, avisados };
 });
 ruta('POST', 'cartas/:id/ocultar', async (c, b, q, p) => {
-  const y = need(c, 'organizador');
-  const x = await c.DB.prepare('SELECT ca.id FROM cartas ca JOIN retiros r ON r.id = ca.retiro WHERE ca.id = ? AND r.organizador = ?').bind(+p.id, y.id).first(); if (!x) fail(404, 'No he encontrado esa carta.');
+  const x = await c.DB.prepare('SELECT id, retiro FROM cartas WHERE id = ?').bind(+p.id).first(); if (!x) fail(404, 'No he encontrado esa carta.');
+  await miRetiroOrg(c, x.retiro);
   await c.DB.prepare('UPDATE cartas SET oculta = ? WHERE id = ?').bind(b.oculta === true ? 1 : 0, x.id).run();
   return { ok: true };
 });
 ruta('POST', 'inscripciones/:id/nuevo-enlace', async (c, b, q, p) => {   // si el enlace ha llegado a quien no debía
-  const y = need(c, 'organizador');
-  const i = await c.DB.prepare('SELECT i.id FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.id = ? AND r.organizador = ?').bind(+p.id, y.id).first(); if (!i) fail(404, 'No he encontrado esa inscripción.');
+  const i = await c.DB.prepare('SELECT id, retiro FROM inscripciones WHERE id = ?').bind(+p.id).first(); if (!i) fail(404, 'No he encontrado esa inscripción.');
+  await miRetiroOrg(c, i.retiro);
   const t = rnd(18); await c.DB.prepare('UPDATE inscripciones SET cartas_token = ? WHERE id = ?').bind(t, i.id).run();
   return { ok: true, token: t };
 });
@@ -835,9 +886,208 @@ ruta('GET', 'cartas/leer/:insc/zip', async (c, b, q, p) => {
   return zipRespuesta(`Cartas para ${nomArchivo(i.asistente)}.zip`, items);
 });
 
+// ---------- equipo (servidores) ----------
+const MINISTERIOS = ['Coordinación', 'Acogida', 'Cocina', 'Logística', 'Transporte', 'Palancas y cartas', 'Intercesión', 'Música', 'Limpieza', 'Testimonios', 'Otro'];
+ruta('GET', 'equipo/unirse/:token', async (c, b, q, p) => {
+  const r = /^[\w-]{20,64}$/.test(p.token) ? await c.DB.prepare(SEL_RETIRO + ' WHERE r.equipo_token = ?').bind(p.token).first() : null;
+  if (!r) fail(404, 'Este enlace de equipo no es válido o ha caducado. Pide uno nuevo al organizador.');
+  const a = c.yo ? await nivelEn(c, r, c.yo.id) : null;
+  return { retiro: retiroPub(r), yaEstoy: !!a, ministerios: MINISTERIOS };
+});
+ruta('POST', 'equipo/unirse/:token', async (c, b, q, p) => {
+  const y = need(c);
+  const r = /^[\w-]{20,64}$/.test(p.token) ? await c.DB.prepare(SEL_RETIRO + ' WHERE r.equipo_token = ?').bind(p.token).first() : null;
+  if (!r) fail(404, 'Este enlace de equipo no es válido o ha caducado.');
+  noDemo(r); if (r.estado !== 'publicado' || r.fin < ahoraLocal()) fail(400, 'Este retiro ya no admite cambios.');
+  if (edadEn(y.nacimiento, hoy()) < 18) fail(403, 'Para formar parte del equipo hay que ser mayor de edad.');
+  if (await nivelEn(c, r, y.id)) return { ok: true, id: r.id };
+  const min = MINISTERIOS.includes(b.ministerio) ? b.ministerio : '';
+  await c.DB.prepare(`INSERT OR IGNORE INTO equipo (retiro, usuario, ministerio, dieta) VALUES (?,?,?,?)`).bind(r.id, y.id, min, txt(b.dieta, 400)).run();
+  await enviar(c, y.id, r.organizador, `Me he unido al equipo de «${r.titulo}»${min ? ' (' + min + ')' : ''}.`);
+  return [{ ok: true, id: r.id }, 201];
+});
+ruta('GET', 'retiros/:id/equipo', async (c, b, q, p) => {
+  const r = await getRetiro(c, +p.id), a = await puede(c, r, 'servidor');
+  const L = (await c.DB.prepare(`SELECT e.id, e.usuario, e.rol, e.ministerio, e.salud, e.dieta, e.habitacion, u.nombre FROM equipo e JOIN usuarios u ON u.id = e.usuario WHERE e.retiro = ? ORDER BY e.rol, e.ministerio, u.nombre`).bind(r.id).all()).results;
+  return { nivel: a.nivel, ministerios: MINISTERIOS, token: NIV[a.nivel] >= 2 ? r.equipo_token : null,
+    organizador: { id: r.organizador, nombre: r.org_nombre },
+    lista: L.map(e => ({ id: e.id, usuario: e.usuario, nombre: e.nombre, rol: e.rol, ministerio: e.ministerio, salud: !!e.salud, yo: e.usuario === a.y.id, ...(a.salud || e.usuario === a.y.id ? { dieta: e.dieta } : {}) })) };
+});
+ruta('POST', 'equipo/:id', async (c, b, q, p) => {   // el dueño cambia rol, ministerio o permiso de salud; cada uno cambia su dieta
+  const e = await c.DB.prepare('SELECT * FROM equipo WHERE id = ?').bind(+p.id).first(); if (!e) fail(404, 'No he encontrado a esa persona del equipo.');
+  const r = await getRetiro(c, e.retiro), y = need(c);
+  if (e.usuario === y.id && b.dieta !== undefined && b.rol === undefined) { await c.DB.prepare('UPDATE equipo SET dieta = ? WHERE id = ?').bind(txt(b.dieta, 400), e.id).run(); return { ok: true }; }
+  await puede(c, r, 'dueno');
+  const rol = b.rol === 'coordinador' ? 'coordinador' : 'servidor', min = MINISTERIOS.includes(b.ministerio) ? b.ministerio : e.ministerio;
+  await c.DB.prepare('UPDATE equipo SET rol = ?, ministerio = ?, salud = ? WHERE id = ?').bind(rol, min, b.salud === true ? 1 : 0, e.id).run();
+  return { ok: true };
+});
+ruta('DELETE', 'equipo/:id', async (c, b, q, p) => {   // el dueño saca a alguien, o uno mismo se va
+  const e = await c.DB.prepare('SELECT * FROM equipo WHERE id = ?').bind(+p.id).first(); if (!e) fail(404, 'No he encontrado a esa persona del equipo.');
+  const y = need(c), r = await getRetiro(c, e.retiro);
+  if (e.usuario !== y.id) await puede(c, r, 'dueno');
+  await c.DB.prepare('DELETE FROM equipo WHERE id = ?').bind(e.id).run();
+  return { ok: true };
+});
+ruta('POST', 'retiros/:id/nuevo-enlace', async (c, b, q, p) => {   // invitación al retiro o al equipo
+  const r = await getRetiro(c, +p.id); await puede(c, r, 'dueno');
+  const col = b.tipo === 'equipo' ? 'equipo_token' : 'invitacion', t = rnd(18);
+  await c.DB.prepare(`UPDATE retiros SET ${col} = ? WHERE id = ?`).bind(t, r.id).run();
+  return { ok: true, token: t };
+});
+
+// ---------- el día del retiro: habitaciones, cocina y llegadas ----------
+const COMIDAS = [['Desayuno', '09:00'], ['Comida', '14:00'], ['Cena', '21:00']];
+function comidasDe(r) {
+  const out = []; let d = r.inicio.slice(0, 10);
+  for (let k = 0; k < 40 && d <= r.fin.slice(0, 10); k++, d = diaMas(d, 1))
+    for (const [n, h] of COMIDAS) { const t = d + 'T' + h; if (t >= r.inicio && t <= r.fin) out.push({ dia: d, comida: n }); }
+  return out;
+}
+async function datosDia(c, r, conSalud) {
+  const I = (await c.DB.prepare(`SELECT id, asistente, nacimiento, dieta, salud, habitacion, llegada, invita FROM inscripciones WHERE retiro = ? AND estado = 'inscrito' ORDER BY asistente`).bind(r.id).all()).results;
+  const E = (await c.DB.prepare(`SELECT e.id, e.usuario, e.rol, e.ministerio, e.dieta, e.habitacion, u.nombre FROM equipo e JOIN usuarios u ON u.id = e.usuario WHERE e.retiro = ? ORDER BY u.nombre`).bind(r.id).all()).results;
+  const H = (await c.DB.prepare('SELECT id, nombre, camas FROM habitaciones WHERE retiro = ? ORDER BY id').bind(r.id).all()).results;
+  const personas = [
+    ...I.map(i => ({ tipo: 'i', id: i.id, nombre: i.asistente, edad: i.nacimiento ? edadEn(i.nacimiento, r.inicio) : null, habitacion: i.habitacion, llegada: i.llegada, invita: i.invita, ...(conSalud ? { dieta: i.dieta, salud: i.salud } : {}) })),
+    ...E.map(e => ({ tipo: 'e', id: e.id, nombre: e.nombre, equipo: e.rol === 'coordinador' ? 'Coordinación' : (e.ministerio || 'Equipo'), habitacion: e.habitacion, ...(conSalud ? { dieta: e.dieta } : {}) })),
+    { tipo: 'o', id: r.organizador, nombre: r.org_nombre, equipo: 'Organizador' },
+  ];
+  if (r.cura) personas.push({ tipo: 'c', id: r.cura, nombre: r.cura_nombre, equipo: 'Sacerdote' });
+  return { habitaciones: H, personas, comidas: comidasDe(r), total: personas.length };
+}
+ruta('GET', 'retiros/:id/dia', async (c, b, q, p) => {
+  const r = await getRetiro(c, +p.id), a = await puede(c, r, 'servidor');
+  return { retiro: retiroPub(r), nivel: a.nivel, veoSalud: a.salud, cocinaToken: NIV[a.nivel] >= 2 ? r.cocina_token : null, ...(await datosDia(c, r, a.salud)) };
+});
+ruta('POST', 'retiros/:id/habitaciones', async (c, b, q, p) => {
+  const r = await getRetiro(c, +p.id); await puede(c, r, 'coordinador');
+  const { n } = await c.DB.prepare('SELECT COUNT(*) n FROM habitaciones WHERE retiro = ?').bind(r.id).first(); if (n >= 300) fail(400, 'Demasiadas habitaciones.');
+  const nombres = String(b.nombre || '').split(/\n|,/).map(x => txt(x, 60)).filter(Boolean).slice(0, 100);
+  if (!nombres.length) fail(400, 'Escribe el nombre de la habitación.');
+  const camas = int(b.camas || 1, 1, 200, 'El número de camas');
+  await c.DB.batch(nombres.map(x => c.DB.prepare('INSERT INTO habitaciones (retiro, nombre, camas) VALUES (?,?,?)').bind(r.id, x, camas)));
+  return [{ ok: true }, 201];
+});
+ruta('POST', 'habitaciones/:id', async (c, b, q, p) => {
+  const h = await c.DB.prepare('SELECT * FROM habitaciones WHERE id = ?').bind(+p.id).first(); if (!h) fail(404, 'No he encontrado esa habitación.');
+  await puede(c, await getRetiro(c, h.retiro), 'coordinador');
+  await c.DB.prepare('UPDATE habitaciones SET nombre = ?, camas = ? WHERE id = ?').bind(txt(b.nombre, 60, 1, 'El nombre'), int(b.camas, 1, 200, 'El número de camas'), h.id).run();
+  return { ok: true };
+});
+ruta('DELETE', 'habitaciones/:id', async (c, b, q, p) => {
+  const h = await c.DB.prepare('SELECT * FROM habitaciones WHERE id = ?').bind(+p.id).first(); if (!h) fail(404, 'No he encontrado esa habitación.');
+  await puede(c, await getRetiro(c, h.retiro), 'coordinador');
+  await c.DB.batch([c.DB.prepare('UPDATE inscripciones SET habitacion = NULL WHERE habitacion = ?').bind(h.id), c.DB.prepare('UPDATE equipo SET habitacion = NULL WHERE habitacion = ?').bind(h.id), c.DB.prepare('DELETE FROM habitaciones WHERE id = ?').bind(h.id)]);
+  return { ok: true };
+});
+ruta('POST', 'retiros/:id/asignar', async (c, b, q, p) => {   // { tipo: 'i'|'e', id, habitacion|null }
+  const r = await getRetiro(c, +p.id); await puede(c, r, 'coordinador');
+  const tabla = b.tipo === 'e' ? 'equipo' : b.tipo === 'i' ? 'inscripciones' : fail(400, 'Persona no válida.');
+  let hab = null;
+  if (b.habitacion) {
+    const h = await c.DB.prepare('SELECT id, camas FROM habitaciones WHERE id = ? AND retiro = ?').bind(+b.habitacion, r.id).first(); if (!h) fail(404, 'No he encontrado esa habitación.');
+    const { n } = await c.DB.prepare(`SELECT (SELECT COUNT(*) FROM inscripciones WHERE habitacion = ? AND estado = 'inscrito') + (SELECT COUNT(*) FROM equipo WHERE habitacion = ?) n`).bind(h.id, h.id).first();
+    if (n >= h.camas) fail(409, 'Esa habitación ya está completa.');
+    hab = h.id;
+  }
+  const x = await c.DB.prepare(`UPDATE ${tabla} SET habitacion = ? WHERE id = ? AND retiro = ? RETURNING id`).bind(hab, +b.id, r.id).first(); if (!x) fail(404, 'No he encontrado a esa persona.');
+  return { ok: true };
+});
+ruta('POST', 'retiros/:id/llegada', async (c, b, q, p) => {
+  const r = await getRetiro(c, +p.id); await puede(c, r, 'servidor');
+  const x = await c.DB.prepare(`UPDATE inscripciones SET llegada = ? WHERE id = ? AND retiro = ? RETURNING id`).bind(b.llegado === true ? ahoraLocal() : '', +b.id, r.id).first();
+  if (!x) fail(404, 'No he encontrado esa inscripción.');
+  return { ok: true };
+});
+ruta('POST', 'retiros/:id/cocina', async (c, b, q, p) => {   // crea o quita el enlace del informe de cocina para la casa
+  const r = await getRetiro(c, +p.id); await puede(c, r, 'coordinador');
+  const t = b.activar === false ? null : rnd(18);
+  await c.DB.prepare('UPDATE retiros SET cocina_token = ? WHERE id = ?').bind(t, r.id).run();
+  return { ok: true, token: t };
+});
+ruta('GET', 'cocina/:token', async (c, b, q, p) => {   // informe de cocina compartido con la casa: sin apellidos ni datos de salud que no sean de comida
+  const r = /^[\w-]{20,64}$/.test(p.token) ? await c.DB.prepare(SEL_RETIRO + ' WHERE r.cocina_token = ?').bind(p.token).first() : null;
+  if (!r || r.fin < diaMas(hoy(), -2)) fail(404, 'Este informe ya no está disponible. Pide uno nuevo al organizador.');
+  const d = await datosDia(c, r, true);
+  return { retiro: { titulo: r.titulo, inicio: r.inicio, fin: r.fin, lugar: r.lugar, ciudad: r.ciudad }, comidas: d.comidas, total: d.total,
+    dietas: d.personas.filter(x => x.dieta).map(x => ({ nombre: pnomInicial(x.nombre), dieta: x.dieta })) };
+});
+
+// ---------- después del retiro: valoraciones ----------
+async function participo(c, r, uid) {
+  return !!(await c.DB.prepare(`SELECT 1 FROM inscripciones WHERE retiro = ? AND usuario = ? AND estado = 'inscrito' UNION SELECT 1 FROM equipo WHERE retiro = ? AND usuario = ?`).bind(r.id, uid, r.id, uid).first());
+}
+ruta('POST', 'retiros/:id/valorar', async (c, b, q, p) => {
+  const y = need(c), r = await getRetiro(c, +p.id); noDemo(r);
+  if (r.inicio > ahoraLocal()) fail(400, 'Podrás valorarlo cuando haya empezado.');
+  if (!(await participo(c, r, y.id))) fail(403, 'Solo pueden valorar quienes han ido al retiro.');
+  const nota = int(b.nota, 1, 5, 'La valoración'), esp = r.espacio && b.espNota ? int(b.espNota, 1, 5, 'La valoración del espacio') : null;
+  await c.DB.prepare(`INSERT INTO valoraciones (retiro, usuario, nota, texto, esp_nota, esp_texto, esp_publica) VALUES (?,?,?,?,?,?,?)
+    ON CONFLICT (retiro, usuario) DO UPDATE SET nota = excluded.nota, texto = excluded.texto, esp_nota = excluded.esp_nota, esp_texto = excluded.esp_texto, esp_publica = excluded.esp_publica`)
+    .bind(r.id, y.id, nota, txt(b.texto, 2000), esp, esp ? txt(b.espTexto, 1000) : '', esp && b.espPublica === true ? 1 : 0).run();
+  return { ok: true };
+});
+ruta('GET', 'retiros/:id/valoraciones', async (c, b, q, p) => {   // anónimas para el organizador
+  const r = await getRetiro(c, +p.id); await puede(c, r, 'coordinador');
+  const V = (await c.DB.prepare('SELECT nota, texto, esp_nota, esp_texto FROM valoraciones WHERE retiro = ? ORDER BY RANDOM()').bind(r.id).all()).results;
+  const media = k => { const x = V.filter(v => v[k]); return x.length ? Math.round(x.reduce((s, v) => s + v[k], 0) / x.length * 10) / 10 : null; };
+  return { n: V.length, media: media('nota'), mediaEspacio: media('esp_nota'), comentarios: V.filter(v => v.texto).map(v => ({ nota: v.nota, texto: v.texto })), espacio: V.filter(v => v.esp_texto).map(v => ({ nota: v.esp_nota, texto: v.esp_texto })) };
+});
+
+// ---------- grupo del retiro (para seguir en contacto) ----------
+async function puedeGrupo(c, r, y) { return r.organizador === y.id || r.cura === y.id || await participo(c, r, y.id); }
+ruta('POST', 'retiros/:id/grupo/abrir', async (c, b, q, p) => {
+  const r = await getRetiro(c, +p.id), { y } = await puede(c, r, 'coordinador'); noDemo(r);
+  await c.DB.prepare('UPDATE retiros SET grupo = ? WHERE id = ?').bind(b.abrir === false ? 0 : 1, r.id).run();
+  if (b.abrir !== false) await c.DB.prepare('INSERT OR IGNORE INTO grupo_miembros (retiro, usuario) VALUES (?, ?)').bind(r.id, y.id).run();
+  return { ok: true };
+});
+ruta('POST', 'retiros/:id/grupo/unirme', async (c, b, q, p) => {
+  const y = need(c), r = await getRetiro(c, +p.id);
+  if (!r.grupo) fail(400, 'El organizador todavía no ha abierto el grupo.');
+  if (!(await puedeGrupo(c, r, y))) fail(403, 'Este grupo es solo para quienes han participado en el retiro.');
+  if (b.salir === true) await c.DB.prepare('DELETE FROM grupo_miembros WHERE retiro = ? AND usuario = ?').bind(r.id, y.id).run();
+  else await c.DB.prepare('INSERT OR IGNORE INTO grupo_miembros (retiro, usuario) VALUES (?, ?)').bind(r.id, y.id).run();
+  return { ok: true };
+});
+ruta('GET', 'retiros/:id/grupo', async (c, b, q, p) => {
+  const y = need(c), r = await getRetiro(c, +p.id);
+  const miembro = !!(await c.DB.prepare('SELECT 1 FROM grupo_miembros WHERE retiro = ? AND usuario = ?').bind(r.id, y.id).first());
+  const a = await nivelEn(c, r, y.id), gestor = !!a && NIV[a.nivel] >= 2, apto = miembro || await puedeGrupo(c, r, y);
+  if (!apto) fail(404, 'Este grupo es solo para quienes han participado en el retiro.');
+  const out = { retiro: retiroPub(r), abierto: !!r.grupo, miembro, gestor, puedeUnirse: !miembro && !!r.grupo };
+  if (!miembro) return out;
+  const desde = Number(q.get('desde')) || 0;
+  out.miembros = (await c.DB.prepare('SELECT u.id, u.nombre FROM grupo_miembros m JOIN usuarios u ON u.id = m.usuario WHERE m.retiro = ? AND u.bloqueado = 0 ORDER BY u.nombre').bind(r.id).all()).results;
+  out.mensajes = (await c.DB.prepare(`SELECT g.id, g.autor, g.texto, g.creado, u.nombre FROM grupo_mensajes g JOIN usuarios u ON u.id = g.autor WHERE g.retiro = ? AND g.id > ? ORDER BY g.id DESC LIMIT 200`).bind(r.id, desde).all()).results.reverse();
+  out.yo = y.id;
+  return out;
+});
+ruta('POST', 'retiros/:id/grupo', async (c, b, q, p) => {
+  const y = need(c), r = await getRetiro(c, +p.id);
+  if (!r.grupo) fail(400, 'El grupo está cerrado.');
+  if (!(await c.DB.prepare('SELECT 1 FROM grupo_miembros WHERE retiro = ? AND usuario = ?').bind(r.id, y.id).first())) fail(403, 'Únete al grupo para escribir.');
+  await limite(c, 'grupo:' + y.id, 60, 10);
+  await c.DB.prepare('INSERT INTO grupo_mensajes (retiro, autor, texto) VALUES (?,?,?)').bind(r.id, y.id, txt(b.texto, 2000, 1, 'El mensaje')).run();
+  return [{ ok: true }, 201];
+});
+ruta('DELETE', 'grupo/mensajes/:id', async (c, b, q, p) => {
+  const y = need(c), m = await c.DB.prepare('SELECT * FROM grupo_mensajes WHERE id = ?').bind(+p.id).first(); if (!m) fail(404, 'No he encontrado ese mensaje.');
+  if (m.autor !== y.id) await puede(c, await getRetiro(c, m.retiro), 'coordinador');
+  await c.DB.prepare('DELETE FROM grupo_mensajes WHERE id = ?').bind(m.id).run();
+  return { ok: true };
+});
+ruta('POST', 'retiros/:id/grupo/sacar', async (c, b, q, p) => {
+  const r = await getRetiro(c, +p.id); await puede(c, r, 'coordinador');
+  await c.DB.prepare('DELETE FROM grupo_miembros WHERE retiro = ? AND usuario = ?').bind(r.id, int(b.usuario, 1, 1e12, 'La persona')).run();
+  return { ok: true };
+});
+
 // Calendarios
 ruta('GET', 'ics/retiro/:id', async (c, b, q, p, url) => {
   const r = await getRetiro(c, +String(p.id).replace(/\.ics$/, ''));
+  if (r.oculto && q.get('inv') !== r.invitacion) fail(404, 'Calendario no encontrado.');
   return calendario(r.titulo, [evento('retiro-' + r.id, r.inicio, r.fin, (r.estado === 'cancelado' ? 'CANCELADO · ' : '') + 'Retiro: ' + r.titulo,
     [r.lugar, r.ciudad].filter(Boolean).join(', '), descRetiro(r), `${url.origin}/#retiros/r/${r.id}`)]);
 });
