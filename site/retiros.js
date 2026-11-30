@@ -282,7 +282,7 @@ const RT = (function () {
       <div class="rt-stats"><div><b>${ins.length}<small>/${r.plazas}</small></b><span>Inscritos</span></div><div><b>${esp.length}</b><span>Lista de espera</span></div>
         <div><b>${ins.length - pagados}</b><span>Pagos pendientes</span></div><div><b>${salud}</b><span>Alergias o dieta</span></div><div><b>${menores}</b><span>Menores</span></div>
         <div class="${r.cura ? 'ok' : 'warn'}"><b>${r.cura ? I.ok : '!'}</b><span>${r.cura ? e(r.cura.nombre) : 'Sin sacerdote'}</span></div></div>
-      <div class="rt-acts"><a class="btn ghost sm" href="#retiros/editar/${r.id}">Editar retiro</a><button type="button" class="btn ghost sm" id="rt-csv">Descargar lista (CSV)</button>${!r.espacio ? '<a class="btn ghost sm" href="#retiros/espacios">Reservar espacio</a>' : ''}${r.estado !== 'cancelado' ? '<button type="button" class="btn ghost sm" id="rt-cancel">Cancelar retiro</button>' : ''}</div>
+      <div class="rt-acts"><a class="btn ghost sm" href="#retiros/editar/${r.id}">Editar retiro</a><a class="btn ghost sm" href="#retiros/buzones/${r.id}">Cartas para los asistentes</a><button type="button" class="btn ghost sm" id="rt-csv">Descargar lista (CSV)</button>${!r.espacio ? '<a class="btn ghost sm" href="#retiros/espacios">Reservar espacio</a>' : ''}${r.estado !== 'cancelado' ? '<button type="button" class="btn ghost sm" id="rt-cancel">Cancelar retiro</button>' : ''}</div>
       ${!r.cura && r.estado !== 'cancelado' ? `<section class="rt-box glass"><h3>Sacerdote</h3>${pendCura.length ? `<ul class="rt-rows">${pendCura.map(p => `<li><span><b>${e(p.nombre)}</b> · ${p.origen === 'cura' ? 'se ha ofrecido' : 'invitado, esperando respuesta'}</span>${p.origen === 'cura' ? `<span><button class="btn guard sm" data-pet="${p.id}" data-ac="1">Aceptar</button><button class="btn ghost sm" data-pet="${p.id}" data-ac="0">No, gracias</button></span>` : `<a class="btn ghost sm" href="#retiros/mensajes/${p.cura}">Escribir</a>`}</li>`).join('')}</ul>` : ''}
         <p class="rt-small">Sacerdotes sin compromisos esas fechas. Si acepta tu invitación, queda confirmado y bloqueado en su agenda.</p><div id="rt-curasdisp"><p class="rt-small">Buscando…</p></div></section>` : ''}
       <section class="rt-box glass"><h3>Escribir a los inscritos</h3><form id="rt-bc" class="eform">${campo('texto', 'Mensaje', { area: 1, rows: 3, max: 2000, req: 1, ph: 'p. ej. Recordad traer saco de dormir. Salimos a las 18:00 desde la parroquia.' })}
@@ -741,11 +741,101 @@ const RT = (function () {
   }
 
   // ---------- enrutado ----------
+  // ---------- cartas (estilo «palancas») ----------
+  const urlEscribir = t => location.origin + '/#retiros/carta/' + t;
+  const urlLeer = t => location.origin + '/#retiros/cartas/' + t;
+  async function copiar(txt, ok) {
+    try { await navigator.clipboard.writeText(txt); T(ok || 'Enlace copiado.'); }
+    catch (x) { prompt('Copia el enlace:', txt); }
+  }
+  async function compartir(url, texto) {
+    if (navigator.share) { try { await navigator.share({ title: 'Escribe una carta', text: texto, url }); return; } catch (x) { if (x && x.name === 'AbortError') return; } }
+    copiar(texto + '\n' + url, 'Texto y enlace copiados: pégalo en WhatsApp o en un correo.');
+  }
+  async function vBuzones(id) {
+    const g = RID;
+    if (!ME) return loginPara();
+    const r = await api('GET', 'retiros/' + id);
+    if (!r.soyOrganizador) { if (g === RID) el().innerHTML = vacio('Solo el organizador puede gestionar las cartas de este retiro.'); return; }
+    const d = await api('GET', `retiros/${id}/cartas`);
+    const ins = (r.inscritosLista || []).filter(i => i.estado === 'inscrito'), con = new Set(d.buzones.map(b => b.inscripcion));
+    const sin = ins.filter(i => !con.has(i.id)), total = d.buzones.reduce((s, b) => s + b.n, 0), cerrados = d.buzones.filter(b => !b.abierto).length;
+    const fila = b => `<li class="rt-buz"><div><b>${e(b.para)}</b> · ${b.n} ${b.n === 1 ? 'carta' : 'cartas'} ${b.abierto ? '<em class="tag ok">Abiertas</em>' : '<em class="tag">Cerradas</em>'}
+        ${b.cartas.length ? `<details><summary>Quién ha escrito</summary><ul class="rt-rows">${b.cartas.map(k => `<li><span>${e(k.de)} <small>· ${e(k.creado.slice(0, 10).split('-').reverse().join('/'))}</small></span><button type="button" class="lnk" data-kq="${k.id}">Quitar</button></li>`).join('')}</ul></details>` : ''}</div>
+      <div class="rt-acts"><button type="button" class="btn guard sm" data-share="${b.id}">Compartir enlace para escribir</button><button type="button" class="btn ghost sm" data-cw="${b.id}">Copiar</button>
+        <button type="button" class="btn ghost sm" data-cl="${b.id}">Enlace para que ${e(pnom(b.para))} las lea</button>
+        <button type="button" class="btn ghost sm" data-ab="${b.id}" data-v="${b.abierto ? 0 : 1}"${b.abierto && d.abiertas ? ' disabled' : ''}>${b.abierto ? 'Volver a cerrar' : 'Abrir ahora'}</button>
+        <button type="button" class="lnk" data-bq="${b.id}">Borrar buzón</button></div></li>`;
+    if (g !== RID) return;
+    el().innerHTML = `${volver('retiros/gestion/' + r.id, 'Volver a la gestión')}<h1 class="rt-h1">Cartas · ${e(r.titulo)}</h1>
+      <p class="rt-pub">${I.cal}${e(rango(r.inicio, r.fin))} ${demoTag(r)}</p>
+      <section class="rt-box glass"><h3>Cómo funciona</h3><ol class="rt-pasos">
+        <li>Crea un buzón para cada asistente. Cada buzón tiene <b>dos enlaces</b>.</li>
+        <li><b>Enlace para escribir:</b> envíalo a su familia y amigos (normalmente a sus padres o a quien le apuntó, para que lo reenvíen). Escriben su carta, ponen su nombre y la envían. No necesitan cuenta.</li>
+        <li><b>Enlace para leer:</b> es secreto. Dáselo solo a la persona del retiro cuando toque.</li>
+        <li>Las cartas están cerradas hasta que pulses «Abrir». Si no lo haces, se abren solas al terminar el retiro (${e(fechaLarga(d.fin))}). Tú ves quién ha escrito, pero no lo que dice.</li></ol></section>
+      <div class="rt-stats"><div><b>${d.buzones.length}<small>/${ins.length}</small></b><span>Buzones</span></div><div><b>${total}</b><span>Cartas</span></div><div><b>${cerrados}</b><span>Cerrados</span></div></div>
+      <div class="rt-acts">${sin.length && r.estado !== 'cancelado' ? `<button type="button" class="btn guard sm" id="rt-btodos">Crear buzón para ${sin.length === 1 ? 'el inscrito que falta' : `los ${sin.length} inscritos que faltan`}</button>` : ''}
+        ${cerrados && !d.abiertas ? '<button type="button" class="btn ghost sm" id="rt-babrir">Abrir todas las cartas ahora</button>' : ''}
+        ${d.buzones.length ? '<button type="button" class="btn ghost sm" id="rt-bcsv">Descargar enlaces (CSV)</button>' : ''}</div>
+      <section class="rt-box glass"><h3>Buzones (${d.buzones.length})</h3>${d.buzones.length ? `<ul class="rt-buzl">${d.buzones.map(fila).join('')}</ul>` : '<p class="rt-small">Todavía no hay buzones. Crea uno para cada inscrito con el botón de arriba.</p>'}</section>
+      ${sin.length ? `<section class="rt-box glass"><h3>Inscritos sin buzón (${sin.length})</h3><ul class="rt-rows">${sin.map(i => `<li><span>${e(i.asistente)}</span><button type="button" class="btn ghost sm" data-bn="${i.id}">Crear buzón</button></li>`).join('')}</ul></section>` : ''}`;
+    const B = Object.fromEntries(d.buzones.map(b => [b.id, b])), re = () => vBuzones(id);
+    const txtInv = b => `Estamos preparando unas cartas para ${b.para}, que va al retiro «${r.titulo}». Si quieres escribirle, hazlo aquí. Es una sorpresa: no se lo digas 🤫`;
+    const q = s => el().querySelectorAll(s);
+    q('[data-share]').forEach(x => x.onclick = () => { const b = B[x.dataset.share]; compartir(urlEscribir(b.escribir), txtInv(b)); });
+    q('[data-cw]').forEach(x => x.onclick = () => copiar(urlEscribir(B[x.dataset.cw].escribir), 'Enlace para escribir copiado.'));
+    q('[data-cl]').forEach(x => x.onclick = () => copiar(urlLeer(B[x.dataset.cl].leer), 'Enlace para leer copiado. Dáselo solo a ' + pnom(B[x.dataset.cl].para) + '.'));
+    q('[data-ab]').forEach(x => x.onclick = async () => { await act(() => api('POST', `retiros/${id}/cartas/abrir`, { buzon: +x.dataset.ab, abrir: x.dataset.v === '1' }), x.dataset.v === '1' ? 'Cartas abiertas: ya se pueden leer.' : 'Buzón cerrado otra vez.'); re(); });
+    q('[data-bq]').forEach(x => x.onclick = async () => { const b = B[x.dataset.bq]; if (!confirm(`¿Borrar el buzón de ${b.para}?${b.n ? ` Se borrarán sus ${b.n} cartas y` : ''} los enlaces dejarán de funcionar.`)) return; await act(() => api('DELETE', 'buzones/' + b.id), 'Buzón borrado.'); re(); });
+    q('[data-kq]').forEach(x => x.onclick = async () => { if (!confirm('¿Quitar esta carta? No se puede deshacer.')) return; await act(() => api('DELETE', 'cartas/' + x.dataset.kq), 'Carta quitada.'); re(); });
+    q('[data-bn]').forEach(x => x.onclick = async () => { await act(() => api('POST', `retiros/${id}/cartas`, { inscripcion: +x.dataset.bn }), 'Buzón creado.'); re(); });
+    const bt = document.getElementById('rt-btodos'); if (bt) bt.onclick = async () => { await act(async () => { const x = await api('POST', `retiros/${id}/cartas`, { todos: true }); T(`${x.creados} ${x.creados === 1 ? 'buzón creado' : 'buzones creados'}.`); }); re(); };
+    const ba = document.getElementById('rt-babrir'); if (ba) ba.onclick = async () => { if (!confirm('¿Abrir ya todas las cartas? Cada persona podrá leerlas con su enlace.')) return; await act(() => api('POST', `retiros/${id}/cartas/abrir`, {}), 'Cartas abiertas.'); re(); };
+    const bc = document.getElementById('rt-bcsv'); if (bc) bc.onclick = () => csv([['Para', 'Cartas', 'Enlace para escribir (familia y amigos)', 'Enlace para leer (solo la persona)']].concat(d.buzones.map(b => [b.para, b.n, urlEscribir(b.escribir), urlLeer(b.leer)])), `cartas-${r.id}.csv`);
+  }
+  const fechaLarga = s => { const x = pd(s); return `${x.getDate()} de ${MES[x.getMonth()]} a las ${s.slice(11, 16)}`; };
+  async function vEscribir(t) {
+    const g = RID, d = await api('GET', 'carta/' + encodeURIComponent(t));
+    if (g !== RID) return;
+    const cab = `<h1 class="rt-h1">Una carta para ${e(d.para)}</h1><p class="rt-pub">${I.cal}Retiro «${e(d.retiro)}» · ${e(rango(d.inicio, d.fin))}</p>`;
+    if (d.cancelado || d.cerrado) { el().innerHTML = cab + vacio(d.cancelado ? 'Este retiro se ha cancelado.' : `Las cartas para ${e(d.para)} ya se han abierto, así que este buzón ya no admite cartas nuevas.`); return; }
+    el().innerHTML = `${cab}<section class="rt-box glass"><p>Escribe a ${e(pnom(d.para))} lo que quieras decirle. La leerá durante el retiro, cuando el organizador abra las cartas, o al terminar.
+        Es una sorpresa: <b>no se lo cuentes</b>.${d.n ? ` Ya le han escrito ${d.n} ${d.n === 1 ? 'persona' : 'personas'}.` : ''}</p>
+      <form id="rt-carta" class="eform">${campo('de', 'De parte de', { req: 1, max: 80, ph: 'p. ej. Mamá, Tu amigo Juan, La abuela Carmen', ac: 'name' })}
+        ${campo('texto', 'Tu carta', { area: 1, rows: 14, max: 12000, req: 1, ph: 'Querido/a ' + pnom(d.para) + '…' })}
+        <label class="rt-trampa" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off"></label>
+        <p class="rt-small">Solo ${e(pnom(d.para))} podrá leerla. Una vez enviada no se puede cambiar, así que repásala antes.</p>
+        <p class="eerr" hidden></p><button class="btn guard" type="submit">Enviar carta</button></form></section>`;
+    const f = document.getElementById('rt-carta');
+    form(f, async v => {
+      await api('POST', 'carta/' + encodeURIComponent(t), v);
+      el().innerHTML = cab + `<div class="rt-empty glass"><p><b>¡Carta enviada!</b><br>${e(pnom(d.para))} la leerá al final del retiro. Gracias por escribirle.</p><a class="btn ghost sm" href="#retiros/carta/${e(t)}" id="rt-otra">Escribir otra carta</a></div>`;
+      document.getElementById('rt-otra').onclick = ev => { ev.preventDefault(); route('carta/' + t); };
+    });
+  }
+  async function vLeer(t) {
+    const g = RID, d = await api('GET', 'cartas/' + encodeURIComponent(t));
+    if (g !== RID) return;
+    const cab = `<h1 class="rt-h1">Cartas para ${e(d.para)}</h1><p class="rt-pub">${I.cal}Retiro «${e(d.retiro)}» · ${e(rango(d.inicio, d.fin))}</p>`;
+    if (!d.abierto) {
+      el().innerHTML = cab + `<div class="rt-empty glass"><p>${d.n ? `<b>${d.n === 1 ? 'Hay una carta' : `Hay ${d.n} cartas`} esperándote.</b><br>` : ''}Todavía están cerradas. Se abrirán cuando lo diga el organizador o, como tarde, el ${e(fechaLarga(d.fin))}.</p><button type="button" class="btn ghost sm" id="rt-recarga">Volver a mirar</button></div>`;
+      document.getElementById('rt-recarga').onclick = () => route('cartas/' + t);
+      return;
+    }
+    el().innerHTML = cab + (d.cartas.length ? `<p class="rt-small">${d.cartas.length === 1 ? 'Te ha escrito una persona' : `Te han escrito ${d.cartas.length} personas`}. Pulsa en cada una para abrirla.</p>
+      <div class="rt-cartas">${d.cartas.map(k => `<details class="rt-carta glass"><summary><span class="rt-sobre" aria-hidden="true">✉</span><span>Carta de <b>${e(k.de)}</b></span></summary><div class="rt-cartat">${nl(k.texto)}</div></details>`).join('')}</div>
+      <div class="rt-acts"><button type="button" class="btn ghost sm" id="rt-todas">Abrir todas</button><button type="button" class="btn ghost sm" id="rt-imp">Imprimir o guardar en PDF</button></div>`
+      : vacio('No ha llegado ninguna carta a este buzón.'));
+    const a = document.getElementById('rt-todas'); if (a) a.onclick = () => el().querySelectorAll('.rt-carta').forEach(x => { x.open = true; });
+    const p = document.getElementById('rt-imp'); if (p) p.onclick = () => { el().querySelectorAll('.rt-carta').forEach(x => { x.open = true; }); print(); };
+  }
+
   async function route(sub) {
     SUB = sub || ''; clearInterval(POLL); const g = ++RID; FID = 0;
     const [path, qs = ''] = SUB.split('?'), seg = path.split('#')[0].split('/').filter(Boolean);
     if ((seg[0] || '') + '/' + (seg[1] || '') !== PREV) CALM = null; PREV = (seg[0] || '') + '/' + (seg[1] || '');
-    const tab = { '': 'retiros', r: 'retiros', nuevo: 'panel', editar: 'panel', gestion: 'panel', calendario: 'calendario', curas: 'curas', cura: 'curas', espacios: 'espacios', espacio: 'espacios', 'espacio-nuevo': 'panel', 'espacio-editar': 'panel', mensajes: 'mensajes', panel: 'panel', entrar: 'panel' }[seg[0] || ''] || 'retiros';
+    const tab = { '': 'retiros', r: 'retiros', nuevo: 'panel', editar: 'panel', gestion: 'panel', buzones: 'panel', carta: 'retiros', cartas: 'retiros', calendario: 'calendario', curas: 'curas', cura: 'curas', espacios: 'espacios', espacio: 'espacios', 'espacio-nuevo': 'panel', 'espacio-editar': 'panel', mensajes: 'mensajes', panel: 'panel', entrar: 'panel' }[seg[0] || ''] || 'retiros';
     document.querySelectorAll('#subnav-ret a').forEach(a => { const on = a.dataset.t === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (typeof window.moveInd === 'function') requestAnimationFrame(window.moveInd);
     if (!el()) return;
@@ -756,6 +846,9 @@ const RT = (function () {
       if (!a) await vInicio();
       else if (a === 'r' && b) await vRetiro(+b);
       else if (a === 'gestion' && b) await vGestion(+b);
+      else if (a === 'buzones' && b) await vBuzones(+b);
+      else if (a === 'carta' && b) await vEscribir(b);
+      else if (a === 'cartas' && b) await vLeer(b);
       else if (a === 'nuevo') await vFormRetiro();
       else if (a === 'editar' && b) await vFormRetiro(+b);
       else if (a === 'calendario') await vCalendario();

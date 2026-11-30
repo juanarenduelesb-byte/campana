@@ -99,3 +99,24 @@ CREATE TABLE IF NOT EXISTS mensajes (
 );
 CREATE INDEX IF NOT EXISTS i_mensajes ON mensajes(conv, id);
 CREATE TABLE IF NOT EXISTS leidos (conv INTEGER NOT NULL, usuario INTEGER NOT NULL, ultimo INTEGER NOT NULL, PRIMARY KEY(conv, usuario));
+
+-- Cartas (buzones con enlace para escribir y enlace secreto para leer)
+CREATE TABLE IF NOT EXISTS buzones (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  retiro INTEGER NOT NULL,
+  inscripcion INTEGER,             -- inscripción de la persona (puede quedar vacía si se anula)
+  para TEXT NOT NULL,              -- nombre de quien recibe las cartas
+  escribir TEXT NOT NULL UNIQUE,   -- token del enlace para escribir
+  leer TEXT NOT NULL UNIQUE,       -- token del enlace para leer
+  abierto INTEGER NOT NULL DEFAULT 0,   -- 1 = el organizador ya las ha abierto (si no, se abren solas al terminar el retiro)
+  creado TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+CREATE INDEX IF NOT EXISTS i_buzones ON buzones(retiro);
+CREATE TABLE IF NOT EXISTS cartas (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  buzon INTEGER NOT NULL,
+  de TEXT NOT NULL,
+  texto TEXT NOT NULL,
+  creado TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+CREATE INDEX IF NOT EXISTS i_cartas ON cartas(buzon, id);

@@ -688,6 +688,22 @@ body[data-grp=retiros] .health{display:none}
 body[data-grp=inicio] .subnav,body[data-grp=inicio] #band,body[data-grp=inicio] .health{display:none}
 #v-inicio a:hover{opacity:.92}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* cartas (palancas) */
+.rt-pasos{margin:6px 0 0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.5}
+.rt-buzl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rt-buz{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:10px}.rt-buz:first-child{border-top:0;padding-top:4px}
+.rt-buz details summary{cursor:pointer;color:var(--muted);font-size:14px;padding:6px 0}
+.rt-buz .rt-acts{margin:0}
+.rt-trampa{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rt-cartas{display:grid;gap:12px;margin:14px 0}
+.rt-carta{border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.rt-carta summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;font-size:17px;min-height:56px}
+.rt-carta summary::-webkit-details-marker{display:none}
+.rt-carta summary::after{content:'Abrir';margin-left:auto;font-size:13px;color:var(--muted)}
+.rt-carta[open] summary::after{content:'Cerrar'}
+.rt-sobre{font-size:22px;color:var(--wine);line-height:1}
+.rt-cartat{padding:4px 22px 22px;font-family:var(--serif);font-size:19px;line-height:1.65;white-space:normal;overflow-wrap:anywhere}
+@media print{body *{visibility:hidden}#rt,#rt *{visibility:visible}#rt{position:absolute;left:0;top:0;width:100%}#rt .rt-acts,#rt .rt-back{display:none}.rt-carta{break-inside:avoid;border:0;border-bottom:1px solid #999}.rt-carta summary::after{content:''}}
 </style>
 </head>
 <body>

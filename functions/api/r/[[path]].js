@@ -253,6 +253,8 @@ ruta('POST', 'auth/borrar', async (c, b) => {
     c.DB.prepare('DELETE FROM disponibilidad WHERE cura = ?').bind(y.id),
     c.DB.prepare(`UPDATE retiros SET cura = NULL WHERE cura = ?`).bind(y.id),
     c.DB.prepare(`UPDATE retiros SET estado = 'cancelado' WHERE organizador = ?`).bind(y.id),
+    c.DB.prepare(`DELETE FROM cartas WHERE buzon IN (SELECT b.id FROM buzones b JOIN retiros r ON r.id = b.retiro WHERE r.organizador = ?)`).bind(y.id),
+    c.DB.prepare(`DELETE FROM buzones WHERE retiro IN (SELECT id FROM retiros WHERE organizador = ?)`).bind(y.id),
     c.DB.prepare(`DELETE FROM fotos WHERE espacio IN (SELECT id FROM espacios WHERE propietario = ?)`).bind(y.id),
     c.DB.prepare(`UPDATE espacios SET activo = 0 WHERE propietario = ?`).bind(y.id),
     c.DB.prepare(`UPDATE reservas SET estado = 'cancelada' WHERE (usuario = ? OR espacio IN (SELECT id FROM espacios WHERE propietario = ?)) AND estado IN ('pendiente','confirmada','bloqueo')`).bind(y.id, y.id),
@@ -396,6 +398,90 @@ ruta('POST', 'retiros/:id/mensaje', async (c, b, q, p) => {     // mensaje a los
   const { results } = await c.DB.prepare(`SELECT DISTINCT usuario FROM inscripciones WHERE retiro = ?${quien ? ' AND estado = ?' : ''}`).bind(...(quien ? [r.id, quien] : [r.id])).all();
   for (const i of results) await enviar(c, y.id, i.usuario, `[${r.titulo}] ${texto}`);
   return { ok: true, enviados: results.length };
+});
+
+// Cartas (estilo «palancas»): un buzón por persona. El enlace para escribir se reparte a familia y amigos;
+// el enlace para leer es secreto y solo muestra las cartas cuando el organizador lo abre o cuando termina el retiro.
+const TOK = /^[A-Za-z0-9_-]{20,64}$/;
+const abiertoB = x => !!x.abierto || x.fin <= ahoraLocal();
+async function miRetiroOrg(c, id) {
+  const y = need(c, 'organizador'), r = await getRetiro(c, id);
+  if (r.organizador !== y.id) fail(403, 'Solo el organizador puede gestionar las cartas de este retiro.');
+  return [y, r];
+}
+async function buzonPor(c, campo, t) {
+  if (!TOK.test(t || '')) fail(404, 'Este enlace no es válido. Pide a quien te lo envió que lo revise.');
+  const x = await c.DB.prepare(`SELECT b.*, r.titulo, r.inicio, r.fin, r.estado, r.organizador FROM buzones b JOIN retiros r ON r.id = b.retiro WHERE b.${campo} = ?`).bind(t).first();
+  if (!x) fail(404, 'Este enlace ya no existe. Puede que el organizador haya borrado el buzón.');
+  return x;
+}
+ruta('GET', 'retiros/:id/cartas', async (c, b, q, p) => {      // el organizador ve los buzones (quién ha escrito, no lo que dice)
+  const [, r] = await miRetiroOrg(c, +p.id);
+  const B = (await c.DB.prepare(`SELECT b.id, b.inscripcion, b.para, b.escribir, b.leer, b.abierto, (SELECT COUNT(*) FROM cartas k WHERE k.buzon = b.id) AS n FROM buzones b WHERE b.retiro = ? ORDER BY b.para`).bind(r.id).all()).results;
+  const K = (await c.DB.prepare(`SELECT k.id, k.buzon, k.de, k.creado FROM cartas k JOIN buzones b ON b.id = k.buzon WHERE b.retiro = ? ORDER BY k.id`).bind(r.id).all()).results;
+  return { fin: r.fin, abiertas: r.fin <= ahoraLocal(), buzones: B.map(x => ({ ...x, abierto: abiertoB({ ...x, fin: r.fin }), cartas: K.filter(k => k.buzon === x.id) })) };
+});
+ruta('POST', 'retiros/:id/cartas', async (c, b, q, p) => {     // crea el buzón de una inscripción, o de todos los inscritos
+  const [, r] = await miRetiroOrg(c, +p.id); noDemo(r);
+  if (r.estado !== 'publicado') fail(400, 'Este retiro está cancelado.');
+  const L = b.todos === true
+    ? (await c.DB.prepare(`SELECT id, asistente FROM inscripciones WHERE retiro = ? AND estado = 'inscrito' AND id NOT IN (SELECT inscripcion FROM buzones WHERE retiro = ? AND inscripcion IS NOT NULL)`).bind(r.id, r.id).all()).results
+    : [await c.DB.prepare(`SELECT id, asistente FROM inscripciones WHERE id = ? AND retiro = ?`).bind(int(b.inscripcion, 1, 1e12, 'La inscripción'), r.id).first()].filter(Boolean);
+  if (!L.length && b.todos !== true) fail(404, 'No he encontrado esa inscripción.');
+  const { n } = await c.DB.prepare('SELECT COUNT(*) n FROM buzones WHERE retiro = ?').bind(r.id).first();
+  if (n + L.length > 600) fail(400, 'Demasiados buzones para un retiro.');
+  let creados = 0;
+  for (const i of L) {
+    const x = await c.DB.prepare(`INSERT INTO buzones (retiro, inscripcion, para, escribir, leer) SELECT ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM buzones WHERE retiro = ? AND inscripcion = ?)`)
+      .bind(r.id, i.id, i.asistente, rnd(18), rnd(24), r.id, i.id).run();
+    creados += x.meta.changes;
+  }
+  return [{ ok: true, creados }, 201];
+});
+ruta('POST', 'retiros/:id/cartas/abrir', async (c, b, q, p) => {   // abre uno (buzon) o todos los buzones
+  const [, r] = await miRetiroOrg(c, +p.id);
+  const v = b.abrir === false ? 0 : 1;
+  if (b.buzon) await c.DB.prepare('UPDATE buzones SET abierto = ? WHERE id = ? AND retiro = ?').bind(v, int(b.buzon, 1, 1e12, 'El buzón'), r.id).run();
+  else await c.DB.prepare('UPDATE buzones SET abierto = ? WHERE retiro = ?').bind(v, r.id).run();
+  return { ok: true };
+});
+ruta('DELETE', 'buzones/:id', async (c, b, q, p) => {
+  const y = need(c, 'organizador');
+  const x = await c.DB.prepare('SELECT b.id FROM buzones b JOIN retiros r ON r.id = b.retiro WHERE b.id = ? AND r.organizador = ?').bind(+p.id, y.id).first();
+  if (!x) fail(404, 'No he encontrado ese buzón.');
+  await c.DB.batch([c.DB.prepare('DELETE FROM cartas WHERE buzon = ?').bind(x.id), c.DB.prepare('DELETE FROM buzones WHERE id = ?').bind(x.id)]);
+  return { ok: true };
+});
+ruta('DELETE', 'cartas/:id', async (c, b, q, p) => {     // el organizador puede quitar una carta (por ejemplo, una repetida)
+  const y = need(c, 'organizador');
+  const x = await c.DB.prepare('SELECT k.id FROM cartas k JOIN buzones b ON b.id = k.buzon JOIN retiros r ON r.id = b.retiro WHERE k.id = ? AND r.organizador = ?').bind(+p.id, y.id).first();
+  if (!x) fail(404, 'No he encontrado esa carta.');
+  await c.DB.prepare('DELETE FROM cartas WHERE id = ?').bind(x.id).run();
+  return { ok: true };
+});
+ruta('GET', 'carta/:t', async (c, b, q, p) => {       // página pública para escribir (sin cuenta)
+  const x = await buzonPor(c, 'escribir', p.t);
+  const { n } = await c.DB.prepare('SELECT COUNT(*) n FROM cartas WHERE buzon = ?').bind(x.id).first();
+  return { para: x.para, retiro: x.titulo, inicio: x.inicio, fin: x.fin, cancelado: x.estado !== 'publicado', cerrado: abiertoB(x), n };
+});
+ruta('POST', 'carta/:t', async (c, b, q, p) => {
+  const x = await buzonPor(c, 'escribir', p.t);
+  if (x.estado !== 'publicado') fail(400, 'Este retiro se ha cancelado.');
+  if (abiertoB(x)) fail(400, `Las cartas para ${x.para} ya se han abierto: este buzón ya no admite cartas nuevas.`);
+  if (b.web) fail(400, 'No se ha podido enviar.');      // campo trampa para robots
+  const de = txt(b.de, 80, 2, 'Tu nombre'), texto = txt(b.texto, 12000, 10, 'La carta');
+  await limite(c, 'carta:' + c.ip, 15, 60);
+  const { n } = await c.DB.prepare('SELECT COUNT(*) n FROM cartas WHERE buzon = ?').bind(x.id).first();
+  if (n >= 300) fail(400, 'Este buzón está lleno.');
+  if (await c.DB.prepare('SELECT 1 FROM cartas WHERE buzon = ? AND de = ? AND texto = ?').bind(x.id, de, texto).first()) return [{ ok: true }, 201];
+  await c.DB.prepare('INSERT INTO cartas (buzon, de, texto) VALUES (?,?,?)').bind(x.id, de, texto).run();
+  return [{ ok: true }, 201];
+});
+ruta('GET', 'cartas/:t', async (c, b, q, p) => {      // página secreta para leer
+  const x = await buzonPor(c, 'leer', p.t);
+  const ab = abiertoB(x);
+  const K = (await c.DB.prepare(`SELECT id, de${ab ? ', texto, creado' : ''} FROM cartas WHERE buzon = ? ORDER BY id`).bind(x.id).all()).results;
+  return { para: x.para, retiro: x.titulo, inicio: x.inicio, fin: x.fin, abierto: ab, n: K.length, cartas: ab ? K : [] };
 });
 
 // Sacerdotes
