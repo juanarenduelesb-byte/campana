@@ -34,7 +34,7 @@ Probar en local: `cd site && python3 -m http.server` y abrir `http://localhost:8
 - Ceuta no está incluida a propósito. Gibraltar, pendiente.
 - El tiempo en coche es una estimación por distancia en línea recta, sin tráfico.
 - `robots.txt` y las cabeceras piden no indexar (como Turno). Para que salga en Google, cambiar `robots.txt`, `X-Robots-Tag` en `site/_headers` y la etiqueta `robots` de `index.html`.
-- Un proyecto de **esclusa**.
+- Un proyecto de [**esclusa**](https://esclusa.eu).
 
 
 ## Cobertura por diócesis (actualizado)
