@@ -228,7 +228,7 @@ ruta('GET', 'auth/yo', async (c) => {
   const y = c.yo;
   const { n } = await c.DB.prepare(`SELECT COUNT(*) n FROM mensajes m JOIN conversaciones v ON v.id = m.conv
     LEFT JOIN leidos l ON l.conv = m.conv AND l.usuario = ? WHERE (v.a = ? OR v.b = ?) AND m.autor != ? AND m.id > COALESCE(l.ultimo, 0)`).bind(y.id, y.id, y.id, y.id).first();
-  return { yo: { ...publicoU(y), email: y.email, ics: y.ics, solicita: lista(y.solicita), nacimiento: y.nacimiento }, noLeidos: n };
+  return { yo: { ...publicoU(y), email: y.email, ics: y.ics, solicita: lista(y.solicita), nacimiento: y.nacimiento, coordina: await coordinaAlgo(c, y.id) }, noLeidos: n };
 });
 ruta('PUT', 'auth/perfil', async (c, b) => {
   const y = need(c);
@@ -654,10 +654,13 @@ ruta('GET', 'mensajes', async (c) => {
     WHERE v.a = ? OR v.b = ? ORDER BY v.actualizado DESC LIMIT 200`).bind(y.id, y.id, y.id, y.id, y.id, y.id).all();
   return results;
 });
+const coordinaAlgo = async (c, uid) => !!(await c.DB.prepare(`SELECT 1 FROM equipo q JOIN retiros r ON r.id = q.retiro WHERE q.usuario = ? AND q.rol = 'coordinador' AND r.estado = 'publicado' AND r.fin >= ? LIMIT 1`).bind(uid, diaMas(hoy(), -60)).first());
 async function motivoNoEscribir(c, y, o) {
   if (o.bloqueado) return 'Esta cuenta ya no está activa.';
   if (o.demo) return 'Es una cuenta de ejemplo: no recibe mensajes.';
-  if (tiene(o, 'cura') && !tiene(y, 'organizador')) return 'Solo los organizadores de retiros pueden escribir primero a los sacerdotes.';
+  // A los sacerdotes les escriben primero quienes organizan: organizadores, coordinación de un retiro y otros sacerdotes.
+  if (tiene(o, 'cura') && !tiene(y, 'organizador') && !tiene(y, 'cura') && !(await coordinaAlgo(c, y.id)))
+    return 'Solo pueden escribir primero a los sacerdotes los organizadores, la coordinación de un retiro y otros sacerdotes. Si necesitas algo del sacerdote de tu retiro, díselo al organizador.';
   if (!lista(o.roles).length) {   // protege a los asistentes (pueden ser menores): solo les escribe primero el organizador de un retiro en el que estén
     const gest = `(r.organizador = ? OR EXISTS (SELECT 1 FROM equipo q WHERE q.retiro = r.id AND q.usuario = ? AND q.rol = 'coordinador'))`;
     const ok = await c.DB.prepare(`SELECT 1 FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.usuario = ? AND ${gest} LIMIT 1`).bind(o.id, y.id, y.id).first()
