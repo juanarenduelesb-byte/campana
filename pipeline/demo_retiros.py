@@ -117,7 +117,7 @@ data = {
 if __name__ == '__main__':
     url, clave = sys.argv[1].rstrip('/'), sys.argv[2]
     body = {'borrar': True} if '--borrar' in sys.argv else data
-    req = urllib.request.Request(url + '/api/r/admin/demo', data=json.dumps(body).encode(), method='POST', headers={'content-type': 'application/json', 'authorization': 'Bearer ' + clave, 'origin': url})
+    req = urllib.request.Request(url + '/api/r/admin/demo', data=json.dumps(body).encode(), method='POST', headers={'content-type': 'application/json', 'authorization': 'Bearer ' + clave, 'origin': url, 'user-agent': 'hoyhaymisa-demo/1.0'})
     import ssl
     ctx = ssl.create_default_context() if url.startswith('https://') and 'localhost' not in url else ssl._create_unverified_context()
     print(urllib.request.urlopen(req, context=ctx).read().decode())

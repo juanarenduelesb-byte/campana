@@ -688,6 +688,23 @@ body[data-grp=retiros] .health{display:none}
 body[data-grp=inicio] .subnav,body[data-grp=inicio] #band,body[data-grp=inicio] .health{display:none}
 #v-inicio a:hover{opacity:.92}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* cartas */
+.rt-carta{max-width:720px;margin:0 auto}
+.rt-eyebrow{display:flex;align-items:center;gap:8px;margin:8px 0 6px;color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.rt-eyebrow svg,.rt-sent>svg,.rt-rows li>span>svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rt-lead{font-size:18px;line-height:1.55;color:var(--muted);max-width:60ch;margin:14px 0}
+.rt-carta textarea{font-family:var(--serif);font-size:20px;line-height:1.5;min-height:300px}
+.rt-sent{text-align:center;padding:12px 4px}.rt-sent>svg{width:44px;height:44px;color:var(--wine)}.rt-sent h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:8px 0 4px}.rt-sent .rt-acts{justify-content:center}.rt-sent .lnk{margin-top:12px}
+.rt-cartas{display:grid;gap:16px;margin:20px 0;columns:auto}
+@media(min-width:900px){.rt-cartas{grid-template-columns:1fr 1fr;align-items:start}}
+.rt-cl{background:var(--raise);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
+.rt-cl header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--line2)}
+.rt-cl header small{color:var(--faint)}
+.rt-cl-t{font-family:var(--serif);font-size:20px;line-height:1.55;white-space:normal;overflow-wrap:anywhere}
+.rt-cl img{display:block;width:100%;border-radius:12px;margin:12px 0}.rt-cl .btn{margin-top:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.rt-quien{list-style:none;padding:0;margin:8px 0 0;font-size:14px;display:flex;flex-direction:column;gap:4px}.rt-quien small{color:var(--faint)}.rt-quien .off{opacity:.5;text-decoration:line-through}
+.rt-rows details summary{font-size:13px;padding:4px 0 0}
+.rt-lock{opacity:.85}.rt-lock svg{color:var(--muted)!important}
 </style>
 </head>
 <body>

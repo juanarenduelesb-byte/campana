@@ -86,6 +86,7 @@ const salir = `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 async function limpiaSensibles(c) {
   if (Math.random() > 0.1) return;
   await c.DB.prepare(`UPDATE inscripciones SET salud = '', emergencia = '', tutor = '', telefono = '' WHERE (salud != '' OR emergencia != '' OR tutor != '' OR telefono != '') AND retiro IN (SELECT id FROM retiros WHERE fin < ?)`).bind(diaMas(hoy(), -DIAS_SALUD)).run();
+  await c.DB.prepare('DELETE FROM cartas WHERE retiro IN (SELECT id FROM retiros WHERE fin < ?)').bind(diaMas(hoy(), -365)).run();
 }
 
 // ---------- mensajes internos ----------
@@ -248,6 +249,7 @@ ruta('POST', 'auth/borrar', async (c, b) => {
     for (const i of (await c.DB.prepare(`SELECT DISTINCT usuario FROM inscripciones WHERE retiro = ?`).bind(r.id).all()).results)
       await enviar(c, y.id, i.usuario, `El retiro «${r.titulo}» (${fechaTxt(r.inicio)}) se ha cancelado porque el organizador ha cerrado su cuenta.`);
   await c.DB.batch([
+    c.DB.prepare('DELETE FROM cartas WHERE insc IN (SELECT id FROM inscripciones WHERE usuario = ?)').bind(y.id),
     c.DB.prepare('DELETE FROM inscripciones WHERE usuario = ?').bind(y.id),
     c.DB.prepare('DELETE FROM sesiones WHERE usuario = ?').bind(y.id),
     c.DB.prepare('DELETE FROM disponibilidad WHERE cura = ?').bind(y.id),
@@ -271,6 +273,7 @@ ruta('GET', 'auth/mis-datos', async (c) => {     // derecho de acceso y portabil
     espacios: await q('SELECT id, nombre, descripcion, ciudad, direccion, capacidad, precio, servicios FROM espacios WHERE propietario = ?', y.id),
     reservas: await q('SELECT espacio, inicio, fin, estado, personas, mensaje, creado FROM reservas WHERE usuario = ?', y.id),
     mensajesEnviados: await q('SELECT texto, creado FROM mensajes WHERE autor = ?', y.id),
+    cartasRecibidas: await q('SELECT i.asistente AS para, r.titulo, ca.nombre AS de, ca.texto, ca.archivo_nombre, ca.creado FROM cartas ca JOIN inscripciones i ON i.id = ca.insc JOIN retiros r ON r.id = ca.retiro WHERE i.usuario = ? AND r.cartas_abiertas = 1 AND ca.oculta = 0', y.id),
   };
   return new Response(JSON.stringify(out, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'content-disposition': 'attachment; filename="mis-datos-hoyhaymisa.json"', 'cache-control': 'no-store' } });
 });
@@ -376,7 +379,7 @@ ruta('POST', 'retiros/:id/desinscribir', async (c, b, q, p) => {
   const y = need(c), r = await getRetiro(c, +p.id), id = int(b.inscripcion, 1, 1e12, 'La inscripción');
   const i = await c.DB.prepare('SELECT * FROM inscripciones WHERE id = ? AND retiro = ?').bind(id, r.id).first();
   if (!i || (i.usuario !== y.id && r.organizador !== y.id)) fail(404, 'No he encontrado esa inscripción.');
-  await c.DB.prepare('DELETE FROM inscripciones WHERE id = ?').bind(id).run();
+  await c.DB.batch([c.DB.prepare('DELETE FROM cartas WHERE insc = ?').bind(id), c.DB.prepare('DELETE FROM inscripciones WHERE id = ?').bind(id)]);
   if (r.organizador === y.id && i.usuario !== y.id) await enviar(c, y.id, i.usuario, `He anulado la inscripción de ${i.asistente} en «${r.titulo}».${b.motivo ? ' ' + txt(b.motivo, 400) : ''}`);
   if (i.estado === 'inscrito') await promueve(c, r);
   return { ok: true };
@@ -655,6 +658,10 @@ ruta('GET', 'panel', async (c) => {
   await limpiaSensibles(c);
   out.inscripciones = (await c.DB.prepare(SEL_RETIRO.replace('FROM retiros r', ', i.id AS insc, i.asistente, i.estado AS insc_estado FROM inscripciones i JOIN retiros r ON r.id = i.retiro') + ' WHERE i.usuario = ? AND r.fin >= ? ORDER BY r.inicio').bind(y.id, d).all()).results
     .map(r => ({ ...retiroPub(r), insc: r.insc, asistente: r.asistente, inscEstado: r.insc_estado }));
+  out.cartas = (await c.DB.prepare(`SELECT i.id AS insc, i.asistente, r.id AS retiro, r.titulo, r.inicio, r.fin, r.cartas_abiertas,
+    CASE WHEN r.cartas_abiertas = 1 THEN (SELECT COUNT(*) FROM cartas ca WHERE ca.insc = i.id AND ca.oculta = 0) END AS n
+    FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.usuario = ? AND i.estado = 'inscrito' AND r.estado = 'publicado' AND r.demo = 0 AND r.fin >= ? ORDER BY r.inicio DESC`).bind(y.id, diaMas(d, -365)).all()).results
+    .map(x => ({ insc: x.insc, asistente: x.asistente, retiro: { id: x.retiro, titulo: x.titulo, inicio: x.inicio, fin: x.fin }, abiertas: !!x.cartas_abiertas, n: x.n }));
   if (tiene(y, 'organizador')) {
     out.retiros = (await c.DB.prepare(SEL_RETIRO + ` WHERE r.organizador = ? AND r.fin >= ? ORDER BY r.estado DESC, r.inicio`).bind(y.id, d).all()).results.map(retiroPub);
     out.pasados = (await c.DB.prepare(SEL_RETIRO + ` WHERE r.organizador = ? AND r.fin < ? ORDER BY r.inicio DESC LIMIT 20`).bind(y.id, d).all()).results.map(retiroPub);
@@ -679,6 +686,152 @@ ruta('GET', 'panel', async (c) => {
       WHERE e.propietario = ? AND r.fin >= ? AND (r.estado IN ('confirmada','bloqueo') OR (r.estado = 'pendiente' AND r.creado > ?)) ORDER BY r.inicio`).bind(y.id, d, caducaPend()).all()).results;
   }
   return out;
+});
+
+// ---------- cartas (palanca) ----------
+// Cada inscripción tiene un enlace para escribirle cartas que circula entre familia y amigos.
+// El organizador ve quién ha escrito, nunca el contenido. Al abrirlas, solo la cuenta que hizo la inscripción las lee.
+const MAX_ADJ = 1_500_000;
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let x = n; for (let k = 0; k < 8; k++) x = x & 1 ? 0xEDB88320 ^ (x >>> 1) : x >>> 1; t[n] = x >>> 0; } return t; })();
+const crc32 = u => { let x = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) x = CRC[(x ^ u[i]) & 255] ^ (x >>> 8); return (x ^ 0xFFFFFFFF) >>> 0; };
+const nomArchivo = s => String(s || '').replace(/[\\/:*?"<>|\x00-\x1f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60) || 'carta';
+function tipoAdjunto(u, nombre) {
+  const h = u.subarray(0, 12), ext = (String(nombre).match(/\.(\w{1,5})$/) || [])[1]?.toLowerCase();
+  if (h[0] === 0x25 && h[1] === 0x50 && h[2] === 0x44 && h[3] === 0x46) return ['application/pdf', 'pdf'];
+  if (h[0] === 0xFF && h[1] === 0xD8 && h[2] === 0xFF) return ['image/jpeg', 'jpg'];
+  if (h[0] === 0x89 && h[1] === 0x50 && h[2] === 0x4E && h[3] === 0x47) return ['image/png', 'png'];
+  if (h[0] === 0x52 && h[1] === 0x49 && h[2] === 0x46 && h[3] === 0x46 && h[8] === 0x57 && h[9] === 0x45 && h[10] === 0x42 && h[11] === 0x50) return ['image/webp', 'webp'];
+  if (h[0] === 0x50 && h[1] === 0x4B && h[2] === 0x03 && h[3] === 0x04 && ext === 'docx') return ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'docx'];
+  fail(400, 'El archivo tiene que ser PDF, Word (.docx) o una foto (JPG, PNG o WebP).');
+}
+// ZIP sin compresión, generado en streaming (un archivo en memoria cada vez).
+function zipRespuesta(nombre, items) {
+  const enc = new TextEncoder(), d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+  const fecha = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), hora = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  let i = 0, off = 0; const cd = [];
+  const stream = new ReadableStream({
+    async pull(ctl) {
+      if (i < items.length) {
+        const it = items[i++], nm = enc.encode(it.nombre), data = await it.datos(), crc = crc32(data);
+        const h = new DataView(new ArrayBuffer(30));
+        [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, hora, 2], [12, fecha, 2], [14, crc, 4], [18, data.length, 4], [22, data.length, 4], [26, nm.length, 2], [28, 0, 2]]
+          .forEach(([o, v, n]) => n === 4 ? h.setUint32(o, v, true) : h.setUint16(o, v, true));
+        ctl.enqueue(new Uint8Array(h.buffer)); ctl.enqueue(nm); ctl.enqueue(data);
+        cd.push({ nm, crc, n: data.length, off }); off += 30 + nm.length + data.length;
+        return;
+      }
+      let tam = 0;
+      for (const x of cd) {
+        const c = new DataView(new ArrayBuffer(46));
+        [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, hora, 2], [14, fecha, 2], [16, x.crc, 4], [20, x.n, 4], [24, x.n, 4], [28, x.nm.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, x.off, 4]]
+          .forEach(([o, v, n]) => n === 4 ? c.setUint32(o, v, true) : c.setUint16(o, v, true));
+        ctl.enqueue(new Uint8Array(c.buffer)); ctl.enqueue(x.nm); tam += 46 + x.nm.length;
+      }
+      const f = new DataView(new ArrayBuffer(22));
+      [[0, 0x06054b50, 4], [4, 0, 2], [6, 0, 2], [8, cd.length, 2], [10, cd.length, 2], [12, tam, 4], [16, off, 4], [20, 0, 2]].forEach(([o, v, n]) => n === 4 ? f.setUint32(o, v, true) : f.setUint16(o, v, true));
+      ctl.enqueue(new Uint8Array(f.buffer)); ctl.close();
+    },
+  });
+  return new Response(stream, { headers: { 'content-type': 'application/zip', 'content-disposition': `attachment; filename="cartas.zip"; filename*=UTF-8''${encodeURIComponent(nombre)}`, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
+}
+const SEL_CARTA_INSC = `SELECT i.id, i.usuario, i.asistente, i.estado, i.cartas_token, r.id AS retiro, r.titulo, r.inicio, r.fin, r.ciudad, r.estado AS r_estado, r.demo, r.cartas_abiertas, r.organizador, o.nombre AS org_nombre
+  FROM inscripciones i JOIN retiros r ON r.id = i.retiro JOIN usuarios o ON o.id = r.organizador`;
+const cerradoCartas = i => i.demo ? 'Esto es un retiro de ejemplo: no admite cartas.' : i.r_estado !== 'publicado' ? 'Este retiro se ha cancelado.'
+  : i.cartas_abiertas ? 'El organizador ya ha entregado las cartas: no se pueden enviar más.' : i.fin < ahoraLocal() ? 'Este retiro ya ha terminado.' : null;
+async function inscCartaPorToken(c, t) {
+  if (!/^[\w-]{20,64}$/.test(String(t))) fail(404, 'Este enlace no es válido o ya no existe.');
+  const i = await c.DB.prepare(SEL_CARTA_INSC + ' WHERE i.cartas_token = ?').bind(String(t)).first();
+  if (!i) fail(404, 'Este enlace no es válido o ya no existe. Pide uno nuevo a quien te lo envió.');
+  return i;
+}
+// Enlace público para escribir (sin cuenta).
+ruta('GET', 'carta/:token', async (c, b, q, p) => {
+  const i = await inscCartaPorToken(c, p.token);
+  return { para: i.asistente, retiro: { titulo: i.titulo, inicio: i.inicio, fin: i.fin, ciudad: i.ciudad, organizador: i.org_nombre }, cerrado: cerradoCartas(i) };
+});
+ruta('POST', 'carta/:token', async (c, b, q, p) => {
+  const i = await inscCartaPorToken(c, p.token), cer = cerradoCartas(i); if (cer) fail(400, cer);
+  const nombre = txt(b.nombre, 80, 3, 'Tu nombre');
+  if (!/\S+\s+\S+/.test(nombre)) fail(400, 'Escribe tu nombre y tus apellidos, para que sepa de quién es la carta.');
+  const texto = txt(b.texto, 20000);
+  let adj = null;
+  if (b.archivo && b.archivo.datos) {
+    let u; try { u = Uint8Array.from(atob(String(b.archivo.datos)), ch => ch.charCodeAt(0)); } catch { fail(400, 'No he podido leer el archivo.'); }
+    if (u.length > MAX_ADJ) fail(413, 'El archivo pesa demasiado: el máximo es 1,5 MB. Si es un Word con fotos, guárdalo como PDF o escribe la carta aquí.');
+    if (u.length < 20) fail(400, 'El archivo está vacío.');
+    const [tipo, ext] = tipoAdjunto(u, b.archivo.nombre);
+    adj = { u, tipo, nombre: nomArchivo(String(b.archivo.nombre || '').replace(/\.\w{1,5}$/, '')) + '.' + ext };
+  }
+  if (!adj && texto.length < 10) fail(400, 'Escribe la carta (al menos unas palabras) o adjunta un archivo.');
+  if (b.aviso !== true) fail(400, 'Marca la casilla para confirmar que lo has leído.');
+  await limite(c, 'carta:' + c.ip, 15, 60);
+  const { n } = await c.DB.prepare('SELECT COUNT(*) n FROM cartas WHERE insc = ?').bind(i.id).first(); if (n >= 400) fail(400, 'Esta persona ya ha recibido el máximo de cartas.');
+  await c.DB.prepare('INSERT INTO cartas (insc, retiro, nombre, texto, archivo, archivo_nombre, archivo_tipo, archivo_bytes, ip) VALUES (?,?,?,?,?,?,?,?,?)')
+    .bind(i.id, i.retiro, nombre, texto, adj ? adj.u.buffer : null, adj ? adj.nombre : null, adj ? adj.tipo : null, adj ? adj.u.length : 0, c.ip).run();
+  return [{ ok: true }, 201];
+});
+// Organizador: enlaces y quién ha escrito (sin contenido).
+async function miRetiroOrg(c, id) { const y = need(c, 'organizador'), r = await getRetiro(c, id); if (r.organizador !== y.id) fail(404, 'Ese retiro no existe.'); return [y, r]; }
+ruta('GET', 'retiros/:id/cartas', async (c, b, q, p) => {
+  const [, r] = await miRetiroOrg(c, +p.id);
+  const sin = (await c.DB.prepare('SELECT id FROM inscripciones WHERE retiro = ? AND cartas_token IS NULL').bind(r.id).all()).results;
+  if (sin.length) await c.DB.batch(sin.map(x => c.DB.prepare('UPDATE inscripciones SET cartas_token = ? WHERE id = ? AND cartas_token IS NULL').bind(rnd(18), x.id)));
+  const L = (await c.DB.prepare(`SELECT i.id, i.asistente, i.estado, i.cartas_token AS token, u.nombre AS cuenta FROM inscripciones i JOIN usuarios u ON u.id = i.usuario WHERE i.retiro = ? ORDER BY i.estado DESC, i.asistente`).bind(r.id).all()).results;
+  const C = (await c.DB.prepare('SELECT id, insc, nombre, creado, archivo_nombre IS NOT NULL AS adj, oculta FROM cartas WHERE retiro = ? ORDER BY id').bind(r.id).all()).results;
+  return { abiertas: !!r.cartas_abiertas, demo: !!r.demo, lista: L.map(i => ({ ...i, cartas: C.filter(x => x.insc === i.id).map(x => ({ id: x.id, nombre: x.nombre, creado: x.creado, adjunto: !!x.adj, oculta: !!x.oculta })) })) };
+});
+ruta('POST', 'retiros/:id/cartas', async (c, b, q, p) => {
+  const [y, r] = await miRetiroOrg(c, +p.id); noDemo(r);
+  const abrir = b.abrir === true;
+  await c.DB.prepare('UPDATE retiros SET cartas_abiertas = ? WHERE id = ?').bind(abrir ? 1 : 0, r.id).run();
+  let avisados = 0;
+  if (abrir && !r.cartas_abiertas) {
+    const D = (await c.DB.prepare(`SELECT i.usuario, GROUP_CONCAT(i.asistente, ', ') AS quien, COUNT(ca.id) AS n FROM inscripciones i JOIN cartas ca ON ca.insc = i.id AND ca.oculta = 0 WHERE i.retiro = ? GROUP BY i.usuario`).bind(r.id).all()).results;
+    for (const d of D) { await enviar(c, y.id, d.usuario, `¡Ya se pueden leer las cartas del retiro «${r.titulo}»! Están en Mi panel → Cartas.`); avisados++; }
+  }
+  return { ok: true, avisados };
+});
+ruta('POST', 'cartas/:id/ocultar', async (c, b, q, p) => {
+  const y = need(c, 'organizador');
+  const x = await c.DB.prepare('SELECT ca.id FROM cartas ca JOIN retiros r ON r.id = ca.retiro WHERE ca.id = ? AND r.organizador = ?').bind(+p.id, y.id).first(); if (!x) fail(404, 'No he encontrado esa carta.');
+  await c.DB.prepare('UPDATE cartas SET oculta = ? WHERE id = ?').bind(b.oculta === true ? 1 : 0, x.id).run();
+  return { ok: true };
+});
+ruta('POST', 'inscripciones/:id/nuevo-enlace', async (c, b, q, p) => {   // si el enlace ha llegado a quien no debía
+  const y = need(c, 'organizador');
+  const i = await c.DB.prepare('SELECT i.id FROM inscripciones i JOIN retiros r ON r.id = i.retiro WHERE i.id = ? AND r.organizador = ?').bind(+p.id, y.id).first(); if (!i) fail(404, 'No he encontrado esa inscripción.');
+  const t = rnd(18); await c.DB.prepare('UPDATE inscripciones SET cartas_token = ? WHERE id = ?').bind(t, i.id).run();
+  return { ok: true, token: t };
+});
+// Quien recibe: la cuenta que hizo la inscripción, solo cuando el organizador las ha abierto.
+async function cartasDe(c, id) {
+  const y = need(c);
+  const i = await c.DB.prepare(SEL_CARTA_INSC + ' WHERE i.id = ? AND i.usuario = ?').bind(+id, y.id).first(); if (!i) fail(404, 'No he encontrado esas cartas.');
+  if (!i.cartas_abiertas) fail(403, 'Las cartas todavía están cerradas. Se abrirán cuando el organizador lo decida.');
+  return i;
+}
+ruta('GET', 'cartas/leer/:insc', async (c, b, q, p) => {
+  const i = await cartasDe(c, p.insc);
+  const C = (await c.DB.prepare('SELECT id, nombre, texto, archivo_nombre, archivo_tipo, archivo_bytes, creado FROM cartas WHERE insc = ? AND oculta = 0 ORDER BY id').bind(i.id).all()).results;
+  return { para: i.asistente, retiro: { id: i.retiro, titulo: i.titulo, inicio: i.inicio, fin: i.fin }, cartas: C.map(x => ({ id: x.id, nombre: x.nombre, texto: x.texto, creado: x.creado, adjunto: x.archivo_nombre ? { nombre: x.archivo_nombre, tipo: x.archivo_tipo, bytes: x.archivo_bytes } : null })) };
+});
+ruta('GET', 'cartas/leer/:insc/archivo/:id', async (c, b, q, p) => {
+  const i = await cartasDe(c, p.insc);
+  const x = await c.DB.prepare('SELECT archivo, archivo_nombre, archivo_tipo FROM cartas WHERE id = ? AND insc = ? AND oculta = 0 AND archivo IS NOT NULL').bind(+p.id, i.id).first(); if (!x) fail(404, 'No he encontrado ese archivo.');
+  const ver = q.get('ver') === '1' && x.archivo_tipo.startsWith('image/');
+  return new Response(new Uint8Array(x.archivo), { headers: { 'content-type': x.archivo_tipo, 'content-disposition': `${ver ? 'inline' : 'attachment'}; filename="archivo"; filename*=UTF-8''${encodeURIComponent(x.archivo_nombre)}`, 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'" } });
+});
+ruta('GET', 'cartas/leer/:insc/zip', async (c, b, q, p) => {
+  const i = await cartasDe(c, p.insc), enc = new TextEncoder();
+  const C = (await c.DB.prepare('SELECT id, nombre, texto, archivo_nombre, creado FROM cartas WHERE insc = ? AND oculta = 0 ORDER BY id').bind(i.id).all()).results;
+  if (!C.length) fail(404, 'No hay cartas que descargar.');
+  const items = [], vistos = new Set();
+  C.forEach((x, k) => {
+    let base = `${String(k + 1).padStart(2, '0')} - ${nomArchivo(x.nombre)}`; while (vistos.has(base)) base += '_'; vistos.add(base);
+    if (x.texto) items.push({ nombre: base + '.txt', datos: async () => enc.encode(`﻿Carta de ${x.nombre}\r\nPara ${i.asistente} · ${i.titulo}\r\n${fechaTxt(new Date(x.creado).toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).slice(0, 16).replace(' ', 'T'))}\r\n\r\n${x.texto.replace(/\n/g, '\r\n')}\r\n`) });
+    if (x.archivo_nombre) items.push({ nombre: `${base} - ${x.archivo_nombre}`, datos: async () => new Uint8Array((await c.DB.prepare('SELECT archivo FROM cartas WHERE id = ?').bind(x.id).first()).archivo) });
+  });
+  return zipRespuesta(`Cartas para ${nomArchivo(i.asistente)}.zip`, items);
 });
 
 // Calendarios

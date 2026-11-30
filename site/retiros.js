@@ -90,6 +90,8 @@ const RT = (function () {
     euro: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M5 10.5h8M5 13.5h8"/></svg>',
     escudo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>',
     bandera: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+    carta: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>',
+    candado: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
   };
   const volver = (h, t) => `<a class="rt-back" href="#${h}">${I.flecha}${e(t)}</a>`;
   const vacio = (t, cta) => `<div class="rt-empty glass"><p>${t}</p>${cta || ''}</div>`;
@@ -285,6 +287,7 @@ const RT = (function () {
       <div class="rt-acts"><a class="btn ghost sm" href="#retiros/editar/${r.id}">Editar retiro</a><button type="button" class="btn ghost sm" id="rt-csv">Descargar lista (CSV)</button>${!r.espacio ? '<a class="btn ghost sm" href="#retiros/espacios">Reservar espacio</a>' : ''}${r.estado !== 'cancelado' ? '<button type="button" class="btn ghost sm" id="rt-cancel">Cancelar retiro</button>' : ''}</div>
       ${!r.cura && r.estado !== 'cancelado' ? `<section class="rt-box glass"><h3>Sacerdote</h3>${pendCura.length ? `<ul class="rt-rows">${pendCura.map(p => `<li><span><b>${e(p.nombre)}</b> · ${p.origen === 'cura' ? 'se ha ofrecido' : 'invitado, esperando respuesta'}</span>${p.origen === 'cura' ? `<span><button class="btn guard sm" data-pet="${p.id}" data-ac="1">Aceptar</button><button class="btn ghost sm" data-pet="${p.id}" data-ac="0">No, gracias</button></span>` : `<a class="btn ghost sm" href="#retiros/mensajes/${p.cura}">Escribir</a>`}</li>`).join('')}</ul>` : ''}
         <p class="rt-small">Sacerdotes sin compromisos esas fechas. Si acepta tu invitación, queda confirmado y bloqueado en su agenda.</p><div id="rt-curasdisp"><p class="rt-small">Buscando…</p></div></section>` : ''}
+      ${r.estado !== 'cancelado' && L.length ? '<section class="rt-box glass" id="rt-cartasg"><h3>Cartas</h3><p class="rt-small">Cargando…</p></section>' : ''}
       <section class="rt-box glass"><h3>Escribir a los inscritos</h3><form id="rt-bc" class="eform">${campo('texto', 'Mensaje', { area: 1, rows: 3, max: 2000, req: 1, ph: 'p. ej. Recordad traer saco de dormir. Salimos a las 18:00 desde la parroquia.' })}
         <div class="rt-two">${campo('a', 'Para', { sel: [['inscritos', 'Inscritos'], ['espera', 'Lista de espera'], ['todos', 'Todos']], half: 1 })}<div class="efld half"><span>&nbsp;</span><button class="btn guard" type="submit">Enviar a cada uno</button></div></div><p class="eerr" hidden></p></form></section>
       <section class="rt-box glass"><h3>Inscritos (${ins.length})</h3>${ins.length ? `<div class="rt-tablew"><table class="rt-tabla">${thead}<tbody>${ins.map((i, n) => fila(i, n + 1)).join('')}</tbody></table></div>` : '<p class="rt-small">Todavía no hay inscritos. Comparte el enlace del retiro.</p>'}
@@ -297,6 +300,7 @@ const RT = (function () {
     el().querySelectorAll('[data-quita]').forEach(b => b.onclick = async () => { const m = prompt('¿Anular esta inscripción? Se avisará por mensaje. Motivo (opcional):', ''); if (m === null) return; await act(() => api('POST', `retiros/${r.id}/desinscribir`, { inscripcion: +b.dataset.quita, motivo: m }), 'Inscripción anulada.'); vGestion(id); });
     el().querySelectorAll('[data-pet]').forEach(b => b.onclick = async () => { await act(() => api('POST', `peticiones/${b.dataset.pet}/responder`, { acepta: b.dataset.ac === '1' }), b.dataset.ac === '1' ? 'Sacerdote confirmado.' : 'Respuesta enviada.'); vGestion(id); });
     form(document.getElementById('rt-bc'), async d => { const x = await api('POST', `retiros/${r.id}/mensaje`, d); T(`Mensaje enviado a ${x.enviados} ${x.enviados === 1 ? 'persona' : 'personas'}.`); document.getElementById('rt-bc').reset(); });
+    const cg = document.getElementById('rt-cartasg'); if (cg) cartasGestion(r, cg).catch(x => { cg.innerHTML = vacio(e(x.message)); });
     const cd = document.getElementById('rt-curasdisp');
     if (cd) {
       const C = (await api('GET', 'curas')).filter(c => !c.demo);
@@ -604,6 +608,85 @@ const RT = (function () {
   }
 
   // ---------- panel privado ----------
+  // ---------- cartas ----------
+  const enlaceCarta = t => location.origin + '/#retiros/carta/' + t;
+  const textoWa = (para, titulo, url) => `Hola. ${para} va al retiro «${titulo}» y estamos reuniendo cartas por sorpresa para que las lea allí. Escríbele la tuya en este enlace y pásaselo a quien quieras (¡sin que se entere!): ${url}`;
+  const copiar = async (t, ok) => { try { await navigator.clipboard.writeText(t); T(ok || 'Enlace copiado.'); } catch { prompt('Copia el enlace:', t); } };
+  const leeArchivo = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(new Error('No he podido leer el archivo.')); r.readAsDataURL(f); });
+  const fC = s => { const d = new Date(s); return `${d.getDate()} ${MESC[d.getMonth()]} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  const kb = n => n > 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB';
+
+  async function vCarta(token) {     // página pública para escribir (sin cuenta)
+    const g = RID, d = await api('GET', 'carta/' + encodeURIComponent(token)), url = enlaceCarta(token), pn = pnom(d.para);
+    if (g !== RID) return;
+    const compartir = `<div class="rt-acts"><a class="btn guard sm" href="https://wa.me/?text=${encodeURIComponent(textoWa(d.para, d.retiro.titulo, url))}" target="_blank" rel="noopener">${I.chat}Pasar por WhatsApp</a><button type="button" class="btn ghost sm" data-cp>Copiar enlace</button>${navigator.share ? '<button type="button" class="btn ghost sm" data-sh>Compartir…</button>' : ''}</div>`;
+    el().innerHTML = `<div class="rt-carta">
+      <p class="rt-eyebrow">${I.carta}Una carta para</p><h1 class="rt-h1">${e(d.para)}</h1>
+      <p class="rt-pub">${I.cal}${e(d.retiro.titulo)} · ${e(rango(d.retiro.inicio, d.retiro.fin))}${d.retiro.ciudad ? ' · ' + e(d.retiro.ciudad) : ''}</p>
+      ${d.cerrado ? vacio(e(d.cerrado)) : `
+      <p class="rt-lead">${e(pn)} va a vivir este retiro y allí, por sorpresa, recibirá las cartas de quienes le quieren. Escríbele la tuya: la leerá durante el retiro.</p>
+      <p class="rt-alert">🤫 <b>Es una sorpresa.</b> No se lo cuentes a ${e(pn)}.</p>
+      <section class="rt-box glass" id="rt-cw"><form id="rt-cf" class="eform">
+        ${campo('nombre', 'Tu nombre y apellidos', { req: 1, max: 80, ac: 'name', help: 'Así sabrá de quién es la carta.' })}
+        ${campo('texto', 'Tu carta', { area: 1, rows: 12, max: 20000, ph: `Querido/a ${pn}…` })}
+        <label class="efld"><span>¿La tienes ya escrita en Word, PDF o en papel? <i>(opcional)</i></span><input type="file" name="archivo" accept=".pdf,.docx,image/jpeg,image/png,image/webp"><small>PDF, Word (.docx) o una foto de la carta. Máximo 1,5 MB.</small></label>
+        ${chk('aviso', `Entiendo que ${e(pn)} leerá esta carta cuando el organizador las entregue. El organizador solo ve mi nombre, no lo que escribo. Se guarda hasta 12 meses después del retiro. <a href="legal.html#privacidad" target="_blank">Privacidad</a>`, { req: 1 })}
+        <p class="eerr" hidden></p><button class="btn guard" type="submit">${I.carta}Enviar carta</button></form></section>`}
+      <section class="rt-box glass"><h3>¿Alguien más quiere escribirle?</h3><p class="rt-small">Pásale este mismo enlace. Cada persona escribe su propia carta.</p>${compartir}</section></div>`;
+    const bind = root => { root.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => copiar(url)); root.querySelectorAll('[data-sh]').forEach(b => b.onclick = () => navigator.share({ title: 'Una carta para ' + d.para, text: textoWa(d.para, d.retiro.titulo, ''), url }).catch(() => {})); };
+    bind(el());
+    const f = document.getElementById('rt-cf'); if (!f) return;
+    f.querySelector('input[type=file]').onchange = ev => { const x = ev.target.files[0]; if (x && x.size > 1.5e6) { errBox(f, `El archivo pesa ${kb(x.size)} y el máximo es 1,5 MB. Si es un Word con fotos, guárdalo como PDF o escribe la carta aquí.`); ev.target.value = ''; } };
+    form(f, async v => {
+      const fi = f.querySelector('input[type=file]').files[0], body = { nombre: v.nombre, texto: v.texto, aviso: v.aviso };
+      if (fi) body.archivo = { nombre: fi.name, datos: await leeArchivo(fi) };
+      await api('POST', 'carta/' + encodeURIComponent(token), body);
+      const w = document.getElementById('rt-cw');
+      w.innerHTML = `<div class="rt-sent">${I.carta}<h3>Carta enviada</h3><p>${e(pn)} la leerá durante el retiro. Gracias por escribirle.</p><p class="rt-small">¿Conoces a alguien más que quiera escribirle? Pásale el enlace.</p>${compartir}<button type="button" class="lnk" id="rt-otra">Escribir otra carta</button></div>`;
+      bind(w); w.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('rt-otra').onclick = () => vCarta(token);
+    });
+  }
+
+  async function vCartas(insc) {     // lectura, para la cuenta que hizo la inscripción
+    const g = RID;
+    if (!ME) return loginPara('retiros/cartas/' + insc);
+    const d = await api('GET', 'cartas/leer/' + insc), C = d.cartas, base = `/api/r/cartas/leer/${insc}`;
+    if (g !== RID) return;
+    el().innerHTML = `${volver('retiros/panel', 'Mi panel')}<p class="rt-eyebrow">${I.carta}${C.length} ${C.length === 1 ? 'carta' : 'cartas'}</p><h1 class="rt-h1">Cartas para ${e(d.para)}</h1>
+      <p class="rt-pub">${I.cal}${e(d.retiro.titulo)} · ${e(rango(d.retiro.inicio, d.retiro.fin))}</p>
+      ${C.length ? `<div class="rt-acts"><a class="btn guard sm" href="${base}/zip" download>${I.bolsa}Descargar todas (zip)</a></div>
+      <div class="rt-cartas">${C.map(x => `<article class="rt-cl"><header><b>${e(x.nombre)}</b><small>${e(fC(x.creado))}</small></header>
+        ${x.texto ? `<div class="rt-cl-t">${nl(x.texto)}</div>` : ''}
+        ${x.adjunto ? (x.adjunto.tipo.startsWith('image/') ? `<a href="${base}/archivo/${x.id}?ver=1" target="_blank" rel="noopener"><img src="${base}/archivo/${x.id}?ver=1" alt="Carta de ${e(x.nombre)}" loading="lazy"></a>` : '') + `<a class="btn ghost sm" href="${base}/archivo/${x.id}" download>${I.bolsa}${e(x.adjunto.nombre)} · ${kb(x.adjunto.bytes)}</a>` : ''}
+      </article>`).join('')}</div>
+      <p class="rt-small">${I.escudo} Las cartas se guardan aquí hasta 12 meses después del retiro. Descárgalas si quieres conservarlas.</p>` : vacio('Esta vez no ha llegado ninguna carta.')}`;
+  }
+
+  async function cartasGestion(r, box) {     // sección del organizador dentro de «Gestionar»
+    const g = RID, d = await api('GET', `retiros/${r.id}/cartas`);
+    if (g !== RID || !document.body.contains(box)) return;
+    const L = d.lista, tot = L.reduce((s, i) => s + i.cartas.filter(x => !x.oculta).length, 0), sin = L.filter(i => i.estado === 'inscrito' && !i.cartas.some(x => !x.oculta)).length;
+    box.innerHTML = `<h3>Cartas ${d.abiertas ? '<em class="tag ok">Entregadas</em>' : '<em class="tag">Cerradas</em>'}</h3>
+      <p class="rt-small">Cada asistente tiene su enlace. Envíaselo a alguien cercano (padres, pareja, amigos) y que lo vaya pasando: cualquiera con el enlace puede escribirle sin registrarse. Tú ves quién ha escrito, nunca lo que pone. Mientras estén cerradas, el asistente solo ve un candado.</p>
+      <div class="rt-stats"><div><b>${tot}</b><span>Cartas recibidas</span></div><div class="${sin ? 'warn' : 'ok'}"><b>${sin}</b><span>Asistentes sin cartas</span></div></div>
+      <div class="rt-acts">${d.demo ? '' : d.abiertas ? '<button type="button" class="btn ghost sm" data-abrir="0">Volver a cerrarlas</button>' : `<button type="button" class="btn guard sm" data-abrir="1">${I.carta}Entregar las cartas</button>`}<button type="button" class="btn ghost sm" id="rt-cptodos">Copiar todos los enlaces</button></div>
+      ${L.length ? `<ul class="rt-rows">${L.map(i => { const v = i.cartas.filter(x => !x.oculta).length, url = enlaceCarta(i.token); return `<li><span><b>${e(i.asistente)}</b>${i.estado === 'espera' ? ' <em class="tag">Espera</em>' : ''} <em class="tag${v ? ' ok' : ' warn'}">${v} ${v === 1 ? 'carta' : 'cartas'}</em>
+        ${i.cartas.length ? `<details><summary>Quién ha escrito</summary><ul class="rt-quien">${i.cartas.map(x => `<li${x.oculta ? ' class="off"' : ''}>${e(x.nombre)}${x.adjunto ? ' · con archivo' : ''} <small>${e(fC(x.creado))}</small> <button type="button" class="lnk" data-oc="${x.id}" data-v="${x.oculta ? 0 : 1}">${x.oculta ? 'Mostrar' : 'Ocultar'}</button></li>`).join('')}</ul></details>` : ''}</span>
+        <span><a class="btn ghost sm" href="https://wa.me/?text=${encodeURIComponent(textoWa(i.asistente, r.titulo, url))}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn ghost sm" data-cpl="${e(url)}">Copiar enlace</button><button type="button" class="lnk" data-nuevo="${i.id}">Nuevo enlace</button></span></li>`; }).join('')}</ul>` : '<p class="rt-small">Cuando haya inscritos aparecerán aquí sus enlaces.</p>'}
+      <p class="rt-small">${I.escudo} «Ocultar» retira una carta sin leerla (por ejemplo, si no reconoces a quien la firma). «Nuevo enlace» invalida el anterior si ha llegado a quien no debía; las cartas ya escritas se conservan.</p>`;
+    const re = () => cartasGestion(r, box);
+    box.querySelectorAll('[data-cpl]').forEach(b => b.onclick = () => copiar(b.dataset.cpl));
+    document.getElementById('rt-cptodos').onclick = () => copiar(L.map(i => `${i.asistente}: ${enlaceCarta(i.token)}`).join('\n'), 'Enlaces copiados.');
+    box.querySelectorAll('[data-abrir]').forEach(b => b.onclick = async () => {
+      const abrir = b.dataset.abrir === '1';
+      if (abrir && !confirm(`¿Entregar las cartas? Cada asistente podrá leer las suyas en su panel y recibirá un aviso.${sin ? `\n\nOjo: ${sin} ${sin === 1 ? 'asistente no tiene' : 'asistentes no tienen'} ninguna carta todavía.` : ''}`)) return;
+      let x; if (await act(async () => { x = await api('POST', `retiros/${r.id}/cartas`, { abrir }); })) { T(abrir ? `Cartas entregadas. Avisados: ${x.avisados}.` : 'Cartas cerradas de nuevo.'); re(); }
+    });
+    box.querySelectorAll('[data-oc]').forEach(b => b.onclick = async () => { if (await act(() => api('POST', `cartas/${b.dataset.oc}/ocultar`, { oculta: b.dataset.v === '1' }))) re(); });
+    box.querySelectorAll('[data-nuevo]').forEach(b => b.onclick = async () => { if (!confirm('¿Crear un enlace nuevo? El anterior dejará de funcionar y tendrás que enviar el nuevo.')) return; if (await act(() => api('POST', `inscripciones/${b.dataset.nuevo}/nuevo-enlace`, {}), 'Enlace nuevo creado.')) re(); });
+  }
+
   async function vPanel(tab) {
     const g = RID;
     if (!ME) return loginPara('retiros/panel');
@@ -622,6 +705,9 @@ const RT = (function () {
       const rp = (P.reservasEspacios || []).filter(x => x.estado === 'pendiente').length; if (rp) avisos.push(`<a href="#retiros/panel/espacio">${rp} ${rp > 1 ? 'solicitudes' : 'solicitud'} de reserva por responder</a>`);
       h += avisos.length ? `<div class="rt-avisos">${avisos.map(a => `<p>${I.reloj}${a}</p>`).join('')}</div>` : '';
       h += sec('Mis inscripciones', lst(P.inscripciones, r => tarjetaRetiro(r, `<p class="rt-small">Plaza de ${e(r.asistente)} ${r.inscEstado === 'espera' ? '<em class="tag">Lista de espera</em>' : '<em class="tag ok">Confirmada</em>'}</p>`), 'No estás inscrito en ningún retiro. <a href="#retiros">Busca uno</a>.'));
+      if ((P.cartas || []).length) h += sec('Cartas', `<ul class="rt-rows">${P.cartas.map(x => x.abiertas
+        ? `<li><span>${I.carta}<b>${x.n} ${x.n === 1 ? 'carta' : 'cartas'}</b> para ${e(x.asistente)}<br><small>${e(x.retiro.titulo)}</small></span>${x.n ? `<span><a class="btn guard sm" href="#retiros/cartas/${x.insc}">Leer</a><a class="btn ghost sm" href="/api/r/cartas/leer/${x.insc}/zip" download>Descargar (zip)</a></span>` : ''}</li>`
+        : `<li class="rt-lock"><span>${I.candado}<b>Cartas para ${e(x.asistente)}</b><br><small>${e(x.retiro.titulo)} · se abrirán cuando el organizador las entregue</small></span></li>`).join('')}</ul>`);
       h += sec('Lleva tus retiros a tu calendario', `<p class="rt-small">Suscríbete una vez y tus inscripciones, los retiros que organizas o acompañas y tus reservas aparecerán solos en el calendario de tu móvil. Si algo cambia, se actualiza.</p>
         <div class="rt-acts"><a class="btn guard sm" href="${ics.replace(/^https?:/, 'webcal:')}">${I.cal}iPhone, Mac u Outlook</a><a class="btn ghost sm" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(ics.replace(/^https?:/, 'webcal:'))}" target="_blank" rel="noopener">Google Calendar</a><button type="button" class="btn ghost sm" id="rt-cpics">Copiar enlace</button></div>
         <p class="rt-small">${I.escudo} Este enlace es personal: no lo compartas.</p>`);
@@ -745,7 +831,7 @@ const RT = (function () {
     SUB = sub || ''; clearInterval(POLL); const g = ++RID; FID = 0;
     const [path, qs = ''] = SUB.split('?'), seg = path.split('#')[0].split('/').filter(Boolean);
     if ((seg[0] || '') + '/' + (seg[1] || '') !== PREV) CALM = null; PREV = (seg[0] || '') + '/' + (seg[1] || '');
-    const tab = { '': 'retiros', r: 'retiros', nuevo: 'panel', editar: 'panel', gestion: 'panel', calendario: 'calendario', curas: 'curas', cura: 'curas', espacios: 'espacios', espacio: 'espacios', 'espacio-nuevo': 'panel', 'espacio-editar': 'panel', mensajes: 'mensajes', panel: 'panel', entrar: 'panel' }[seg[0] || ''] || 'retiros';
+    const tab = { '': 'retiros', r: 'retiros', nuevo: 'panel', editar: 'panel', gestion: 'panel', calendario: 'calendario', curas: 'curas', cura: 'curas', espacios: 'espacios', espacio: 'espacios', 'espacio-nuevo': 'panel', 'espacio-editar': 'panel', mensajes: 'mensajes', panel: 'panel', entrar: 'panel', carta: 'retiros', cartas: 'panel' }[seg[0] || ''] || 'retiros';
     document.querySelectorAll('#subnav-ret a').forEach(a => { const on = a.dataset.t === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (typeof window.moveInd === 'function') requestAnimationFrame(window.moveInd);
     if (!el()) return;
@@ -766,6 +852,8 @@ const RT = (function () {
       else if (a === 'espacio-nuevo') await vFormEspacio();
       else if (a === 'espacio-editar' && b) await vFormEspacio(+b);
       else if (a === 'mensajes') await vMensajes(b);
+      else if (a === 'carta' && b) await vCarta(b);
+      else if (a === 'cartas' && b) await vCartas(+b);
       else if (a === 'panel') await vPanel(b);
       else if (a === 'entrar') { if (ME) go('retiros/panel'); else vEntrar(qs); }
       else await vInicio();
