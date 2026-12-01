@@ -117,33 +117,50 @@ const pickVoice = () => { const V = speechSynthesis.getVoices().filter(v => /^es
 const hasTTS = 'speechSynthesis' in window;
 if (hasTTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 const hasVoice = hasTTS || 'Audio' in window;
-let PLAY = null, TOK = 0;
+let TOK = 0, PLAY = null, GUARD = null;
+// Un solo reproductor para todo el rezo: en el móvil, una vez que suena tras un toque,
+// puede seguir sonando solo (si se crea uno nuevo cada vez, iPhone y algunos Android lo bloquean).
+const EL = 'Audio' in window ? new Audio() : null;
+if (EL) EL.preload = 'auto';
 const speaking = () => !!PLAY || (hasTTS && speechSynthesis.speaking);
 function speak(text, onend) {
  const L = (Array.isArray(text) ? text : [text]).filter(Boolean), tok = ++TOK;
  stopVoice(true);
  let i = 0;
  const next = () => {
+  clearTimeout(GUARD);
   if (tok !== TOK) return;
   if (i >= L.length) { PLAY = null; onend && onend(); return; }
   const t = L[i++], k = clave(t);
-  if (AUD && AUD.has(k)) {
-   const a = new Audio('audio/' + k + '.mp3'); PLAY = a;
-   a.playbackRate = (store.rate || .92) / .92;
-   let done = false; const fin = () => { if (!done) { done = true; PLAY = null; next(); } };
-   a.onended = fin; a.onerror = () => { if (!done) { done = true; PLAY = null; tts(t, next); } };
-   a.play().catch(() => { if (!done) { done = true; PLAY = null; tts(t, next); } });
-  } else tts(t, next);
+  let done = false;
+  const fin = () => { if (done || tok !== TOK) return; done = true; PLAY = null; next(); };
+  const mal = () => { if (done || tok !== TOK) return; done = true; PLAY = null; tts(t, next, tok); };
+  // Por si el navegador se calla sin avisar (pantalla bloqueada, error de red…): nunca se queda parado.
+  GUARD = setTimeout(fin, readTime(t) * 2.2 / ((store.rate || .92) / .92) + 4000);
+  if (EL && AUD && AUD.has(k)) {
+   PLAY = EL;
+   EL.onended = fin; EL.onerror = mal;
+   EL.src = 'audio/' + k + '.mp3';
+   EL.playbackRate = (store.rate || .92) / .92;
+   const pr = EL.play(); if (pr && pr.catch) pr.catch(mal);
+   const sig = L[i]; if (sig && AUD.has(clave(sig))) { const pre = new Audio(); pre.preload = 'auto'; pre.src = 'audio/' + clave(sig) + '.mp3'; }
+  } else { clearTimeout(GUARD); tts(t, fin, tok); }
  };
  next();
 }
-function tts(t, then) {
- if (!hasTTS) { setTimeout(then, readTime(t)); return; }
+function tts(t, then, tok) {
+ let done = false; const fin = () => { if (done) return; done = true; clearTimeout(GUARD); if (tok === undefined || tok === TOK) then(); };
+ clearTimeout(GUARD); GUARD = setTimeout(fin, readTime(t) * 2.2 + 4000);
+ if (!hasTTS) { clearTimeout(GUARD); GUARD = setTimeout(fin, readTime(t)); return; }
  const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; if (VOICE) u.voice = VOICE; u.rate = store.rate || .92; u.pitch = 1;
- let done = false; const fin = () => { if (!done) { done = true; then(); } };
  u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
 }
-const stopVoice = keep => { if (!keep) TOK++; if (PLAY) { PLAY.onended = PLAY.onerror = null; PLAY.pause(); PLAY = null; } if (hasTTS) speechSynthesis.cancel(); };
+const stopVoice = keep => { if (!keep) TOK++; clearTimeout(GUARD); if (EL) { EL.onended = EL.onerror = null; try { EL.pause(); } catch (e) {} } PLAY = null; if (hasTTS) speechSynthesis.cancel(); };
+// Pantalla encendida mientras se reza y, si algo se queda parado con "Avanzar solo", se retoma.
+let WL = null;
+const pantalla = on => { try { if (on && !WL && navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { WL = l; l.addEventListener('release', () => { WL = null; }); }).catch(() => {}); if (!on && WL) { WL.release(); WL = null; } } catch (e) {} };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && SES) { pantalla(true); if (SES.auto && !SES.paused && !speaking() && !SES.t) run(); } });
+setInterval(() => { if (SES && SES.auto && !SES.paused && !speaking() && !SES.t && document.visibilityState === 'visible') run(); }, 2500);
 const readTime = s => Math.max(1800, s.split(/\s+/).length * 400);
 
 // --- pasos del rosario ---
@@ -203,7 +220,7 @@ function startSession(steps, name, rosary = false) {
  stopVoice();
  SES = {steps, name, rosary, i:0, phase:0, mode: rosary ? (store.mode || 'asist') : 'asist', voz: rosary ? store.oVoz !== false : true, auto:false, paused:false, t:null};
  if (location.hash !== '#oraciones/rezar') { history.pushState(null, '', '#oraciones/rezar'); }
- show('rezar'); paint(); run();
+ show('rezar'); paint(); run(); pantalla(true);
 }
 // quién dirige este paso: 'asist' o 'tu'
 function lider(s) {
@@ -241,9 +258,9 @@ function paint() {
 // qué hace el asistente en el momento actual
 function run() {
  if (!SES || SES.paused) return;
- clearTimeout(SES.t);
+ clearTimeout(SES.t); SES.t = null;
  const s = SES.steps[SES.i], L = lider(s), leer = SES.mode === 'leer';
- const wait = (ms, fn) => { SES.t = setTimeout(fn, ms); };
+ const wait = (ms, fn) => { clearTimeout(SES.t); SES.t = setTimeout(() => { if (SES) SES.t = null; fn(); }, ms); };
  const say = (txt, then) => SES.voz ? speak(txt, () => { if (SES && !SES.paused) then(); }) : wait(readTime(txt), then);
  if (s.anuncio) { if (L === 'asist' || leer) say(s.anuncio, () => wait(2500, () => SES.auto && advance())); else if (SES.auto) wait(readTime(s.anuncio) + 2500, advance); return; }
  if (s.todos || leer) { const t = s.todos || (s.a + ' ' + s.b); if (SES.voz) say(s.todos || [s.a, s.b], () => SES.auto && wait(600, advance)); else if (SES.auto) wait(readTime(t), advance); return; }
@@ -257,7 +274,7 @@ function run() {
 }
 function advance(manual) {
  if (!SES) return;
- clearTimeout(SES.t);
+ clearTimeout(SES.t); SES.t = null;
  const s = SES.steps[SES.i], L = lider(s), leer = SES.mode === 'leer';
  if (manual && SES.paused) { SES.paused = false; }
  if (!s.todos && !s.anuncio && !leer && L === 'tu' && SES.phase === 0) { SES.phase = 1; paint(); run(); return; }
@@ -267,7 +284,7 @@ function advance(manual) {
  SES.i++; SES.phase = 0; paint(); run();
 }
 function finish() {
- stopVoice();
+ stopVoice(); pantalla(false);
  $('#or-pray').innerHTML = `<div class="endcard"><svg class="beads" viewBox="0 0 300 330" id="or-rbEnd" style="max-width:180px"></svg><h1>Amén.</h1><p class="lead" style="margin:0 auto 22px">Has terminado ${SES.rosary ? 'el rosario' : esc(SES.name)}. Que tengas un buen día.</p><a class="btn pri" href="#oraciones">Volver a oraciones</a></div>`;
  beadsSVG($('#or-rbEnd'), 54); SES = null;
 }
@@ -294,7 +311,7 @@ function build() {
 }
 function show(v) { document.querySelectorAll('#or .view').forEach(x => x.classList.toggle('on', x.id === 'or-v-' + v)); document.body.classList.toggle('or-rezando', v === 'rezar'); window.scrollTo(0, 0); }
 function go(h) { location.hash = h === 'oraciones' ? 'oraciones' : 'oraciones/' + h; }
-function stopAll() { document.body.classList.remove('or-rezando'); stopVoice(); if (SES) { clearTimeout(SES.t); SES = null; } }
+function stopAll() { document.body.classList.remove('or-rezando'); pantalla(false); stopVoice(); if (SES) { clearTimeout(SES.t); SES = null; } }
 function route(sub) {
  build();
  const h = sub || '';
