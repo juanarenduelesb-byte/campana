@@ -1,174 +1,210 @@
 {
-  "_nota": "Horarios de las iglesias de Sotogrande y su entorno publicados por la parroquia en holasoto.com/sotogrande/misas (actualizado 1-nov-2026). Cuando coinciden con una ficha del Obispado, mandan los más recientes; el resto se añade aparte.",
-  "fuente_url": "https://holasoto.com/sotogrande/misas/",
-  "verificado": "2026-11-01",
-  "iglesias": [
-    {
-      "id": "l-sotogrande-merced",
-      "nombre": "Nuestra Señora de la Merced",
-      "localidad": "Sotogrande",
-      "calle": "Calle Bellota",
-      "num": "305",
-      "cp": "11310",
-      "parroco": "Parroquia de Guadiaro (Juan Ramón Rouco Fonseret)",
-      "tel": "956614328",
-      "arciprestazgo": "San Roque",
-      "diocesis": "Cádiz y Ceuta",
-      "h": {
-        "inv": {
-          "lab": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ],
-          "visp": [],
-          "fest": [
-            "10:00"
-          ]
-        }
-      },
-      "obs": "Domingos y festivos a las 10:00. Confesión media hora antes de cada misa. Horario de verano no publicado: se muestra el de invierno.",
-      "idiomas": [
-        "es"
-      ]
-    },
-    {
-      "id": "l-guadiaro-rosario",
-      "reemplaza": "nuestra-senora-del-rosario-guadiaro",
-      "nombre": "Nuestra Señora del Rosario",
-      "localidad": "Guadiaro",
-      "calle": "Plaza de la Iglesia",
-      "num": "",
-      "cp": "11311",
-      "tel": "956614328",
-      "arciprestazgo": "San Roque",
-      "diocesis": "Cádiz y Ceuta",
-      "h": {
-        "inv": {
-          "lab": [
-            [],
-            [
-              "19:00"
-            ],
-            [
-              "19:00"
-            ],
-            [
-              "19:00"
-            ],
-            []
-          ],
-          "visp": [
-            "19:00"
-          ],
-          "fest": [
-            "19:00"
-          ]
-        }
-      },
-      "obs": "Invierno 2026: martes, miércoles, jueves, sábado y domingo a las 19:00. Exposición del Santísimo los jueves. (La ficha del Obispado añade también el viernes.)",
-      "idiomas": [
-        "es"
-      ]
-    },
-    {
-      "id": "l-pueblo-nuevo-misericordia",
-      "nombre": "Santuario de la Divina Misericordia",
-      "localidad": "Pueblo Nuevo de Guadiaro",
-      "calle": "",
-      "num": "",
-      "cp": "11311",
-      "tel": "956614328",
-      "arciprestazgo": "San Roque",
-      "diocesis": "Cádiz y Ceuta",
-      "h": {
-        "inv": {
-          "lab": [
-            [],
-            [],
-            [],
-            [],
-            [
-              "19:00"
-            ]
-          ],
-          "visp": [
-            "19:00"
-          ],
-          "fest": [
-            "10:30",
-            "13:00"
-          ]
-        }
-      },
-      "obs": "Viernes y sábado a las 19:00. Domingo: 10:30 misa en inglés y 13:00 misa en español.",
-      "idiomas": [
-        "es",
-        "en"
-      ]
-    },
-    {
-      "id": "l-torreguadiaro-santa-maria-del-mar",
-      "nombre": "Capilla de Santa María del Mar",
-      "localidad": "Torreguadiaro",
-      "calle": "",
-      "num": "",
-      "cp": "11311",
-      "tel": "956614328",
-      "arciprestazgo": "San Roque",
-      "diocesis": "Cádiz y Ceuta",
-      "h": {
-        "inv": {
-          "lab": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ],
-          "visp": [
-            "18:00"
-          ],
-          "fest": []
-        }
-      },
-      "obs": "Sábados a las 18:00 (invierno 2026).",
-      "idiomas": [
-        "es"
-      ]
-    },
-    {
-      "id": "l-sotogrande-milagrosa",
-      "nombre": "Capilla de la Residencia La Milagrosa",
-      "localidad": "Sotogrande",
-      "calle": "",
-      "num": "",
-      "cp": "11310",
-      "tel": "",
-      "arciprestazgo": "San Roque",
-      "diocesis": "Cádiz y Ceuta",
-      "h": {
-        "inv": {
-          "lab": [
-            [],
-            [],
-            [],
-            [
-              "10:30"
-            ],
-            []
-          ],
-          "visp": [],
-          "fest": []
-        }
-      },
-      "obs": "Misa los jueves a las 10:30 en la residencia de mayores (también lo indica el Obispado en la ficha de San Enrique). Confirma antes si no eres residente.",
-      "idiomas": [
-        "es"
-      ],
-      "residencia": true
+ "_nota": "Horarios de las iglesias de la parroquia de Guadiaro (San Enrique, Guadiaro, Pueblo Nuevo, Sotogrande y Torreguadiaro), según el cartel de horarios de la parroquia vigente desde el 30-nov-2026. Mandan sobre las fichas del Obispado cuando coinciden; el resto se añade aparte.",
+ "fuente_url": "https://campana-bii.pages.dev/fuentes/guadiaro-horarios-2026-11-30.jpg",
+ "verificado": "2026-12-01",
+ "iglesias": [
+  {
+   "id": "l-sotogrande-merced",
+   "nombre": "Nuestra Señora de la Merced",
+   "localidad": "Sotogrande",
+   "calle": "Calle Bellota",
+   "num": "305",
+   "cp": "11310",
+   "parroco": "Parroquia de Guadiaro (Juan Ramón Rouco Fonseret)",
+   "tel": "956614328",
+   "arciprestazgo": "San Roque",
+   "diocesis": "Cádiz y Ceuta",
+   "h": {
+    "inv": {
+     "lab": [
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "10:00"
+     ]
     }
-  ]
+   },
+   "obs": "Domingos y festivos a las 10:00. Confesión media hora antes de cada misa. Horario desde el 30 de noviembre de 2026. Despacho parroquial en Guadiaro (también para Pueblo Nuevo y Sotogrande): martes y jueves de 11:30 a 13:30 y miércoles de 17:00 a 19:00.",
+   "idiomas": [
+    "es"
+   ]
+  },
+  {
+   "id": "l-guadiaro-rosario",
+   "reemplaza": "nuestra-senora-del-rosario-guadiaro",
+   "nombre": "Nuestra Señora del Rosario",
+   "localidad": "Guadiaro",
+   "calle": "Plaza de la Iglesia",
+   "num": "",
+   "cp": "11311",
+   "tel": "956614328",
+   "arciprestazgo": "San Roque",
+   "diocesis": "Cádiz y Ceuta",
+   "h": {
+    "inv": {
+     "lab": [
+      [],
+      [
+       "19:00"
+      ],
+      [
+       "19:00"
+      ],
+      [
+       "19:00"
+      ],
+      [
+       "19:00"
+      ]
+     ],
+     "visp": [
+      "19:00"
+     ],
+     "fest": [
+      "19:00"
+     ]
+    }
+   },
+   "obs": "De martes a domingo a las 19:00 (los lunes no hay misa). Exposición del Santísimo los jueves. Horario desde el 30 de noviembre de 2026. Despacho parroquial en Guadiaro (también para Pueblo Nuevo y Sotogrande): martes y jueves de 11:30 a 13:30 y miércoles de 17:00 a 19:00.",
+   "idiomas": [
+    "es"
+   ]
+  },
+  {
+   "id": "l-pueblo-nuevo-misericordia",
+   "nombre": "Santuario de la Divina Misericordia",
+   "localidad": "Pueblo Nuevo de Guadiaro",
+   "calle": "",
+   "num": "",
+   "cp": "11311",
+   "tel": "956614328",
+   "arciprestazgo": "San Roque",
+   "diocesis": "Cádiz y Ceuta",
+   "h": {
+    "inv": {
+     "lab": [
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "13:00"
+     ]
+    }
+   },
+   "obs": "Domingos a las 13:00. Horario desde el 30 de noviembre de 2026. Ya no figuran en el horario las misas de viernes y sábado ni la de las 10:30 en inglés. Despacho parroquial en Guadiaro (también para Pueblo Nuevo y Sotogrande): martes y jueves de 11:30 a 13:30 y miércoles de 17:00 a 19:00.",
+   "idiomas": [
+    "es"
+   ]
+  },
+  {
+   "id": "l-torreguadiaro-santa-maria-del-mar",
+   "nombre": "Capilla de Santa María del Mar",
+   "localidad": "Torreguadiaro",
+   "calle": "",
+   "num": "",
+   "cp": "11311",
+   "tel": "956614328",
+   "arciprestazgo": "San Roque",
+   "diocesis": "Cádiz y Ceuta",
+   "h": {
+    "inv": {
+     "lab": [
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [
+      "18:00"
+     ],
+     "fest": []
+    }
+   },
+   "obs": "Sábados a las 18:00 (misa de víspera del domingo). Horario desde el 30 de noviembre de 2026. Despacho parroquial en San Enrique (también para Torreguadiaro): lunes, miércoles y viernes de 10:00 a 10:30; WhatsApp 692 60 20 15.",
+   "idiomas": [
+    "es"
+   ]
+  },
+  {
+   "id": "l-sotogrande-milagrosa",
+   "nombre": "Capilla de la Residencia La Milagrosa",
+   "localidad": "San Enrique de Guadiaro",
+   "calle": "",
+   "num": "",
+   "cp": "11312",
+   "tel": "",
+   "arciprestazgo": "San Roque",
+   "diocesis": "Cádiz y Ceuta",
+   "h": {
+    "inv": {
+     "lab": [
+      [],
+      [],
+      [],
+      [
+       "10:30"
+      ],
+      []
+     ],
+     "visp": [],
+     "fest": []
+    }
+   },
+   "obs": "Jueves a las 10:30 en la residencia de mayores La Milagrosa. Confirma antes si no eres residente. Horario desde el 30 de noviembre de 2026. Despacho parroquial en San Enrique (también para Torreguadiaro): lunes, miércoles y viernes de 10:00 a 10:30; WhatsApp 692 60 20 15.",
+   "idiomas": [
+    "es"
+   ],
+   "residencia": true
+  },
+  {
+   "id": "l-san-enrique-fatima",
+   "reemplaza": "san-enrique-y-nuestra-senora-de-fatima-san-enrique",
+   "nombre": "San Enrique y Nuestra Señora de Fátima",
+   "localidad": "San Enrique de Guadiaro",
+   "calle": "",
+   "num": "",
+   "cp": "11312",
+   "tel": "956614328",
+   "arciprestazgo": "San Roque",
+   "diocesis": "Cádiz y Ceuta",
+   "lat": 36.30452,
+   "lon": -5.29182,
+   "h": {
+    "inv": {
+     "lab": [
+      [
+       "09:30"
+      ],
+      [],
+      [
+       "09:30"
+      ],
+      [],
+      [
+       "09:30"
+      ]
+     ],
+     "visp": [],
+     "fest": [
+      "11:30"
+     ]
+    }
+   },
+   "obs": "Lunes, miércoles y viernes a las 09:30; domingos a las 11:30. Los jueves la misa es en la residencia La Milagrosa (10:30) y la del sábado en Santa María del Mar, Torreguadiaro (18:00). Horario desde el 30 de noviembre de 2026. Despacho parroquial en San Enrique (también para Torreguadiaro): lunes, miércoles y viernes de 10:00 a 10:30; WhatsApp 692 60 20 15.",
+   "idiomas": [
+    "es"
+   ]
+  }
+ ],
+ "fuente": "Parroquia de Guadiaro (cartel de horarios del 30-nov-2026)"
 }

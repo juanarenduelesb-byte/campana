@@ -1,7 +1,7 @@
 """Genera los datos de Campana: un archivo por diócesis (site/data/<id>.js) y un índice de cobertura (site/data/indice.js).
 
 Cada diócesis es una fuente independiente (pipeline/fuentes/<diocesis>.py) y SOLO usa la web oficial de esa diócesis
-(más pipeline/static/locales.json, que viene de la parroquia de Guadiaro).
+(más pipeline/static/locales.json, el cartel de horarios de la parroquia de Guadiaro).
 Si una diócesis falla o devuelve mucho menos que la vez anterior, se conserva su archivo anterior y el índice lo marca como «antiguo».
 Los nombres de las fuentes se pueden limitar con:  python build.py cadiz sevilla"""
 import json, os, re, sys, datetime, importlib
@@ -58,8 +58,9 @@ def locales_cadiz():
         h = l['h']; h.setdefault('ver', h['inv'])
         out.append({**{k: l.get(k, '') for k in ('id', 'nombre', 'localidad', 'calle', 'num', 'cp', 'tel', 'arciprestazgo', 'diocesis', 'obs')},
                     'prov': 'Cádiz', 'parroco': l.get('parroco', ''), 'rol': '', 'url': loc['fuente_url'], 'h': h, 'texto': '', 'verano': [6, 1, 9, 30],
-                    'fuente': 'Parroquia de Guadiaro (holasoto.com)', 'actualizado': loc['verificado'], 'idiomas': l.get('idiomas', ['es']),
-                    'res': bool(l.get('residencia')), 'reemplaza': l.get('reemplaza')})
+                    'fuente': loc.get('fuente', 'Parroquia de Guadiaro'), 'actualizado': loc['verificado'], 'idiomas': l.get('idiomas', ['es']),
+                    'res': bool(l.get('residencia')), 'reemplaza': l.get('reemplaza'),
+                    **({'lat': l['lat'], 'lon': l['lon'], 'aprox': False} if 'lat' in l else {})})
     return out
 
 def preparar(lista, id_):
