@@ -29,6 +29,7 @@ const RT = (function () {
   // ---------- API ----------
   async function api(m, p, b, raw) {
     const o = { method: m, headers: {}, credentials: 'same-origin' };
+    if (PREVIA) o.headers['x-vista-previa'] = PREVIA;
     if (raw) { o.body = raw; o.headers['content-type'] = raw.type; } else if (b !== undefined) { o.body = JSON.stringify(b); o.headers['content-type'] = 'application/json'; }
     let r;
     try { r = await fetch('/api/r/' + p, o); } catch (x) { throw new Error('Sin conexión. Revisa tu internet y vuelve a intentarlo.'); }
@@ -1019,7 +1020,28 @@ const RT = (function () {
   }
 
   // ---------- enrutado ----------
+  // ---------- en revisión: la sección se ve pero no se puede usar ----------
+  let PREVIA = ''; try { PREVIA = localStorage.getItem('rt-previa') || ''; } catch {}
+  {
+    const m = location.hash.match(/[?&]previa=([^&]+)/);
+    if (m) { PREVIA = decodeURIComponent(m[1]); try { localStorage.setItem('rt-previa', PREVIA); } catch {} history.replaceState(null, '', location.hash.replace(/[?&]previa=[^&]+/, '')); }
+  }
+  function candado() {
+    const v = document.getElementById('v-retiros'); if (!v) return;
+    v.classList.toggle('rt-cerrado', !PREVIA);
+    let c = document.getElementById('rt-candado');
+    if (PREVIA) { if (c) c.remove(); document.getElementById('rt')?.removeAttribute('inert'); return; }
+    document.getElementById('rt')?.setAttribute('inert', '');
+    if (c) return;
+    c = document.createElement('div'); c.id = 'rt-candado'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'false'); c.setAttribute('aria-labelledby', 'rt-cand-h');
+    c.innerHTML = `<div class="rt-cand glass"><div class="rt-cand-ic">${I.candado}</div><p class="rt-eyebrow">Muy pronto</p><h2 id="rt-cand-h">Retiros está en revisión</h2>
+      <p>Estamos preparando un lugar para <b>encontrar retiros espirituales</b> cerca de ti e inscribirte en un minuto, y para que <b>organizadores, sacerdotes y casas de retiro</b> lo coordinen todo en un solo sitio: plazas, fichas, calendario, equipo, habitaciones y hasta las cartas por sorpresa.</p>
+      <p>Lo estamos probando antes de abrirlo. Mientras tanto, lo que ves detrás es solo una muestra: todavía no se puede usar.</p>
+      <div class="rt-acts"><a class="btn guard" href="#misas">Ver horarios de misa</a></div></div>`;
+    document.getElementById('v-retiros').appendChild(c);
+  }
   async function route(sub) {
+    candado();
     SUB = sub || ''; clearInterval(POLL); const g = ++RID; FID = 0;
     const [path, qs = ''] = SUB.split('?'), seg = path.split('#')[0].split('/').filter(Boolean);
     if ((seg[0] || '') + '/' + (seg[1] || '') !== PREV) CALM = null; PREV = (seg[0] || '') + '/' + (seg[1] || '');

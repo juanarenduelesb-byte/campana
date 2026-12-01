@@ -1193,6 +1193,11 @@ export async function onRequest({ request, env, params }) {
   const url = new URL(request.url), path = [].concat(params.path || []).join('/');
   try {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
+      // Retiros está en revisión: nadie puede crear cuentas ni datos salvo con la clave de vista previa (la de administración).
+      if (env.RETIROS_ABIERTO !== '1' && !path.startsWith('admin/')) {
+        const pv = request.headers.get('x-vista-previa') || '';
+        if (!pv || (await sha256(pv)) !== env.ADMIN_HASH) fail(503, 'Retiros todavía está en revisión. Muy pronto estará disponible.');
+      }
       const o = request.headers.get('origin');
       if (o && new URL(o).host !== url.host) fail(403, 'Origen no permitido.');
       const ct = request.headers.get('content-type') || '';

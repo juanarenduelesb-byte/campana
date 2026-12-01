@@ -726,6 +726,17 @@ body[data-grp=inicio] .subnav,body[data-grp=inicio] #band,body[data-grp=inicio] 
 .rt-nota{color:var(--gold)!important;font-weight:600}
 .rt-rows select{height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;padding:0 8px}
 @media print{body *{visibility:hidden}.rt-print,.rt-print *{visibility:visible}.rt-print{position:absolute;left:0;top:0;width:100%}.rt-print .rt-acts,.rt-print .rt-small{display:none}.rt-print .glass{box-shadow:none;border:0}}
+/* retiros en revisión */
+#v-retiros{position:relative}
+#v-retiros.rt-cerrado #rt{filter:blur(5px) saturate(.8);opacity:.55;pointer-events:none;user-select:none;max-height:150vh;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+body[data-grp=retiros]:has(#v-retiros.rt-cerrado) #subnav-ret{filter:blur(2px);opacity:.5;pointer-events:none}
+#rt-candado{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding:min(14vh,120px) 16px 40px;z-index:5}
+.rt-cand{position:sticky;top:110px;max-width:520px;width:100%;text-align:center;padding:34px 28px 28px;border-radius:28px;background:color-mix(in srgb,var(--raise) 92%,transparent);box-shadow:0 30px 80px -30px rgba(0,0,0,.35)}
+.rt-cand-ic{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--wine-t);color:var(--wine)}
+.rt-cand-ic svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rt-cand .rt-eyebrow{justify-content:center}.rt-cand h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,6vw,40px);line-height:1.1;margin:4px 0 14px}
+.rt-cand p{color:var(--muted);line-height:1.55;margin:0 0 12px}
+@media(max-width:760px){#rt-candado{padding:18px 14px 120px}.rt-cand{top:70px;padding:24px 20px 22px}.rt-cand-ic{width:54px;height:54px;margin-bottom:8px}.rt-cand p{font-size:15px;line-height:1.45}.rt-cand h2{margin-bottom:10px}}.rt-cand p b{color:var(--ink);font-weight:600}.rt-cand .rt-acts{justify-content:center;margin-top:18px}
 </style>
 </head>
 <body>
