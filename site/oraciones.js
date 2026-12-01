@@ -99,7 +99,7 @@ function renderPrayer(id) {
   <div class="pbar"><button class="btn pri" id="or-oyeP"><svg class="ic" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>Escuchar</button>${p.vr ? '<button class="btn" id="or-conP">Rezar con el asistente</button>' : ''}<div class="sz" role="group" aria-label="Tamaño del texto"><button type="button" data-z="-1" aria-label="Letra más pequeña">A−</button><button type="button" data-z="1" aria-label="Letra más grande">A+</button></div></div>
   <div class="ptext">${(p.p || []).map(x => `<p>${esc(x)}</p>`).join('')}${vr}${p.fin ? `<p>${esc(p.fin)}</p>` : ''}</div>
   ${p.vr ? '<p class="note">V. lo dice quien dirige; R., los demás. Si rezas solo, puedes decirlo todo o hacerlo con el asistente.</p>' : ''}${p.nota ? `<p class="note">${esc(p.nota)}</p>` : ''}`;
- $('#or-oyeP').onclick = () => { if (speaking()) { stopVoice(); return; } speak([...(p.p || []), ...(p.vr || []).flat(), p.fin || ''].join(' ')); };
+ $('#or-oyeP').onclick = () => { if (speaking()) { stopVoice(); return; } speak([...(p.p || []), ...(p.vr || []).flat(), p.fin || '']); };
  const con = $('#or-conP'); if (con) con.onclick = () => startSession(prayerSteps(p), p.t);
  $('#or-prayer').querySelectorAll('[data-z]').forEach(b => b.onclick = () => setFs((store.fs || 1) + b.dataset.z * .1));
 }
@@ -107,20 +107,43 @@ function setFs(v) { store.fs = Math.min(1.5, Math.max(.8, Math.round(v * 10) / 1
 
 
 // --- voz ---
+// Voz: primero los audios grabados de antemano (audio/<clave>.mp3, voz natural); si falta alguno,
+// la voz del propio dispositivo. La clave es un hash del texto, igual al del generador.
+const clave = t => { let h = 0x811c9dc5; for (const ch of t.trim()) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+let AUD = null; // claves con audio
+fetch('audio/voz.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.k) AUD = new Set(j.k); }).catch(() => {});
 let VOICE = null;
 const pickVoice = () => { const V = speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)); VOICE = V.find(v => /es-ES/i.test(v.lang) && /(Mónica|Monica|Google|Elvira|Lucía|Marisol)/i.test(v.name)) || V.find(v => /es-ES/i.test(v.lang)) || V[0] || null; };
-const hasVoice = 'speechSynthesis' in window;
-if (hasVoice) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-const speaking = () => hasVoice && speechSynthesis.speaking;
+const hasTTS = 'speechSynthesis' in window;
+if (hasTTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+const hasVoice = hasTTS || 'Audio' in window;
+let PLAY = null, TOK = 0;
+const speaking = () => !!PLAY || (hasTTS && speechSynthesis.speaking);
 function speak(text, onend) {
- if (!hasVoice || !text) { onend && setTimeout(onend, 0); return; }
- speechSynthesis.cancel();
- const u = new SpeechSynthesisUtterance(text); u.lang = 'es-ES'; if (VOICE) u.voice = VOICE; u.rate = store.rate || .92; u.pitch = 1;
- let done = false; const fin = () => { if (!done) { done = true; onend && onend(); } };
- u.onend = fin; u.onerror = fin;
- speechSynthesis.speak(u);
+ const L = (Array.isArray(text) ? text : [text]).filter(Boolean), tok = ++TOK;
+ stopVoice(true);
+ let i = 0;
+ const next = () => {
+  if (tok !== TOK) return;
+  if (i >= L.length) { PLAY = null; onend && onend(); return; }
+  const t = L[i++], k = clave(t);
+  if (AUD && AUD.has(k)) {
+   const a = new Audio('audio/' + k + '.mp3'); PLAY = a;
+   a.playbackRate = (store.rate || .92) / .92;
+   let done = false; const fin = () => { if (!done) { done = true; PLAY = null; next(); } };
+   a.onended = fin; a.onerror = () => { if (!done) { done = true; PLAY = null; tts(t, next); } };
+   a.play().catch(() => { if (!done) { done = true; PLAY = null; tts(t, next); } });
+  } else tts(t, next);
+ };
+ next();
 }
-const stopVoice = () => { if (hasVoice) speechSynthesis.cancel(); };
+function tts(t, then) {
+ if (!hasTTS) { setTimeout(then, readTime(t)); return; }
+ const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; if (VOICE) u.voice = VOICE; u.rate = store.rate || .92; u.pitch = 1;
+ let done = false; const fin = () => { if (!done) { done = true; then(); } };
+ u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
+}
+const stopVoice = keep => { if (!keep) TOK++; if (PLAY) { PLAY.onended = PLAY.onerror = null; PLAY.pause(); PLAY = null; } if (hasTTS) speechSynthesis.cancel(); };
 const readTime = s => Math.max(1800, s.split(/\s+/).length * 400);
 
 // --- pasos del rosario ---
@@ -223,7 +246,7 @@ function run() {
  const wait = (ms, fn) => { SES.t = setTimeout(fn, ms); };
  const say = (txt, then) => SES.voz ? speak(txt, () => { if (SES && !SES.paused) then(); }) : wait(readTime(txt), then);
  if (s.anuncio) { if (L === 'asist' || leer) say(s.anuncio, () => wait(2500, () => SES.auto && advance())); else if (SES.auto) wait(readTime(s.anuncio) + 2500, advance); return; }
- if (s.todos || leer) { const t = s.todos || (s.a + ' ' + s.b); if (SES.voz) say(t, () => SES.auto && wait(600, advance)); else if (SES.auto) wait(readTime(t), advance); return; }
+ if (s.todos || leer) { const t = s.todos || (s.a + ' ' + s.b); if (SES.voz) say(s.todos || [s.a, s.b], () => SES.auto && wait(600, advance)); else if (SES.auto) wait(readTime(t), advance); return; }
  if (L === 'asist') {
   if (SES.phase === 0) say(s.a, () => { SES.phase = 1; paint(); if (SES.auto) wait(readTime(s.b), advance); });
   else if (SES.auto) wait(readTime(s.b), advance);
@@ -283,5 +306,12 @@ function route(sub) {
  else if (h === 'rezar') { if (!SES) return go('rosario'); show('rezar'); }
  else { show('oraciones'); renderHome(); }
 }
-return { route, stop: stopAll };
+// Todos los textos que puede decir el asistente (para generar los audios).
+function textos() {
+ const T = new Set(), add = x => { if (x) T.add(x.trim()); };
+ for (const k of Object.keys(MYST)) rosarySteps(k, {credo:true, fatima:true, papa:true}).forEach(s => [s.a, s.b, s.todos, s.anuncio].forEach(add));
+ P.forEach(p => prayerSteps(p).forEach(s => [s.a, s.b, s.todos].forEach(add)));
+ return [...T];
+}
+return { route, stop: stopAll, textos, clave };
 })();
