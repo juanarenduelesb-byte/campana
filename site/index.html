@@ -747,18 +747,140 @@ body[data-grp=retiros]:has(#v-retiros.rt-cerrado) #subnav-ret{filter:blur(2px);o
 .rt-cand .rt-eyebrow{justify-content:center}.rt-cand h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,6vw,40px);line-height:1.1;margin:4px 0 14px}
 .rt-cand p{color:var(--muted);line-height:1.55;margin:0 0 12px}
 @media(max-width:760px){#rt-candado{padding:18px 14px 120px}.rt-cand{top:70px;padding:24px 20px 22px}.rt-cand-ic{width:54px;height:54px;margin-bottom:8px}.rt-cand p{font-size:15px;line-height:1.45}.rt-cand h2{margin-bottom:10px}}.rt-cand p b{color:var(--ink);font-weight:600}.rt-cand .rt-acts{justify-content:center;margin-top:18px}
+/* ---------- oraciones ---------- */
+.or{max-width:1040px;margin:0 auto;padding:0 0 40px}
+.or .eyebrow{margin:28px 0 6px;color:var(--gold);font-weight:600;font-size:14px}
+.or h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,60px);line-height:1.02;margin:0 0 10px;text-wrap:balance;letter-spacing:0}
+.or h1 em{color:var(--wine)}
+.or h2{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;margin:0 0 6px}
+.or h3{font-size:17px;margin:0 0 4px}
+.or .lead{color:var(--muted);font-size:18px;max-width:58ch;margin:0}
+.or .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;border:1px solid var(--line);background:var(--raise);color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer;font:inherit;font-weight:600}
+.or .btn.pri{background:var(--wine);color:var(--wine-ink);border-color:var(--wine)}
+.or .btn svg{width:18px;height:18px}
+.or .back{display:inline-flex;align-items:center;gap:6px;margin-top:22px;color:var(--muted);text-decoration:none;font-size:15px}
+.or .ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.or button,.or input{font:inherit;color:inherit}
+body[data-grp=oraciones] .subnav,body[data-grp=oraciones] #band,body[data-grp=oraciones] .health{display:none}
+.or .view{display:none}
+.or .view.on{display:block;animation:or-in .35s ease both}
+@keyframes or-in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.or .view.on{animation:none}
+.or *{transition:none!important}
+}
+.or .eyebrow{margin:28px 0 6px;color:var(--gold);font-weight:600;font-size:14px}
+.or h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,60px);line-height:1.02;margin:0 0 10px;text-wrap:balance}
+.or h1 em{color:var(--wine)}
+.or h2{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;margin:0 0 6px}
+.or h3{font-size:17px;margin:0 0 4px}
+.or .lead{color:var(--muted);font-size:18px;max-width:58ch;margin:0}
+.or .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;border:1px solid var(--line);background:var(--raise);font-weight:600;text-decoration:none;cursor:pointer}
+.or .btn.pri{background:var(--wine);color:var(--wine-ink);border-color:var(--wine)}
+.or .btn svg{width:18px;height:18px}
+.or .back{display:inline-flex;align-items:center;gap:6px;margin-top:22px;color:var(--muted);text-decoration:none;font-size:15px}
+.or .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;margin-top:22px;padding:clamp(22px,4vw,40px);border-radius:28px;background:var(--raise);border:1px solid var(--line)}
+.or .hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.or .today{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:99px;background:var(--gold-t);color:var(--gold);font-weight:600;font-size:14px;margin-bottom:14px}
+.or .myst{list-style:none;padding:0;margin:16px 0 0;counter-reset:m}
+.or .myst li{counter-increment:m;display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.or .myst li::before{content:counter(m);font-family:var(--serif);font-size:20px;color:var(--wine);width:16px;line-height:1.2}
+.or .beads{width:100%;max-width:340px;margin:auto;display:block}
+@media(max-width:760px){.or .hero{grid-template-columns:1fr}
+.or .hero .beads{order:-1;max-width:220px}
+}
+.or .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 14px}
+.or .search{flex:1 1 260px;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--paper);padding:0 16px;font-size:16px}
+.or .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px}
+.or .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-weight:500;cursor:pointer;color:var(--muted)}
+.or .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.or .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:40px}
+.or .item{display:block;padding:18px 20px;border-radius:18px;background:var(--raise);border:1px solid var(--line);text-decoration:none;transition:transform .2s,border-color .2s}
+.or .item:hover{transform:translateY(-2px);border-color:var(--wine)}
+.or .item b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15}
+.or .item small{display:block;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.or .tag{display:inline-block;margin-top:10px;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--wine-t);color:var(--wine)}
+.or .empty{color:var(--muted);padding:24px 0}
+.or .prayer{max-width:680px;margin:0 auto;padding-bottom:60px}
+.or .ptext{font-family:var(--serif);font-size:calc(25px*var(--fs));line-height:1.45;margin:24px 0}
+.or .ptext p{margin:0 0 16px}
+.or .vr{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;margin:0 0 14px}
+.or .vr span{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--wine);padding-top:6px}
+.or .vr .r{font-style:italic}
+.or .pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.or .sz{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.or .sz button{width:48px;height:46px;border:0;background:var(--raise);cursor:pointer;font-weight:600}
+.or .note{color:var(--muted);font-size:15px;border-left:2px solid var(--gold);padding-left:14px;margin:20px 0}
+.or .setup{max-width:680px;margin:0 auto;padding-bottom:60px}
+.or fieldset{border:0;padding:0;margin:26px 0 0}
+.or legend{font-weight:600;margin-bottom:10px}
+.or .opts{display:grid;gap:10px}
+.or .opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.or .opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--raise);border:1px solid var(--line);cursor:pointer}
+.or .opt:has(input:checked){border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.or .opt input{margin-top:4px;accent-color:var(--wine);width:18px;height:18px;flex:none}
+.or .opt b{display:block}
+.or .opt small{color:var(--muted)}
+@media(max-width:520px){.or .opts.two{grid-template-columns:1fr}
+}
+.or .pray{max-width:760px;margin:0 auto;padding:18px 0 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.or .ptop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.or .ptop .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--raise);cursor:pointer;display:grid;place-items:center}
+.or .decs{display:flex;gap:6px}
+.or .decs i{width:30px;height:6px;border-radius:9px;background:var(--line)}
+.or .decs i.done{background:var(--gold)}
+.or .decs i.now{background:var(--wine)}
+.or .stage{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:clamp(20px,4vw,36px);border-radius:28px;background:var(--raise);border:1px solid var(--line)}
+@media(max-width:760px){.or .stage{grid-template-columns:1fr;gap:10px}
+.or .stage .or-ring{max-width:150px;margin:0 auto}
+}
+.or .where{color:var(--gold);font-weight:600;font-size:14px;margin:0 0 4px}
+.or .mtitle{font-family:var(--serif);font-size:clamp(24px,4vw,30px);line-height:1.15;margin:0 0 4px}
+.or .mref{color:var(--muted);font-size:14px;margin:0 0 14px}
+.or .part{position:relative;padding:14px 16px 14px 18px;border-radius:16px;margin-top:10px;font-family:var(--serif);font-size:calc(23px*var(--fs));line-height:1.4;transition:background .25s,opacity .25s;opacity:.45}
+.or .part.live{opacity:1;background:var(--wine-t)}
+.or .part.done{opacity:.75}
+.or .who{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--wine);margin-bottom:2px}
+.or .who .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.or .part.live .who .dot{animation:or-pulse 1.2s infinite}
+@keyframes or-pulse{50%{opacity:.25}}
+.or .ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.or .ctrl .btn.big{min-height:60px;font-size:18px}
+.or .round{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--raise);cursor:pointer;display:grid;place-items:center}
+.or .round svg{width:22px;height:22px}
+.or .opts2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;color:var(--muted);font-size:14px}
+.or .opts2 label{display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.or .opts2 input{accent-color:var(--wine)}
+.or .endcard{text-align:center;padding:40px 20px}
+.or .guide{max-width:760px;margin:0 auto;padding-bottom:60px}
+.or .steps{list-style:none;padding:0;margin:20px 0;counter-reset:s}
+.or .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.or .steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--wine-t);color:var(--wine);font-weight:600}
+.or .steps p{margin:2px 0 0;color:var(--muted)}
+.or table{width:100%;border-collapse:collapse;margin:10px 0 24px;background:var(--raise);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.or th,.or td{text-align:left;padding:12px 14px;border-top:1px solid var(--line);font-size:15px;vertical-align:top}
+.or th{background:var(--paper);font-size:13px;color:var(--muted);border-top:0}
+.or .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.or .duo div{padding:16px;border-radius:16px;background:var(--raise);border:1px solid var(--line)}
+.or .duo b{font-family:var(--serif);font-weight:400;font-size:22px;display:block}
+@media(max-width:520px){.or .duo{grid-template-columns:1fr}
+}
+.or .proto-x{margin:40px 0 20px;color:var(--faint);font-size:13px;text-align:center}
+
+@media(max-width:760px){body.or-rezando .tabbar,body.or-rezando footer{display:none}
+ .or .pray{padding-bottom:20px}.or .stage{padding:18px}.or .stage .or-ring{max-width:96px}.or .stage svg#or-rb{display:none}
+ .or .ctrl{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;padding:8px;border-radius:99px;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
 </style>
 </head>
 <body>
 <nav class="topnav" id="topnav"><div class="bar">
   <a class="brand mark" href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sol" cx="16.6" cy="10.6" r="5.6"/><path class="cap" d="M4.2 21.2V12.6L10.6 7.4l6.4 5.2v8.6z"/><path class="cruz" d="M10.6 2.2v5.6M8.7 4.1h3.8"/><path class="pta" d="M8.9 21.2v-3.5a1.7 1.7 0 0 1 3.4 0v3.5z"/></svg><span>Hoy hay misa</span></a>
-  <div class="seg tabs"><span class="pill-ind"></span><a href="#inicio" data-grp="inicio">Inicio</a><a href="#cerca" data-grp="misas">Horarios de misa</a><a href="#retiros" data-grp="retiros">Retiros</a></div>
+  <div class="seg tabs"><span class="pill-ind"></span><a href="#inicio" data-grp="inicio">Inicio</a><a href="#cerca" data-grp="misas">Horarios de misa</a><a href="#oraciones" data-grp="oraciones">Oraciones</a><a href="#retiros" data-grp="retiros">Retiros</a></div>
   <button class="icon-btn" id="theme" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
 </div></nav>
 <nav class="subnav" id="subnav" aria-label="Horarios de misa"><div class="sub tabs"><span class="pill-ind"></span><a href="#cerca">Cerca de mí</a><a href="#semana">Esta semana</a><a href="#favoritas">Favoritas</a><a href="#fuentes">Fuentes</a></div></nav>
 
 <nav class="subnav" id="subnav-ret" aria-label="Retiros"><div class="sub tabs"><span class="pill-ind"></span><a href="#retiros" data-t="retiros">Retiros</a><a href="#retiros/calendario" data-t="calendario">Calendario</a><a href="#retiros/curas" data-t="curas">Sacerdotes</a><a href="#retiros/espacios" data-t="espacios">Espacios</a><a href="#retiros/mensajes" data-t="mensajes">Mensajes <b id="rt-badge" class="rtb" hidden>0</b></a><a href="#retiros/panel" data-t="panel" id="rt-cuenta">Entrar</a></div></nav>
-<nav class="tabbar" aria-label="Secciones"><div class="tabin tabs"><span class="pill-ind"></span><a href="#inicio" class="tb" data-grp="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Inicio</span></a><a href="#cerca" class="tb" data-grp="misas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horarios</span></a><a href="#retiros" class="tb" data-grp="retiros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 10 8l3.5 6 2-3 4.5 8.5z"/><circle cx="17" cy="6" r="2"/></svg><span>Retiros</span></a></div></nav>
+<nav class="tabbar" aria-label="Secciones"><div class="tabin tabs"><span class="pill-ind"></span><a href="#inicio" class="tb" data-grp="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Inicio</span></a><a href="#cerca" class="tb" data-grp="misas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horarios</span></a><a href="#oraciones" class="tb" data-grp="oraciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v4.5M9.8 4.7h4.4"/><circle cx="12" cy="11" r="1.5"/><circle cx="7.6" cy="13.2" r="1.5"/><circle cx="16.4" cy="13.2" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg><span>Oraciones</span></a><a href="#retiros" class="tb" data-grp="retiros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 10 8l3.5 6 2-3 4.5 8.5z"/><circle cx="17" cy="6" r="2"/></svg><span>Retiros</span></a></div></nav>
 <section id="v-inicio" hidden>
 <div style="font-family:'Instrument Sans',system-ui,sans-serif;color:#24151A;background:#FAF6F2;overflow:hidden">
 
@@ -992,6 +1114,8 @@ body[data-grp=retiros]:has(#v-retiros.rt-cerrado) #subnav-ret{filter:blur(2px);o
     <div id="fbody"></div>
   </section>
 
+  <section id="v-oraciones" hidden><div id="or" class="or"></div></section>
+
   <section id="v-retiros" hidden><div id="rt" class="rt"></div></section>
 
   <section id="v-fuentes" hidden>
@@ -1024,6 +1148,7 @@ body[data-grp=retiros]:has(#v-retiros.rt-cerrado) #subnav-ret{filter:blur(2px);o
 <script src="vendor/leaflet-1.9.4.js"></script>
 <script src="geo.js"></script>
 <script src="data/indice.js"></script>
+<script src="oraciones.js"></script>
 <script src="retiros.js"></script>
 <script src="app.js"></script>
 </body>

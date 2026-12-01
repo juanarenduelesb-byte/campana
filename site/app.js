@@ -9,7 +9,7 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const pad=n=>String(n).padStart(2,'0');
 
 // ---------- almacenamiento (solo con consentimiento) ----------
-const PFX='campana.', PREFS=['theme','fav','rad','filt','ord'];   // el prefijo se mantiene para no perder lo ya guardado
+const PFX='campana.', PREFS=['theme','fav','rad','filt','ord','or'];   // el prefijo se mantiene para no perder lo ya guardado
 const store=k=>(k==='theme'||k==='fav')?localStorage:sessionStorage;
 function CONSENT(){try{const c=JSON.parse(localStorage.getItem(PFX+'consent'));if(c&&Date.now()-c.t<365*864e5)return c}catch(e){}return null}
 function setConsent(pref){try{localStorage.setItem(PFX+'consent',JSON.stringify({pref:!!pref,t:Date.now(),v:1}))}catch(e){}
@@ -540,10 +540,10 @@ function render(){
   if(VIEW==='fuentes')renderFuentes();
   renderKpis();
 }
-const MISAS=['cerca','semana','favoritas','fuentes'], VIEWS=['inicio'].concat(MISAS,['retiros']); let GPSTRY=false;
+const MISAS=['cerca','semana','favoritas','fuentes'], VIEWS=['inicio'].concat(MISAS,['oraciones','retiros']); let GPSTRY=false;
 function route_(){
   const full=decodeURI((location.hash||'#inicio').slice(1)), h=full.split(/[?\/#]/)[0]; VIEW=VIEWS.includes(h)?h:(h?'cerca':'inicio');
-  const grp=VIEW==='retiros'||VIEW==='inicio'?VIEW:'misas'; document.body.dataset.grp=grp;
+  const grp=VIEW==='retiros'||VIEW==='inicio'||VIEW==='oraciones'?VIEW:'misas'; document.body.dataset.grp=grp;
   VIEWS.forEach(v=>$('#v-'+v).hidden=v!==VIEW);
   document.querySelectorAll('.tabs a').forEach(a=>{const on=a.dataset.grp?a.dataset.grp===grp:a.getAttribute('href')==='#'+VIEW;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const tool=VIEW==='cerca'||VIEW==='semana'; $('#tool').hidden=!tool; $('#quick').hidden=!tool;
@@ -551,6 +551,7 @@ function route_(){
   if(tool&&!GPSTRY){GPSTRY=true;gps(true)} // la ubicación se pide al entrar en Horarios, no en Inicio
   document.title=VIEW==='inicio'?'Hoy hay misa · La próxima misa, cerca de ti':VIEW==='retiros'?'Retiros · Hoy hay misa':'Hoy hay misa · Horarios de misa cerca de ti';
   if(VIEW==='retiros'){scrollTo(0,0);RT.route(full.slice(8).replace(/^\//,''))}
+  if(VIEW==='oraciones')OR.route(full.slice(10).replace(/^\//,''));else if(window.OR)OR.stop();
   kick();render();moveInd();
 }
 
