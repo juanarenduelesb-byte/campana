@@ -528,10 +528,10 @@ function render(){
   if(VIEW==='favoritas')renderFavs();
   renderKpis();
 }
-const MISAS=['cerca','semana','favoritas'], VIEWS=['inicio'].concat(MISAS,['evangelio','oraciones','retiros']); let GPSTRY=false;
+const MISAS=['cerca','semana','favoritas'], VIEWS=['inicio'].concat(MISAS,['evangelio','oraciones','aprender','retiros']); let GPSTRY=false;
 function route_(){
   const full=decodeURI((location.hash||'#inicio').slice(1)), h=full.split(/[?\/#]/)[0]; VIEW=VIEWS.includes(h)?h:(h?'cerca':'inicio');
-  const grp=VIEW==='retiros'||VIEW==='inicio'||VIEW==='oraciones'||VIEW==='evangelio'?VIEW:'misas'; document.body.dataset.grp=grp;
+  const grp=VIEW==='retiros'||VIEW==='inicio'||VIEW==='oraciones'||VIEW==='evangelio'||VIEW==='aprender'?VIEW:'misas'; document.body.dataset.grp=grp;
   VIEWS.forEach(v=>$('#v-'+v).hidden=v!==VIEW);
   document.querySelectorAll('.tabs a').forEach(a=>{const on=a.dataset.grp?a.dataset.grp===grp:a.getAttribute('href')==='#'+VIEW;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const tool=VIEW==='cerca'||VIEW==='semana'; $('#tool').hidden=!tool; $('#quick').hidden=!tool;
@@ -540,6 +540,7 @@ function route_(){
   document.title=VIEW==='inicio'?'Hoy hay misa · ¿Dónde hay misa hoy?':VIEW==='retiros'?'Retiros · Hoy hay misa':'Hoy hay misa · Horarios de misa cerca de ti';
   if(VIEW==='retiros'){scrollTo(0,0);RT.route(full.slice(8).replace(/^\//,''))}
   if(VIEW==='evangelio')EV.route(full.slice(10).replace(/^\//,''));else if(window.EV)EV.stop();
+  if(VIEW==='aprender')AP.route(full.slice(9).replace(/^\//,''));
   if(VIEW==='oraciones')OR.route(full.slice(10).replace(/^\//,''));else if(window.OR)OR.stop();
   kick();render();moveInd();
 }

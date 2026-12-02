@@ -8,7 +8,7 @@ document.querySelectorAll('body *').forEach(e=>{const s=getComputedStyle(e);if(s
  const r=e.getBoundingClientRect(); if(!r.width||!r.height)return;
  const t=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ');
  if(t.length>12 && r.width<90 && r.height>110)out.push('SQUISH '+e.tagName+'.'+e.className+' "'+t.slice(0,30)+'" '+Math.round(r.width)+'x'+Math.round(r.height));
- if(r.right>W+2 && s.position!=='fixed' && !e.closest('.leaflet-container,.chips,.qrow,.days,.rt-tablew,[style*=overflow]'))out.push('OUT '+e.tagName+'.'+String(e.className).slice(0,30)+' r='+Math.round(r.right));});
+ if(r.right>W+2 && s.position!=='fixed' && !e.closest('.leaflet-container,.chips,.qrow,.days,.rt-tablew,.ap-shelf,.ap-deck,.ap-flip,[style*=overflow]'))out.push('OUT '+e.tagName+'.'+String(e.className).slice(0,30)+' r='+Math.round(r.right));});
 return [...new Set(out)].slice(0,12)}"""
 async def main():
   async with async_playwright() as p:
@@ -19,7 +19,7 @@ async def main():
       await pg.goto('http://localhost:8799/#inicio'); await pg.wait_for_timeout(900)
       try: await pg.click('text=Rechazar',timeout=1500)
       except: pass
-      for h in ['inicio','cerca','semana','favoritas','evangelio','oraciones','oraciones/rosario','oraciones/o/angelus','retiros']:
+      for h in ['inicio','cerca','semana','favoritas','evangelio','oraciones','oraciones/rosario','oraciones/o/angelus','retiros','aprender','aprender/historia/noe','aprender/mandamientos','aprender/sacramentos','aprender/misa','aprender/creemos']:
         await pg.goto('http://localhost:8799/#'+h); await pg.wait_for_timeout(1800)
         r=await pg.evaluate(JS)
         if r: print(w,h,r)
