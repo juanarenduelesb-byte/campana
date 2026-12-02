@@ -6,7 +6,7 @@ los más próximos en el calendario, y marca "a": 1 en site/data/ev/<clave>.json
 Cada audio: «Lectura del santo Evangelio según san …» + texto + «Palabra del Señor.»
 Se comprime a MP3 mono de 32 kbps (voz), que pesa poco y se oye bien.
 """
-import argparse, base64, datetime as dt, json, os, re, subprocess, sys, tempfile, urllib.request
+import argparse, base64, time, urllib.error, datetime as dt, json, os, re, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,8 +31,13 @@ def tts(texto):
                        'audioConfig': {'audioEncoding': 'MP3', 'speakingRate': 0.95}}).encode()
     req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', body,
                                  {'content-type': 'application/json', 'x-goog-api-key': KEY})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return base64.b64decode(json.load(r)['audioContent'])
+    for intento in range(5):  # la red a veces corta: se reintenta
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return base64.b64decode(json.load(r)['audioContent'])
+        except (OSError, urllib.error.URLError) as e:
+            if intento == 4 or getattr(e, 'code', 0) in (400, 403): raise
+            time.sleep(3 * (intento + 1))
 
 def trozos(texto, maxb=4200):
     """La API admite unos 5000 bytes por petición: se corta por frases."""
