@@ -45,6 +45,9 @@ for (const y of AÑOS) {
     if (!L.GOSPEL && C.GOSPEL) { L = C; C = {}; }
     // Solemnidades con misa de la víspera o de la noche, y el Jueves Santo: la principal es la del día / la de la Cena del Señor.
     if (C.GOSPEL && (d.rank === 'SOLEMNITY' || d.id === 'holy_thursday' || d.id === 'palm_sunday_of_the_passion_of_the_lord')) { const t = L; L = { ...C }; C = t; }
+    // Erratas del índice de lecturas.
+    if (d.id === 'catherine_of_siena_virgin') L = { FIRSTLECTURE: '1 Jn 1, 5 - 2, 2: _La sangre de Jesús nos limpia los pecados._', PSALM: 'Sal 102, 1-4.8-9.13-14.17-18: _Bendice, alma mía, al Señor._', GOSPEL: 'Mt 11, 25-30: _Has escondido estas cosas a los sabios y entendidos y se las has revelado a la gente sencilla._' };
+    if (L.GOSPEL && !/^(Mt|Mc|Lc|Jn) /.test(L.GOSPEL.replace(/^[^\n]*:\s*\n/, ''))) miss.push(date + ' ' + d.id + ' (no es un evangelio)');
     if (!L.GOSPEL) miss.push(date + ' ' + d.id);
     out[date] = { id: d.id, nombre: d.name, rango: d.rank, color: d.colors?.[0], tiempo: d.seasons?.[0], ciclo: d.cycles?.sundayCycle, opt, l: L, c: Object.keys(C).length ? C : undefined, fer: d.weekday ? d.weekday.name : undefined };
   }

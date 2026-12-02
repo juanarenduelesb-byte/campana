@@ -551,7 +551,7 @@ function route_(){
   if(tool&&!GPSTRY){GPSTRY=true;gps(true)} // la ubicación se pide al entrar en Horarios, no en Inicio
   document.title=VIEW==='inicio'?'Hoy hay misa · La próxima misa, cerca de ti':VIEW==='retiros'?'Retiros · Hoy hay misa':'Hoy hay misa · Horarios de misa cerca de ti';
   if(VIEW==='retiros'){scrollTo(0,0);RT.route(full.slice(8).replace(/^\//,''))}
-  if(VIEW==='evangelio')EV.route(full.slice(10).replace(/^\//,''));
+  if(VIEW==='evangelio')EV.route(full.slice(10).replace(/^\//,''));else if(window.EV)EV.stop();
   if(VIEW==='oraciones')OR.route(full.slice(10).replace(/^\//,''));else if(window.OR)OR.stop();
   kick();render();moveInd();
 }

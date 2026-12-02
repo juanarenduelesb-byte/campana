@@ -18,6 +18,24 @@ const TIEMPO = {ADVENT:'Adviento', CHRISTMAS_TIME:'Navidad', LENT:'Cuaresma', PA
 const RANGO = {SOLEMNITY:'Solemnidad', FEAST:'Fiesta', MEMORIAL:'Memoria', OPTIONAL_MEMORIAL:'Memoria libre', SUNDAY:'Domingo', WEEKDAY:'Feria'};
 const LIBRO = {Mt:'san Mateo', Mc:'san Marcos', Lc:'san Lucas', Jn:'san Juan'};
 
+const clave = t => { let h = 0x811c9dc5; for (const ch of t.trim()) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+const TXT = {};
+const texto = ref => TXT[ref] || (TXT[ref] = fetch('data/ev/' + clave(ref) + '.json').then(r => r.ok ? r.json() : null).catch(() => { delete TXT[ref]; return null; }));
+// Párrafos: se corta tras un versículo que acaba en punto si el párrafo ya es largo.
+function parrafos(v) {
+ const P = []; let cur = [], len = 0, cap = null;
+ for (const [c, n, t] of v) {
+  if (cap !== null && c !== cap && cur.length) { P.push(cur); cur = []; len = 0; }
+  cur.push([c, n, t]); len += t.length; cap = c;
+  if (len > 420 && /[.?!»]$/.test(t)) { P.push(cur); cur = []; len = 0; }
+ }
+ if (cur.length) P.push(cur);
+ return P;
+}
+const fmtT = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+let AU = null;
+function para() { if (AU) { AU.pause(); AU = null; } }
+
 const CACHE = {};
 function año(y) {
  if (!CACHE[y]) CACHE[y] = fetch('data/liturgia/' + y + '.json').then(r => r.ok ? r.json() : {}).catch(() => { delete CACHE[y]; return {}; });
@@ -45,6 +63,9 @@ const I = {
  ext:'<svg class="ic" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/></svg>',
  comp:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 13v6h14v-6"/></svg>',
  misa:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>',
+ oir:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>',
+ pausa:'<svg class="ic" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>',
+ play:'<svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
  cal:'<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
  ros:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2.5v4.5M9.8 4.7h4.4"/><circle cx="12" cy="11" r="1.5"/><circle cx="7.6" cy="13.2" r="1.5"/><circle cx="16.4" cy="13.2" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>',
 };
@@ -85,17 +106,23 @@ async function render(iso) {
   <p class="ev-cel">${esc(x.n)}</p>
 
   <article class="ev-card">
-   <p class="ev-lab">${sabSanto ? 'Evangelio de la Vigilia pascual, por la noche' : 'Evangelio' + (libroDe(ref) ? ' según ' + libroDe(ref) : '')}</p>
+   <p class="ev-lab">${sabSanto ? 'Evangelio de la Vigilia pascual, por la noche' : (libroDe(ref) ? 'Lectura del santo Evangelio según ' + libroDe(ref) : 'Evangelio')}</p>
    <h2 class="ev-tit">«${esc(tit.replace(/[.]$/, ''))}»</h2>
    <p class="ev-ref">${esc(ref)}</p>
    <div class="ev-acts">
-    <a class="btn pri" href="${dominicos(iso)}" target="_blank" rel="noopener">${I.libro}Leer el Evangelio completo</a>
+    <button class="btn pri" type="button" id="ev-oir" hidden>${I.oir}Escuchar</button>
     <button class="btn" type="button" id="ev-comp">${I.comp}Compartir</button>
    </div>
-   <p class="ev-fuente">El texto oficial de la Conferencia Episcopal Española, con un comentario, lo publican cada día los dominicos en dominicos.org.</p>
+   <div class="ev-player" id="ev-player" hidden>
+    <button type="button" class="ev-pp" id="ev-pp" aria-label="Pausa">${I.pausa}</button>
+    <input type="range" id="ev-pos" min="0" max="1000" value="0" aria-label="Posición">
+    <span class="ev-tm" id="ev-tm">0:00</span>
+   </div>
+   <div class="ev-texto" id="ev-texto"><p class="ev-cargando">Cargando el Evangelio…</p></div>
+   <p class="ev-fuente">Traducción de la Biblia de Torres Amat (1825), de dominio público, con la ortografía actual. En misa se proclama la traducción oficial de la Conferencia Episcopal Española, que puedes leer en <a href="${dominicos(iso)}" target="_blank" rel="noopener">dominicos.org</a>.</p>
   </article>
 
-  ${x.alt ? `<p class="ev-alt"><b>${otraLabel(x)}:</b> ${esc(x.alt[0])} — «${esc(x.alt[1].replace(/[.]$/, ''))}»</p>` : ''}
+  ${x.alt ? `<details class="ev-altd"><summary><b>${otraLabel(x)}:</b> ${esc(x.alt[0])} — «${esc(x.alt[1].replace(/[.]$/, ''))}»</summary><div class="ev-texto" id="ev-alttexto"></div></details>` : ''}
   ${x.op ? `<p class="ev-alt"><b>Hoy también se puede celebrar:</b> ${x.op.map(esc).join(' · ')}</p>` : ''}
 
   ${lect.length ? `<section class="ev-sec"><h3>Lecturas del día</h3><ol class="ev-lects">${lect.map(([k, v]) => `<li><span>${k}</span><b>${esc(v[0])}</b>${v[1] ? `<em>${esc(v[1])}</em>` : ''}</li>`).join('')}<li class="ev-is"><span>Evangelio</span><b>${esc(ref)}</b><em>${esc(tit)}</em></li></ol></section>` : ''}
@@ -107,6 +134,30 @@ async function render(iso) {
 
   <section class="ev-sec"><h3>Próximos días</h3><ol class="ev-sem">${semana.map(([d, z]) => z && z.ev ? `<li><a href="#evangelio/${d}"${d === iso ? ' aria-current="date"' : ''}><i style="background:${(COLOR[z.co] || [0, '#bbb'])[1]}"></i><span class="ev-sd">${cap(fmt(d, {weekday:'short'}).replace('.', ''))} ${fmt(d, {day:'numeric'})}</span><span class="ev-sn">${esc(z.n)}</span><b>${esc(z.ev[0])}</b></a></li>` : '').join('')}</ol></section>`;
  document.title = (esHoy ? 'Evangelio de hoy' : 'Evangelio del ' + fmt(iso, {day:'numeric', month:'long'})) + ' · ' + ref + ' · Hoy hay misa';
+ para();
+ const pinta = (d, el) => { el.innerHTML = d ? parrafos(d.v).map(p => '<p>' + p.map(([c, n, t], i) => `<sup>${i === 0 && n === 1 || (i > 0 && p[i - 1][0] !== c) ? c + ',' : ''}${n}</sup>${esc(t)}`).join(' ') + '</p>').join('') + '<p class="ev-pal">Palabra del Señor.</p>' : '<p class="ev-cargando">No he podido cargar el texto. Prueba a recargar la página.</p>'; };
+ texto(ref).then(d => {
+  if (tok !== TOK) return;
+  pinta(d, $('#ev-texto'));
+  if (d && d.a) {
+   const b = $('#ev-oir'); b.hidden = false;
+   b.onclick = () => {
+    if (!AU) {
+     AU = new Audio('audio/ev/' + clave(ref) + '.mp3');
+     const pp = $('#ev-pp'), pos = $('#ev-pos'), tm = $('#ev-tm');
+     $('#ev-player').hidden = false; b.hidden = true;
+     const icono = () => { pp.innerHTML = AU && !AU.paused ? I.pausa : I.play; pp.setAttribute('aria-label', AU && !AU.paused ? 'Pausa' : 'Seguir'); };
+     AU.ontimeupdate = () => { if (!AU) return; if (AU.duration) pos.value = Math.round(AU.currentTime / AU.duration * 1000); tm.textContent = fmtT(AU.currentTime) + ' / ' + fmtT(AU.duration); };
+     AU.onplay = AU.onpause = icono; AU.onended = () => { pos.value = 0; icono(); };
+     pp.onclick = () => { if (!AU) return; AU.paused ? AU.play() : AU.pause(); };
+     pos.oninput = () => { if (AU && AU.duration) AU.currentTime = pos.value / 1000 * AU.duration; };
+    }
+    AU.play().catch(() => {});
+   };
+  }
+ });
+ const det = document.querySelector('.ev-altd');
+ if (det) det.addEventListener('toggle', () => { if (det.open && !det.dataset.ok) { det.dataset.ok = 1; texto(x.alt[0]).then(d => pinta(d, $('#ev-alttexto'))); } });
  $('#ev-fecha').onchange = e => { if (e.target.value) location.hash = 'evangelio/' + e.target.value; };
  $('#ev-comp').onclick = async () => {
   const url = 'https://hoyhaymisa.es/#evangelio' + (esHoy ? '' : '/' + iso);
@@ -134,5 +185,5 @@ function route(sub) {
  render(m ? sub : null);
  window.scrollTo(0, 0);
 }
-return { route, hoy: hoyISO };
+return { route, hoy: hoyISO, stop: para };
 })();
