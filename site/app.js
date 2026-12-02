@@ -641,6 +641,21 @@ document.addEventListener('click',e=>{
   if(VIEW!=='alabanza')location.hash='alabanza';else renderAl();
 });
 
+// ---------- comentarios del pie ----------
+(()=>{const f=$('#cform');if(!f)return;
+  f.onsubmit=async e=>{e.preventDefault();const err=$('#cerr'),bad=m=>{err.textContent=m;err.hidden=false};err.hidden=true;
+    const b={nombre:$('#cnom').value,email:$('#cema').value.trim(),tipo:$('#ctip').value,mensaje:$('#cmen').value,acepto:$('#cacc').checked,web:$('#cweb').value,pagina:location.hash||'#inicio'};
+    if(b.mensaje.trim().length<5)return bad('Escribe tu comentario.');
+    if(b.email&&!/^\S+@\S+\.\S+$/.test(b.email))return bad('Revisa el email, o déjalo vacío.');
+    if(!b.acepto)return bad('Marca la casilla de privacidad para poder enviarlo.');
+    const btn=$('#csend');btn.disabled=true;btn.textContent='Enviando…';
+    try{const r=await fetch('/api/comentarios',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}),d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.ok)throw new Error(d.error||'No se ha podido enviar. Inténtalo de nuevo o escríbeme al correo.');
+      f.reset();$('#cok').hidden=false;btn.textContent='Enviar otro comentario';btn.disabled=false;
+    }catch(x){btn.disabled=false;btn.textContent='Enviar comentario';bad(x.message)}};
+  f.oninput=()=>{$('#cok').hidden=true};
+})();
+
 // ---------- render general ----------
 function render(){
   compute(); renderQuick();

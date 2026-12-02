@@ -1423,6 +1423,18 @@ body:not([data-grp=inicio]) .entre{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ordsel select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E0919A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}}
 .ordsel select:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 @media(max-width:700px){.ordsel{margin-left:0;width:100%;min-width:0;display:grid;grid-template-columns:auto 1fr;gap:6px 8px;padding:10px 10px 10px 12px;font-size:14px}.ordsel select{grid-column:1/-1;width:100%;font-size:16px;padding:12px 38px 12px 12px;text-overflow:ellipsis}}
+.mision-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:8px}.mision-o{color:var(--muted);font-size:15px}
+.mision-f{display:grid;gap:12px;margin-top:18px;padding-top:20px;border-top:1px solid var(--line);max-width:760px}
+.mision-f label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.mision-f input[type=text],.mision-f input[type=email],.mision-f select,.mision-f textarea{width:100%;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mision-f textarea{resize:vertical;min-height:110px}
+.mision-f input:focus-visible,.mision-f select:focus-visible,.mision-f textarea:focus-visible{outline:2px solid var(--wine);outline-offset:1px}
+.mision-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mision-f .mision-chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:14px}.mision-chk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--wine)}
+.mision-send{justify-self:start;min-height:50px;padding:0 24px;border-radius:12px;border:0;background:var(--wine);color:var(--wine-ink);font:inherit;font-weight:650;cursor:pointer}
+.mision-send:disabled{opacity:.6}
+.mision .mision-ok{margin:0;padding:12px 14px;border-radius:12px;background:var(--gold-t);color:var(--ink)}
+@media(max-width:640px){.mision-2{grid-template-columns:1fr}.mision-send{width:100%}}
 @media(prefers-reduced-motion:reduce){.ap *,.ap-fly{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1610,7 +1622,23 @@ body:not([data-grp=inicio]) .entre{display:none}
       <h2 id="misionT">Para que ir a misa y conocer a Dios sea fácil para todos.</h2>
       <p>Hoy hay misa nace para ayudar: que encontrar una misa, leer el Evangelio, rezar o aprender la fe esté al alcance de cualquiera, estés donde estés. Ojalá sirva para que más gente vaya a misa y conozca un poco más a Dios.</p>
       <p>¿Se te ocurre algo que mejoraría la web, o necesitas una herramienta para tu parroquia, tu comunidad o para ti? Escríbeme. Estoy abierto a añadirlo aquí o a hacerlo a medida para quien lo necesite: iglesias, sacerdotes, comunidades o particulares.</p>
-      <a class="mision-mail" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#106;&#117;&#97;&#110;&#97;&#114;&#101;&#110;&#100;&#117;&#101;&#108;&#101;&#115;&#98;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span>&#106;&#117;&#97;&#110;&#97;&#114;&#101;&#110;&#100;&#117;&#101;&#108;&#101;&#115;&#98;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</span></a>
+      <div class="mision-cta">
+        <a class="mision-mail" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#106;&#117;&#97;&#110;&#97;&#114;&#101;&#110;&#100;&#117;&#101;&#108;&#101;&#115;&#98;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span>&#106;&#117;&#97;&#110;&#97;&#114;&#101;&#110;&#100;&#117;&#101;&#108;&#101;&#115;&#98;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</span></a>
+        <span class="mision-o">o déjame un comentario aquí:</span>
+      </div>
+      <form class="mision-f" id="cform" novalidate>
+        <div class="mision-2">
+          <label><span>Tu nombre (opcional)</span><input type="text" id="cnom" maxlength="80" autocomplete="name"></label>
+          <label><span>Tu email (opcional, para poder responderte)</span><input type="email" id="cema" maxlength="160" autocomplete="email"></label>
+        </div>
+        <label><span>Sobre qué</span><select id="ctip"><option>Sugerencia o idea</option><option>Un horario está mal</option><option>Algo para mi parroquia o comunidad</option><option>Algo no funciona</option><option>Otro</option></select></label>
+        <label><span>Tu comentario</span><textarea id="cmen" rows="4" maxlength="3000" required placeholder="Cuéntame qué cambiarías, qué echas en falta o qué necesitas."></textarea></label>
+        <input type="text" id="cweb" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+        <label class="mision-chk"><input type="checkbox" id="cacc"><span>Acepto que se guarde mi comentario y, si lo dejo, mi email para responderme (ver <a href="legal.html#privacidad">privacidad</a>).</span></label>
+        <p class="eerr" id="cerr" role="alert" hidden></p>
+        <button type="submit" class="mision-send" id="csend">Enviar comentario</button>
+        <p class="mision-ok" id="cok" role="status" hidden><b>¡Gracias!</b> Lo he recibido. Si me has dejado tu email, te responderé.</p>
+      </form>
     </div>
   </section>
   <footer id="foot"></footer>

@@ -87,9 +87,21 @@
     const b=e.target.closest('[data-rep]'); if(!b)return; await apiU('POST','reportes/'+b.dataset.rep,{estado:b.dataset.e}); cargaU();
   };
   $('#demoBorrar').onclick=async()=>{if(!confirm('¿Borrar todos los contenidos de ejemplo de Retiros?'))return;const r=await apiU('POST','demo',{borrar:true});const d=await r.json();$('#demoMsg').textContent=d.ok?'Borrados ('+d.borrados+' cuentas de ejemplo).':'Error';};
-  function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('#t-cuentas').hidden=t!=='cuentas';$('#t-cambios').hidden=t!=='cambios';$('#t-reportes').hidden=t!=='reportes'}
+  // ---------- comentarios del pie de la web ----------
+  let CM=[];
+  async function cargaC(){const r=await fetch('/api/admin?t=comentarios',{headers:{authorization:'Bearer '+TOK}});if(!r.ok)return;CM=await r.json();pintaC()}
+  function pintaC(){
+    const nl=CM.filter(c=>!c.leido).length; $('#ctab').textContent='Comentarios'+(nl?' ('+nl+')':'');
+    $('#cmsg').textContent=CM.length?CM.length+' comentarios, '+nl+' sin leer':'Aún no hay comentarios.';
+    $('#clista').innerHTML=CM.map(c=>`<article class="c ${c.leido?'revertido':'activo'}"><h2><span>${esc(c.tipo)}</span><span class="tag ${c.leido?'revertido':'activo'}">${c.leido?'leído':'nuevo'}</span></h2>
+      <p style="white-space:pre-wrap;margin:0 0 10px">${esc(c.mensaje)}</p>
+      <dl><dt>Fecha</dt><dd>${fecha(c.creado)}</dd><dt>De</dt><dd>${esc(c.nombre||'Sin nombre')}${c.email?` · <a href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Re: tu comentario en Hoy hay misa')}">${esc(c.email)}</a>`:' · sin email'}</dd>${c.pagina?`<dt>Página</dt><dd>${esc(c.pagina)}</dd>`:''}<dt>Por correo</dt><dd>${c.enviado?'Sí':'No'}</dd></dl>
+      <button type="button" class="${c.leido?'':'sec'}" data-cm="${c.id}" data-l="${c.leido?0:1}">${c.leido?'Marcar como nuevo':'Marcar como leído'}</button></article>`).join('');
+  }
+  $('#clista').onclick=async e=>{const b=e.target.closest('[data-cm]');if(!b)return;b.disabled=true;await api('POST',{tabla:'comentarios',id:+b.dataset.cm,leido:b.dataset.l==='1'});cargaC()};
+  function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('#t-cuentas').hidden=t!=='cuentas';$('#t-cambios').hidden=t!=='cambios';$('#t-reportes').hidden=t!=='reportes';$('#t-comentarios').hidden=t!=='comentarios'}
   $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)};
   const carga0=carga;
-  carga=async function(){await carga0(); if(!$('#login').hidden)return; $('#tabs').hidden=false; tab(new URLSearchParams(location.search).get('t')||'cuentas'); cargaU()};
+  carga=async function(){await carga0(); if(!$('#login').hidden)return; $('#tabs').hidden=false; tab(new URLSearchParams(location.search).get('t')||'cuentas'); cargaU(); cargaC()};
   if(TOK)carga();
 })();
