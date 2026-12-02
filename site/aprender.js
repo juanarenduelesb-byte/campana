@@ -28,21 +28,21 @@ const H = [
   'La gente se había olvidado de Dios y hacía mucho mal. Pero Noé era un hombre bueno y escuchaba a Dios.',
   'Dios le pidió que construyera un arca enorme y que entrara en ella con su familia y una pareja de cada animal.',
   'Llovió durante cuarenta días y cuarenta noches. El agua lo cubrió todo, pero el arca flotaba a salvo.',
-  'Cuando las aguas bajaron, una paloma volvió con una rama de olivo. Dios puso un arcoíris en el cielo como señal de su alianza: nunca dejaría solos a los hombres.'],
+  'Cuando las aguas bajaron, una paloma volvió con una rama de olivo. Dios puso un arcoíris en el cielo como señal de su alianza: nunca más habría un diluvio que destruyera la tierra.'],
   ens:'Dios cuida de quienes confían en Él, y siempre cumple sus promesas.',
   q:[['¿Qué trajo la paloma a Noé?',['Una piedra','Una rama de olivo','Una flor'],1],['¿Qué señal puso Dios en el cielo?',['Una estrella','Un arcoíris','Una nube'],1]]},
- {id:'abraham', at:1, t:'Abraham y las estrellas', ref:'Génesis 12–15', img:'abraham', s:[
-  'Abraham vivía con su mujer, Sara, en una ciudad llamada Ur. Ya eran mayores y no tenían hijos.',
+ {id:'abraham', at:1, t:'Abraham y las estrellas', ref:'Génesis 12–21', img:'abraham', s:[
+  'Abraham y su mujer, Sara, ya eran mayores y no tenían hijos.',
   'Un día Dios le habló: «Sal de tu tierra y ve al país que yo te mostraré». Abraham se fio de Dios y se puso en camino, sin saber a dónde iba.',
   'Una noche Dios le sacó de su tienda y le dijo: «Mira al cielo y cuenta las estrellas, si puedes. Así de numerosa será tu familia».',
   'Abraham creyó a Dios. Y Dios cumplió: Sara tuvo un hijo, Isaac. Por eso llamamos a Abraham «nuestro padre en la fe».'],
   ens:'Tener fe es fiarse de Dios aunque no lo veamos todo claro.',
   q:[['¿Qué le pidió Dios a Abraham que contara?',['Las ovejas','Las estrellas','Los granos de arena de su tienda'],1],['¿Cómo se llamó el hijo de Abraham y Sara?',['Isaac','José','David'],0]]},
- {id:'jose', at:1, t:'José y sus hermanos', ref:'Génesis 37–45', img:'jose', s:[
+ {id:'jose', at:1, t:'José y sus hermanos', ref:'Génesis 37–50', img:'jose', s:[
   'Jacob tenía doce hijos, y regaló a José una túnica preciosa de muchos colores. Sus hermanos sintieron mucha envidia.',
   'Tanta envidia le tenían que lo vendieron a unos mercaderes, que se lo llevaron a Egipto.',
   'En Egipto, Dios estuvo con José. Explicó los sueños del faraón, que lo nombró el hombre más importante del país después de él.',
-  'Años después llegó el hambre y sus hermanos fueron a Egipto a pedir comida. José los reconoció, lloró y los abrazó: «Os perdono. Dios lo convirtió todo en bien».'],
+  'Años después llegó el hambre y sus hermanos fueron a Egipto a pedir comida. José los reconoció, lloró y los abrazó. Los perdonó y les dijo que Dios había sacado bien del mal que le hicieron.'],
   ens:'El perdón es más fuerte que la envidia. Dios saca bien incluso de lo malo.',
   q:[['¿Qué regaló Jacob a José?',['Un caballo','Una túnica de colores','Una corona'],1],['¿Qué hizo José cuando volvió a ver a sus hermanos?',['Los castigó','Los perdonó y los abrazó','Se escondió'],1]]},
  {id:'moises', at:1, t:'Moisés y el mar Rojo', ref:'Éxodo 14', img:'moises', s:[
@@ -62,7 +62,7 @@ const H = [
  {id:'jonas', at:1, t:'Jonás y el gran pez', ref:'Jonás 1–3', img:'jonas', s:[
   'Dios pidió a Jonás que fuera a la ciudad de Nínive a decir a la gente que cambiara de vida. Pero Jonás no quiso y se subió a un barco que iba justo al lado contrario.',
   'En el mar se levantó una gran tormenta. Jonás supo que era por huir de Dios y pidió que lo echaran al agua. Y la tormenta se calmó.',
-  'Un pez enorme se tragó a Jonás. Pasó tres días dentro rezando a Dios y pidiéndole perdón.',
+  'Un pez enorme se tragó a Jonás. Pasó tres días y tres noches dentro, rezando a Dios.',
   'El pez lo dejó en la playa, y esta vez Jonás obedeció. La gente de Nínive le escuchó, cambió de vida y Dios la perdonó.'],
   ens:'No podemos escondernos de Dios, y Él siempre nos da otra oportunidad.',
   q:[['¿A qué ciudad tenía que ir Jonás?',['A Nínive','A Belén','A Roma'],0],['¿Cuántos días pasó Jonás dentro del pez?',['Uno','Tres','Cuarenta'],1]]},
@@ -73,7 +73,7 @@ const H = [
   'María respondió: «Aquí está la esclava del Señor. Hágase en mí según tu palabra». Con su «sí», Dios vino al mundo.'],
   ens:'María nos enseña a decirle «sí» a Dios con confianza. Por eso rezamos el Avemaría.',
   q:[['¿Cómo se llamaba el ángel que visitó a María?',['Miguel','Gabriel','Rafael'],1],['¿Qué nombre tenía que ponerle María al niño?',['Juan','Jesús','José'],1]]},
- {id:'navidad', t:'Nace Jesús', ref:'Lucas 2', img:'navidad', s:[
+ {id:'navidad', t:'Nace Jesús', ref:'Lucas 2 · Mateo 2', img:'navidad', s:[
   'María y José viajaron a Belén. No encontraron sitio en la posada y se refugiaron en un establo.',
   'Allí nació Jesús, el Hijo de Dios. María lo envolvió en pañales y lo acostó en un pesebre.',
   'Unos ángeles anunciaron a los pastores: «Os ha nacido un Salvador». Los pastores corrieron a verlo.',
@@ -104,7 +104,7 @@ const H = [
  {id:'panes', t:'Los panes y los peces', ref:'Juan 6', img:'panes', s:[
   'Una gran multitud seguía a Jesús para escucharle. Se hizo tarde y no tenían nada que comer.',
   'Un muchacho tenía cinco panes y dos peces. «¿Qué es esto para tanta gente?», dijeron los discípulos.',
-  'Jesús tomó los panes, dio gracias a Dios y los repartió. Comieron más de cinco mil hombres, y todos quedaron saciados.',
+  'Jesús tomó los panes, dio gracias a Dios y los repartió. Comieron unos cinco mil hombres, y todos quedaron saciados.',
   'Con lo que sobró llenaron doce cestos. Lo poco que el muchacho compartió, en manos de Jesús, fue suficiente para todos.'],
   ens:'Cuando compartimos lo que tenemos, aunque sea poco, Jesús lo multiplica.',
   q:[['¿Cuántos panes tenía el muchacho?',['Dos','Cinco','Doce'],1],['¿Cuántos cestos sobraron?',['Doce','Tres','Ninguno'],0]]},
@@ -116,10 +116,10 @@ const H = [
   ens:'Mi prójimo es cualquiera que me necesite, aunque no lo conozca.',
   q:[['¿Quién ayudó al hombre herido?',['El sacerdote','Un samaritano','Los ladrones'],1],['¿Qué nos pide Jesús al terminar la historia?',['Que tengamos cuidado en el camino','Que hagamos lo mismo','Que no hablemos con extranjeros'],1]]},
  {id:'oveja', t:'La oveja perdida', ref:'Lucas 15', img:'oveja', s:[
-  'Un pastor tenía cien ovejas y las cuidaba una a una. Las conocía a todas por su nombre.',
-  'Una tarde, al contarlas, vio que faltaba una. ¡Se había perdido!',
-  'El pastor dejó a las noventa y nueve en lugar seguro y salió a buscarla por los montes hasta que la encontró.',
-  'Muy contento, se la puso sobre los hombros y la llevó a casa. Llamó a sus amigos: «¡Alegraos conmigo, he encontrado mi oveja!».'],
+  'Un pastor tenía cien ovejas y las cuidaba todas.',
+  'Un día se dio cuenta de que faltaba una. ¡Se había perdido!',
+  'El pastor dejó a las noventa y nueve y fue a buscar la que se había perdido hasta que la encontró.',
+  'Muy contento, se la puso sobre los hombros y la llevó a casa. Llamó a sus amigos y vecinos: «¡Alegraos conmigo, he encontrado la oveja que se me había perdido!».'],
   ens:'Jesús es el Buen Pastor. Cada uno de nosotros le importa muchísimo, y nos busca siempre.',
   q:[['¿Cuántas ovejas tenía el pastor?',['Diez','Cincuenta','Cien'],2],['¿Quién es el Buen Pastor?',['Jesús','El rey David','Moisés'],0]]},
  {id:'prodigo', t:'El hijo pródigo', ref:'Lucas 15', img:'prodigo', s:[
@@ -130,10 +130,10 @@ const H = [
   ens:'Dios es como ese padre: siempre nos espera y nos perdona cuando volvemos a Él.',
   q:[['¿Qué hizo el padre al ver volver a su hijo?',['Se enfadó','Corrió a abrazarlo','Le cerró la puerta'],1],['¿A quién se parece el padre de la parábola?',['A Dios, que perdona','A un rey enfadado','A un vecino'],0]]},
  {id:'zaqueo', t:'Zaqueo sube al árbol', ref:'Lucas 19', img:'zaqueo', s:[
-  'En Jericó vivía Zaqueo, un recaudador de impuestos muy rico. La gente no lo quería, porque se quedaba con dinero que no era suyo.',
-  'Zaqueo quería ver a Jesús, pero era bajito y había mucha gente. Así que corrió y se subió a un árbol.',
+  'En Jericó vivía Zaqueo, un recaudador de impuestos muy rico. Cobraba impuestos y la gente lo tenía por un pecador.',
+  'Zaqueo quería ver a Jesús, pero era bajito y había mucha gente. Así que corrió y se subió a un árbol, un sicómoro.',
   'Jesús pasó, miró hacia arriba y le dijo: «Zaqueo, baja enseguida, que hoy tengo que quedarme en tu casa».',
-  'Zaqueo bajó feliz y cambió de vida: «Daré la mitad de mis bienes a los pobres, y devolveré cuatro veces lo que haya robado».'],
+  'Zaqueo bajó feliz y cambió de vida: «Daré la mitad de mis bienes a los pobres, y si he engañado a alguien, le devolveré cuatro veces más».'],
   ens:'Jesús nos conoce por nuestro nombre y quiere entrar en nuestra vida para cambiarla.',
   q:[['¿Por qué se subió Zaqueo al árbol?',['Para coger fruta','Porque era bajito y quería ver a Jesús','Para esconderse'],1],['¿Qué hizo Zaqueo después de conocer a Jesús?',['Siguió igual','Compartió con los pobres y devolvió lo robado','Se fue de Jericó'],1]]},
  {id:'jueves', t:'La Última Cena', ref:'Lucas 22 · Juan 13', img:'jueves', s:[
@@ -142,7 +142,7 @@ const H = [
   'Tomó pan, dio gracias y dijo: «Esto es mi Cuerpo». Después tomó el cáliz: «Esta es mi Sangre».',
   '«Haced esto en memoria mía». Así nació la Eucaristía, que celebramos en cada Misa.'],
   ens:'En cada Misa Jesús se nos da de verdad en el pan y el vino consagrados.',
-  q:[['¿Qué hizo Jesús antes de la cena?',['Lavó los pies a sus amigos','Se fue a dormir','Cantó'],0],['¿Qué sacramento nació en la Última Cena?',['El Bautismo','La Eucaristía','El Matrimonio'],1]]},
+  q:[['¿Qué hizo Jesús con sus amigos durante la cena?',['Les lavó los pies','Se fue a dormir','Les dio una corona'],0],['¿Qué sacramento nació en la Última Cena?',['El Bautismo','La Eucaristía','El Matrimonio'],1]]},
  {id:'pascua', t:'¡Jesús ha resucitado!', ref:'Mateo 28 · Juan 20', img:'pascua', s:[
   'Jesús murió en la cruz el Viernes Santo y lo pusieron en un sepulcro cerrado con una gran piedra.',
   'El domingo, muy temprano, unas mujeres fueron al sepulcro. ¡La piedra estaba quitada!',
@@ -151,8 +151,8 @@ const H = [
   ens:'Jesús vive. Por eso el domingo es el día más importante de la semana para los cristianos.',
   q:[['¿Qué día resucitó Jesús?',['El viernes','El domingo','El lunes'],1],['¿Qué encontraron las mujeres en el sepulcro?',['La piedra quitada y el sepulcro vacío','A unos soldados dormidos','Un tesoro'],0]]},
  {id:'pentecostes', t:'Pentecostés', ref:'Hechos 2', img:'pentecostes', s:[
-  'Después de volver al cielo, Jesús prometió enviar a sus amigos el Espíritu Santo.',
-  'Los apóstoles estaban reunidos con María. De repente se oyó un ruido como de viento fuerte.',
+  'Antes de volver al cielo, Jesús prometió enviar a sus amigos el Espíritu Santo.',
+  'Los apóstoles estaban reunidos en Jerusalén; María, la madre de Jesús, rezaba con ellos. El día de Pentecostés se oyó de repente un ruido como de viento fuerte.',
   'Sobre cada uno se posó como una lengua de fuego, y quedaron llenos del Espíritu Santo.',
   'Salieron sin miedo a anunciar a Jesús, y gente de muchos países les entendía en su propia lengua. Así empezó la Iglesia.'],
   ens:'El Espíritu Santo nos da fuerza y valentía para vivir como cristianos.',
@@ -161,7 +161,7 @@ const H = [
 
 const MAND = [
  ['Amarás a Dios sobre todas las cosas.','Dios es lo primero en tu vida: le hablas, le das gracias y confías en Él.','Empezar el día diciéndole «gracias» a Dios.'],
- ['No tomarás el nombre de Dios en vano.','El nombre de Dios, de la Virgen y de los santos se dice con respeto y cariño.','No usar el nombre de Dios para enfadarte ni para jurar.'],
+ ['No tomarás el nombre de Dios en vano.','El nombre de Dios, de la Virgen y de los santos se dice con respeto y cariño.','No usar el nombre de Dios cuando te enfadas, ni jurar por Dios sin necesidad.'],
  ['Santificarás las fiestas.','Los domingos y las fiestas son para Dios y para la familia: vamos a Misa y descansamos.','Ir a Misa el domingo con tu familia.'],
  ['Honrarás a tu padre y a tu madre.','Quieres, obedeces y ayudas a tus padres y a quienes te cuidan.','Ayudar en casa sin que te lo pidan.'],
  ['No matarás.','La vida es un regalo de Dios: cuidas la tuya y la de los demás, y no haces daño a nadie.','No pegar ni insultar, y defender al que lo pasa mal.'],
@@ -177,7 +177,7 @@ const SAC = [
  {g:'Iniciación', n:'Bautismo', i:'agua', sig:'El agua', d:'Nos hace hijos de Dios y miembros de la Iglesia, y borra el pecado original. Es la puerta de los demás sacramentos.', q:'Normalmente, de bebés. Lo celebra el sacerdote o el diácono.'},
  {g:'Iniciación', n:'Confirmación', i:'aceite', sig:'El santo crisma y la imposición de manos', d:'El Espíritu Santo nos llena con sus dones para vivir como cristianos valientes.', q:'Al crecer. Normalmente lo celebra el obispo.'},
  {g:'Iniciación', n:'Eucaristía', i:'pan', sig:'El pan y el vino', d:'Jesús se nos da de verdad: el pan y el vino se convierten en su Cuerpo y su Sangre.', q:'En cada Misa. La primera vez es la Primera Comunión.'},
- {g:'Curación', n:'Penitencia', i:'abrazo', sig:'La absolución del sacerdote', d:'Dios nos perdona los pecados cuando nos arrepentimos y nos confesamos. ¡Como el padre del hijo pródigo!', q:'Siempre que lo necesites, con un sacerdote.'},
+ {g:'Curación', n:'Penitencia', i:'abrazo', sig:'La confesión de los pecados y la absolución del sacerdote', d:'Dios nos perdona los pecados cuando nos arrepentimos y nos confesamos. ¡Como el padre del hijo pródigo!', q:'Siempre que lo necesites, con un sacerdote.'},
  {g:'Curación', n:'Unción de enfermos', i:'aceite', sig:'El óleo de los enfermos', d:'Da fuerza, paz y consuelo a quien está enfermo o es muy mayor.', q:'Cuando alguien está grave o muy mayor. Lo celebra el sacerdote.'},
  {g:'Servicio', n:'Orden sacerdotal', i:'estola', sig:'La imposición de manos del obispo', d:'Consagra a diáconos, sacerdotes y obispos para servir a la Iglesia y celebrar los sacramentos.', q:'A quien Dios llama a ser sacerdote.'},
  {g:'Servicio', n:'Matrimonio', i:'anillos', sig:'El «sí, quiero» de los novios ante Dios', d:'Une a un hombre y una mujer para quererse toda la vida y formar una familia.', q:'Los novios se lo dan el uno al otro, ante el sacerdote.'},
@@ -187,7 +187,7 @@ const SACQ = [['¿Cuál es el signo del Bautismo?',['El agua','El pan','Los anil
 // La Misa: posturas: p = de pie, s = sentados, r = de rodillas
 const MISA = [
  {t:'Ritos iniciales', d:'Nos reunimos como familia de Dios.', x:[['Entrada','Se canta mientras el sacerdote entra.','p'],['Saludo','«En el nombre del Padre, y del Hijo, y del Espíritu Santo». Respondemos: «Amén».','p'],['Acto penitencial','Pedimos perdón: «Señor, ten piedad».','p'],['Gloria','Alabamos a Dios. Los domingos y fiestas, menos en Adviento y Cuaresma.','p']]},
- {t:'Liturgia de la Palabra', d:'Dios nos habla.', x:[['Lecturas','Escuchamos la Biblia. Al final: «Palabra de Dios» — «Te alabamos, Señor».','s'],['Salmo','Respondemos cantando o rezando.','s'],['Evangelio','Nos ponemos en pie y hacemos tres cruces: en la frente, la boca y el pecho.','p'],['Homilía','El sacerdote nos explica la Palabra de Dios.','s'],['Credo y peticiones','Decimos lo que creemos y rezamos por todos.','p']]},
+ {t:'Liturgia de la Palabra', d:'Dios nos habla.', x:[['Lecturas','Escuchamos la Biblia. Al final: «Palabra de Dios» — «Te alabamos, Señor».','s'],['Salmo','Respondemos cantando o rezando.','s'],['Evangelio','Nos ponemos en pie y hacemos tres cruces: en la frente, la boca y el pecho.','p'],['Homilía','El sacerdote nos explica la Palabra de Dios.','s'],['Credo y peticiones','Los domingos y las fiestas decimos juntos lo que creemos. Después rezamos por todos.','p']]},
  {t:'Liturgia eucarística', d:'Jesús se hace presente.', x:[['Ofrendas','Se llevan al altar el pan y el vino.','s'],['Santo','«Santo, Santo, Santo es el Señor…».','p'],['Consagración','El pan y el vino se convierten en el Cuerpo y la Sangre de Jesús. Es el momento más importante.','r'],['Padrenuestro y paz','Rezamos la oración de Jesús y nos damos la paz.','p'],['Comunión','«El Cuerpo de Cristo» — «Amén». Recibimos a Jesús.','p']]},
  {t:'Ritos de conclusión', d:'Salimos a vivirlo.', x:[['Bendición','El sacerdote nos bendice y hacemos la señal de la cruz.','p'],['Despedida','«Podéis ir en paz» — «Demos gracias a Dios».','p']]},
 ];
@@ -196,7 +196,7 @@ const MISAQ = [['¿Cuál es el momento más importante de la Misa?',['La homilí
 const CRE = [
  ['Dios Padre','Creó el cielo y la tierra, y todo lo que existe. Nos quiere como el mejor de los padres.','sol'],
  ['Jesucristo','El Hijo de Dios se hizo hombre, nació de María, murió en la cruz por nosotros y resucitó.','cruz'],
- ['El Espíritu Santo','Es el amor de Dios que vive en nosotros y nos da fuerza para hacer el bien.','paloma'],
+ ['El Espíritu Santo','Es Dios, como el Padre y el Hijo. Vive en nosotros y nos da fuerza para hacer el bien.','paloma'],
  ['La Santísima Trinidad','Un solo Dios en tres personas: Padre, Hijo y Espíritu Santo.','tri'],
  ['La Virgen María','La Madre de Jesús y Madre nuestra. Dijo «sí» a Dios.','estrella'],
  ['La Iglesia','La gran familia de los hijos de Dios, que sigue a Jesús en todo el mundo.','iglesia'],
@@ -211,7 +211,7 @@ const ANO = [
  {k:'nav', n:'Navidad', c:'#e9d9a8', col:'Blanco', d:18, q:'Del 25 de diciembre al Bautismo del Señor.', t:'Celebramos que Dios se ha hecho niño en Belén. El blanco es el color de la fiesta y la alegría.'},
  {k:'or1', n:'Tiempo ordinario', c:'#3f8a4f', col:'Verde', d:45, q:'Entre Navidad y Cuaresma.', t:'Acompañamos a Jesús en su vida de cada día: lo que enseñó y lo que hizo. El verde es esperanza que crece.'},
  {k:'cua', n:'Cuaresma', c:'#4e2a6e', col:'Morado', d:40, q:'Cuarenta días, desde el Miércoles de Ceniza.', t:'Tiempo para cambiar lo que no va bien: rezar más, compartir y hacer pequeños sacrificios.'},
- {k:'ssa', n:'Semana Santa', c:'#b0222f', col:'Rojo y blanco', d:7, q:'Del Domingo de Ramos al Sábado Santo.', t:'Recordamos la entrada de Jesús en Jerusalén, la Última Cena, su muerte en la cruz y la espera junto al sepulcro.'},
+ {k:'ssa', n:'Semana Santa', c:'#b0222f', col:'Rojo, blanco y morado', d:7, q:'Del Domingo de Ramos al Sábado Santo.', t:'Recordamos la entrada de Jesús en Jerusalén, la Última Cena, su muerte en la cruz y la espera junto al sepulcro. El Domingo de Ramos y el Viernes Santo se usa el rojo; el Jueves Santo, el blanco; los otros días, el morado.'},
  {k:'pas', n:'Pascua', c:'#f3e6b8', col:'Blanco', d:50, q:'Cincuenta días, hasta Pentecostés.', t:'¡Jesús ha resucitado! Es el tiempo más alegre del año y termina con la venida del Espíritu Santo.'},
  {k:'or2', n:'Tiempo ordinario', c:'#2f7a43', col:'Verde', d:172, q:'De Pentecostés a Adviento.', t:'El tiempo más largo del año. Seguimos creciendo como cristianos, domingo a domingo.'},
 ];
@@ -220,15 +220,15 @@ const ANOQ = [['¿De qué color se viste el sacerdote en Adviento y Cuaresma?',[
 // Dentro de la iglesia: x,y en % sobre la ilustración
 const IGL = [
  {n:'El sagrario', x:72, y:47, ic:'sagrario', d:'Una caja preciosa donde se guarda la Eucaristía. ¡Jesús está ahí de verdad!', h:'Al pasar delante, hacemos una genuflexión: doblamos la rodilla derecha hasta el suelo.'},
- {n:'La lámpara roja', x:83, y:33, ic:'lampara', d:'Está siempre encendida junto al sagrario.', h:'Si la ves encendida, sabes que Jesús está en el sagrario.'},
+ {n:'La lámpara del sagrario', x:83, y:33, ic:'lampara', d:'Está siempre encendida junto al sagrario. Suele ser roja.', h:'Si la ves encendida, sabes que Jesús está en el sagrario.'},
  {n:'El altar', x:50, y:62, ic:'altar', d:'La mesa donde se celebra la Eucaristía. Es el centro de la iglesia.', h:'El sacerdote lo besa al empezar y al terminar la Misa.'},
  {n:'El crucifijo', x:50, y:22, ic:'cruz', d:'Nos recuerda que Jesús dio la vida por nosotros por amor.', h:'Lo miramos y le damos gracias.'},
  {n:'El ambón', x:24, y:56, ic:'ambon', d:'El lugar desde donde se lee la Palabra de Dios.', h:'Escuchamos con atención, porque es Dios quien nos habla.'},
- {n:'El cirio pascual', x:13, y:42, ic:'cirio', d:'Una vela grande que representa a Jesús resucitado, la luz del mundo.', h:'Se enciende en Pascua y en los bautizos.'},
+ {n:'El cirio pascual', x:13, y:42, ic:'cirio', d:'Una vela grande que representa a Jesús resucitado, la luz del mundo.', h:'Se enciende en el tiempo de Pascua, en los bautizos y en los funerales.'},
  {n:'La pila bautismal', x:16, y:84, ic:'pila', d:'Donde se celebra el Bautismo con agua.', h:'Aquí empezó tu vida de cristiano.'},
  {n:'El agua bendita', x:88, y:84, ic:'agua', d:'Está en la entrada de la iglesia.', h:'Mojamos los dedos y hacemos la señal de la cruz, recordando nuestro bautismo.'},
 ];
-const IGLQ = [['¿Qué nos indica la lámpara roja encendida?',['Que la iglesia está abierta','Que Jesús está en el sagrario','Que va a empezar la Misa'],1],['¿Desde dónde se lee la Palabra de Dios?',['Desde el ambón','Desde el sagrario','Desde la pila'],0],['¿Qué hacemos al pasar delante del sagrario?',['Saludamos con la mano','Una genuflexión','Nada'],1]];
+const IGLQ = [['¿Qué nos indica la lámpara encendida junto al sagrario?',['Que la iglesia está abierta','Que Jesús está en el sagrario','Que va a empezar la Misa'],1],['¿Desde dónde se lee la Palabra de Dios?',['Desde el ambón','Desde el sagrario','Desde la pila'],0],['¿Qué hacemos al pasar delante del sagrario?',['Saludamos con la mano','Una genuflexión','Nada'],1]];
 
 // Bienaventuranzas (Mt 5, 3-10), dichas con palabras sencillas
 const BIEN = [
