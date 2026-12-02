@@ -19,3 +19,8 @@
 
 /audio/*
   Cache-Control: public, max-age=2592000
+
+/dominio.js
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: no-store
