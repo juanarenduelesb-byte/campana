@@ -271,8 +271,8 @@ function renderBest(){
   let pre='';
   const OF=C.filter(c=>!c.osm), far=OF.length?Math.min(...OF.map(c=>c._d)):1e9, hayOsm=C.some(c=>c.osm&&c._d<30);
   if(LOADING)pre=`<div class="info" style="grid-column:1/-1;margin:0"><b>Cargando las iglesias de tu zona…</b></div>`;
-  else if(far>30&&hayOsm)pre=`<div class="info warn" style="grid-column:1/-1;margin:0"><b>Aquí aún no tengo horarios oficiales</b>Te enseño las iglesias cercanas (ubicación de OpenStreetMap) y, cuando su ficha colaborativa lo incluye, su horario. En cada una tienes un enlace para consultar el horario en misas.org o en la web de la parroquia.</div>`;
-  else if(far>30){const ds=IDX.dioc.map(d=>d.nombre).join(', ');pre=`<div class="info warn" style="grid-column:1/-1;margin:0"><b>Aún no tengo horarios oficiales de esta zona</b>Por ahora cubro las diócesis de ${esc(ds)}. Voy añadiendo más diócesis (mira «Fuentes»).</div>`}
+  else if(far>30&&hayOsm)pre=`<div class="info warn" style="grid-column:1/-1;margin:0"><b>Aquí aún no tengo horarios</b>Te enseño las iglesias cercanas y, cuando su ficha colaborativa lo incluye, su horario. Si sabes el de alguna, puedes añadirlo.</div>`;
+  else if(far>30){pre=`<div class="info warn" style="grid-column:1/-1;margin:0"><b>Aún no tengo horarios de esta zona</b>Voy añadiendo más zonas poco a poco.</div>`}
   if(far>80&&!LOADING&&!C.some(c=>c.osm&&c.interpretado&&c._d<30)){el.innerHTML=pre;return}
   if(!h){el.innerHTML=pre+`<div class="best glass"><div class="ic mut">${ICON.bell}</div><div><p class="k mut">Sin misas próximas</p><h2>No encuentro misas en los próximos 8 días</h2><p>Puede que las parroquias no publiquen horario. Mira la lista y llama antes de ir.</p></div></div>`;return}
   const same=h.near.c===h.first.c&&h.near.m===h.first.m;
@@ -404,22 +404,22 @@ function renderCard(){
   <div class="facts"><div class="fact ${s.k==='pronto'||s.k==='curso'?'g':''}"><span>Próxima misa</span><b class="s-${s.k}">${esc(s.t)}${s.d?' · '+esc(s.d):''}</b></div><div class="fact"><span>Distancia</span><b class="num">${fmtKm(d)} · ~${eta(d)} min</b></div>
   ${up?`<div class="fact wide"><span>Siguientes misas</span><b>${up}</b></div>`:''}
   ${c.tel?`<div class="fact"><span>Teléfono</span><b class="num">${esc(telFmt(c.tel))}</b></div>`:''}${c.parroco?`<div class="fact"><span>${esc(c.rol||'Párroco')}</span><b>${esc(c.parroco)}</b></div>`:''}</div>
-  <div class="cacts"><a class="btn guard" href="${route(c)}" target="_blank" rel="noopener">${ICON.go}Cómo llegar</a>${c.tel?`<a class="btn ghost" href="tel:${esc(c.tel.replace(/\D/g,''))}">${ICON.tel}Llamar</a>`:''}<a class="btn ghost" href="${esc(c.url)}" target="_blank" rel="noopener">${ICON.ext}${c.osm?'OpenStreetMap':'Fuente'}</a>${c.web?`<a class="btn ghost" href="${esc(c.web)}" target="_blank" rel="noopener">${ICON.ext}Web</a>`:''}${(!c.interpretado||c.osm)&&!c.manual?`<a class="btn ghost" href="${misasOrg(c)}" target="_blank" rel="noopener">${ICON.ext}Horario en misas.org</a>`:''}<button class="btn ghost" type="button" id="cedit">${ICON.edit}${c.usr||(c._orig||c).interpretado?'Corregir horario':'Añadir horario'}</button>${starBtn(c)}</div>
+  <div class="cacts"><a class="btn guard" href="${route(c)}" target="_blank" rel="noopener">${ICON.go}Cómo llegar</a>${c.tel?`<a class="btn ghost" href="tel:${esc(c.tel.replace(/\D/g,''))}">${ICON.tel}Llamar</a>`:''}${c.web?`<a class="btn ghost" href="${esc(c.web)}" target="_blank" rel="noopener">${ICON.ext}Web</a>`:''}<button class="btn ghost" type="button" id="cedit">${ICON.edit}${c.usr||(c._orig||c).interpretado?'Corregir horario':'Añadir horario'}</button>${starBtn(c)}</div>
   <h3 class="sub2" style="margin:16px 0 4px;font-size:15px">Horario semanal</h3>
   ${hasBoth?`<div class="seas"><button type="button" data-seas="inv" aria-pressed="${sk==='inv'}">Invierno${cur==='inv'?' · ahora':''}</button><button type="button" data-seas="ver" aria-pressed="${sk==='ver'}">Verano${cur==='ver'?' · ahora':''}</button></div>`:''}
   ${weekTable(c,hasBoth?sk:(emptySeason(c.h.inv)?'ver':'inv'))}
   ${c.obs?`<p class="note"><b>Observaciones${c.usr?'':' de la parroquia'}:</b> ${esc(c.obs)}</p>`:''}
-  ${c.usr?`<p class="note usr"><b>Horario ${c.usr.tipo==='nuevo'?'añadido':'corregido'} por ${esc(c.usr.autor)}</b> (${esc(c.usr.rol.toLowerCase())}) el ${esc(c.usr.creado.slice(0,10).split('-').reverse().join('/'))}. Motivo: «${esc(c.usr.motivo)}». No lo ha comprobado Hoy hay misa.</p>${c._orig&&!emptySeason(c._orig.h.inv)?`<details class="note"><summary>Ver el horario de la fuente (${esc(c.fuente)})</summary>${weekTable({...c,h:c._orig.h},'inv')}</details>`:''}`:''}
+  ${c.usr?`<p class="note usr"><b>Horario ${c.usr.tipo==='nuevo'?'añadido':'corregido'} por ${esc(c.usr.autor)}</b> (${esc(c.usr.rol.toLowerCase())}) el ${esc(c.usr.creado.slice(0,10).split('-').reverse().join('/'))}. Motivo: «${esc(c.usr.motivo)}». No lo ha comprobado Hoy hay misa.</p>${c._orig&&!emptySeason(c._orig.h.inv)?`<details class="note"><summary>Ver el horario anterior</summary>${weekTable({...c,h:c._orig.h},'inv')}</details>`:''}`:''}
   ${c.texto?`<details class="note"><summary>Texto original publicado</summary><p>${esc(c.texto)}</p></details>`:''}
-  ${c.osm&&!c.interpretado?'<p class="note"><b>No tengo horario oficial de esta iglesia.</b> Su diócesis aún no está incluida. Si lo conoces, pulsa «Añadir horario»; si no, consúltalo en misas.org, en la web de la parroquia o llamando.</p>':''}
-  ${c.manual&&!c.usr?`<p class="note"><b>Horario comunicado a Hoy hay misa</b> por la propia comunidad (${esc(c.manual.split('-').reverse().join('/'))}). Puede cambiar en festivos: compruébalo si vas un día especial.</p>`:''}
-  ${c.osm&&c.interpretado&&!c.manual&&!c.usr?'<p class="note"><b>Horario colaborativo de OpenStreetMap</b>, no de la diócesis: compruébalo antes de ir.</p>':''}
-  ${!c.osm&&!c.interpretado?'<p class="note"><b>No he podido interpretar el horario.</b> Consulta la fuente oficial o llama a la parroquia.</p>':''}
-  ${c.id.startsWith('m')&&c.interpretado&&!c.usr?'<p class="note">Horario interpretado automáticamente desde un texto libre de la diócesis. Si algo no cuadra, manda el texto original que aparece arriba.</p>':''}
+  ${c.osm&&!c.interpretado?'<p class="note"><b>Aún no tengo el horario de esta iglesia.</b> Si lo conoces, pulsa «Añadir horario»; si no, llama a la parroquia.</p>':''}
+  ${c.manual&&!c.usr?`<p class="note"><b>Horario actualizado el ${esc(c.manual.split('-').reverse().join('/'))}.</b> Puede cambiar en festivos: compruébalo si vas un día especial.</p>`:''}
+  ${c.osm&&c.interpretado&&!c.manual&&!c.usr?'<p class="note"><b>Horario sin confirmar:</b> compruébalo antes de ir.</p>':''}
+  ${!c.osm&&!c.interpretado?'<p class="note"><b>No he podido interpretar el horario.</b> Llama a la parroquia o consulta su web.</p>':''}
+  ${c.id.startsWith('m')&&c.interpretado&&!c.usr?'<p class="note">Horario interpretado automáticamente desde un texto. Si algo no cuadra, manda el texto original que aparece arriba.</p>':''}
   ${c.res?'<p class="note"><b>Capilla de una residencia de mayores.</b> Confirma con la parroquia si se puede asistir sin ser residente.</p>':''}
   ${c.aprox?'<p class="note">La ubicación en el mapa es aproximada (se ha situado por la localidad o la calle).</p>':''}
   ${s.k!=='nd'&&c._u&&c._u[0]&&c._u[0].fb?'<p class="note">La parroquia no publica horario de esta temporada: se muestra el de la otra.</p>':''}
-  <p class="note">Fuente: ${esc(c.fuente)}${c.actualizado?' · actualizado '+esc(c.actualizado.slice(0,10).split('-').reverse().join('/')):''}. Los festivos y vísperas de festivo pueden tener horarios distintos.</p>`;
+  <p class="note">${c.actualizado?'Actualizado el '+esc(c.actualizado.slice(0,10).split('-').reverse().join('/'))+'. ':''}Los festivos y vísperas de festivo pueden tener horarios distintos.</p>`;
 }
 
 // ---------- mapa (Leaflet + teselas; si no cargan, siluetas propias) ----------
@@ -512,23 +512,12 @@ function renderFavs(){
   body.innerHTML=warn+arr.map(c=>{const s=c._s,cur=seasonOf(c,NOW.date).s;return `<div class="fav-card glass"><h3><span>${esc(c.nombre)} ${langBadge(c)}</span>${starBtn(c)}</h3><p class="sub">${esc(c.addr)} · ${fmtKm(c._d)} · ~${eta(c._d)} min</p><p><b class="s-${s.k}">${esc(s.t)}${s.d?' · '+esc(s.d):''}</b></p>${weekTable(c,emptySeason(c.h[cur])?(cur==='ver'?'inv':'ver'):cur)}<div class="cacts"><a class="btn guard" href="${route(c)}" target="_blank" rel="noopener">${ICON.go}Cómo llegar</a>${c.tel?`<a class="btn ghost" href="tel:${esc(c.tel.replace(/\D/g,''))}">${ICON.tel}Llamar</a>`:''}<button class="btn ghost" type="button" data-sel="${c.i}">Ver en el mapa</button></div></div>`}).join('');
 }
 
-// ---------- fuentes ----------
-function renderFuentes(){
-  const ok=C.filter(c=>c.interpretado).length, ap=C.filter(c=>c.aprox).length;
-  const tot=IDX.dioc.reduce((a,d)=>a+d.n,0), okt=IDX.dioc.reduce((a,d)=>a+d.ok,0);
-  $('#method').innerHTML=`<div><h3>Cobertura</h3><p>Los horarios salen de las <b>webs oficiales de cada diócesis</b>. Ahora mismo: ${IDX.dioc.length} diócesis y ${nf.format(tot)} iglesias y capillas, de las que ${nf.format(okt)} publican un horario que he podido interpretar. España tiene 69 diócesis y unas 23.000 parroquias, y cada una publica a su manera (a veces nada), así que las voy añadiendo de una en una. Si tu zona no está, te lo digo en lugar de inventarlo.</p></div>
-  <div><h3>Horarios</h3><p>Salen de las webs oficiales de cada diócesis: buscadores y servicios de datos, tablas, hojas de cálculo o texto libre que interpreto automáticamente. Cuando es texto libre, la ficha muestra también el texto original para que puedas comprobarlo. Algunas diócesis solo publican los horarios de la capital. Para Guadiaro, Sotogrande y alrededores uso además lo publicado por la parroquia.</p></div>
-  <div><h3>Lo que no cubre</h3><p>Misas especiales, bodas y funerales. Festivos locales, vísperas de festivo (solo cuento los sábados), Semana Santa y Navidad. El cambio de horario de verano a invierno varía por parroquia y no siempre está publicado. Si una parroquia cambia hoy su horario, puede tardar días en reflejarse. Ceuta y Gibraltar, de momento, no.</p></div>
-  ${IDX.osm?`<div><h3>Resto de España</h3><p>Donde aún no hay fuente oficial cargada, el mapa muestra ${nf.format(IDX.osm.n)} iglesias de <b>OpenStreetMap</b> (datos colaborativos, licencia ODbL), de las que ${nf.format(IDX.osm.ok)} tienen un horario aportado por voluntarios; se marca como no oficial. En el resto hay un enlace para consultar el horario en misas.org, que no permite copiar sus datos.</p></div>`:''}<div><h3>Pendientes de añadir</h3><p>${IDX.pendientes.map(esc).join(' · ')}.</p></div>`;
-  $('#cofs').innerHTML=IDX.dioc.map(d=>`<div class="cof glass"><h3>${esc(d.nombre)}<span class="tag on">${d.n}</span></h3><p>${d.ok} con horario · ${d.n-d.ok} sin horario${d.estado!=='ok'?' · <b>datos antiguos</b>':''}</p><a href="${esc(d.web)}" target="_blank" rel="noopener">${esc(d.web.replace(/^https?:\/\/(www\.)?/,'').split('/').slice(0,2).join('/'))}</a></div>`).join('');
-}
-
 // ---------- cabecera y pie ----------
 function renderKpis(){
   const hoy=C.reduce((a,c)=>a+timesOn(c,NOW.date).t.filter(t=>tmin(t)>=NOW.min-DUR).length,0);
   $('#kpis').innerHTML=`<div class="kpi glass"><b class="num">${nf.format(IDX.dioc.reduce((a,d)=>a+d.n,0)+(IDX.osm?IDX.osm.n:0))}</b><span>iglesias en el mapa</span></div><div class="kpi glass g"><b class="num">${nf.format(hoy)}</b><span>misas que quedan hoy en tu zona</span></div><div class="kpi glass"><b class="num">${IDX.dioc.length}</b><span>diócesis cubiertas</span></div>`;
   const b=META.built;
-  $('#foot').innerHTML=`Hoy hay misa · Datos: webs oficiales de las diócesis (${esc(IDX.dioc.map(d=>d.nombre).join(', '))}) y parroquia de Guadiaro. Mapa y geocodificación: © colaboradores de OpenStreetMap (ODbL). Actualizado el ${esc(b.slice(8,10)+'/'+b.slice(5,7)+'/'+b.slice(0,4)+' '+b.slice(11))}.${META.fallos&&META.fallos.length?` <b>Aviso:</b> no se pudo actualizar alguna fuente; se muestran los últimos datos válidos.`:''}<nav class="legal"><a href="legal.html#aviso-legal">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#terminos">Términos de uso</a><a href="legal.html#fuentes">Fuentes y licencias</a><a href="#" data-cookies>Configurar cookies</a></nav><div class="by esc"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M3 7c3 0 3 3 6 3s3-3 6-3 3 3 6 3" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="b" d="M3 14c3 0 3 3 6 3s3-3 6-3 3 3 6 3" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg><span>Un proyecto de <a href="https://esclusa.eu" target="_blank" rel="noopener"><b>esclusa</b></a></span></div>`;
+  $('#foot').innerHTML=`Hoy hay misa · Mapa: © colaboradores de OpenStreetMap. Actualizado el ${esc(b.slice(8,10)+'/'+b.slice(5,7)+'/'+b.slice(0,4)+' '+b.slice(11))}.${META.fallos&&META.fallos.length?` <b>Aviso:</b> no se pudo actualizar alguna zona; se muestran los últimos datos válidos.`:''}<nav class="legal"><a href="legal.html#aviso-legal">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#terminos">Términos de uso</a><a href="legal.html#fuentes">Licencias</a><a href="#" data-cookies>Configurar cookies</a></nav><div class="by esc"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M3 7c3 0 3 3 6 3s3-3 6-3 3 3 6 3" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="b" d="M3 14c3 0 3 3 6 3s3-3 6-3 3 3 6 3" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg><span>Un proyecto de <a href="https://esclusa.eu" target="_blank" rel="noopener"><b>esclusa</b></a></span></div>`;
 }
 
 // ---------- render general ----------
@@ -537,10 +526,9 @@ function render(){
   if(VIEW==='cerca'){renderBest();renderList();renderCard();MAP.draw()}
   if(VIEW==='semana')renderWeek();
   if(VIEW==='favoritas')renderFavs();
-  if(VIEW==='fuentes')renderFuentes();
   renderKpis();
 }
-const MISAS=['cerca','semana','favoritas','fuentes'], VIEWS=['inicio'].concat(MISAS,['evangelio','oraciones','retiros']); let GPSTRY=false;
+const MISAS=['cerca','semana','favoritas'], VIEWS=['inicio'].concat(MISAS,['evangelio','oraciones','retiros']); let GPSTRY=false;
 function route_(){
   const full=decodeURI((location.hash||'#inicio').slice(1)), h=full.split(/[?\/#]/)[0]; VIEW=VIEWS.includes(h)?h:(h?'cerca':'inicio');
   const grp=VIEW==='retiros'||VIEW==='inicio'||VIEW==='oraciones'||VIEW==='evangelio'?VIEW:'misas'; document.body.dataset.grp=grp;
@@ -559,7 +547,7 @@ function route_(){
 function inicioKpis(){
   const f=n=>nf.format(n), ok=IDX.dioc.filter(d=>d.n>0), hor=ok.reduce((a,d)=>a+(d.n||0),0), osm=(IDX.osm&&IDX.osm.n)||0;
   const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
-  set('k-dioc',f(ok.length)); set('k-hor',f(hor)); if(hor+osm)set('k-igl',f(Math.floor((hor+osm)/100)*100)+'+');
+  set('k-hor',f(hor)); if(hor+osm)set('k-igl',f(Math.floor((hor+osm)/100)*100)+'+');
 }
 
 window.toast=toast; window.esc=esc; window.moveInd=moveInd; // para retiros.js
