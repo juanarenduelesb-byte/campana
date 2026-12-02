@@ -19,7 +19,7 @@ async def main():
       await pg.goto('http://localhost:8799/#inicio'); await pg.wait_for_timeout(900)
       try: await pg.click('text=Rechazar',timeout=1500)
       except: pass
-      for h in ['inicio','cerca','semana','favoritas','evangelio','oraciones','oraciones/rosario','oraciones/o/angelus','retiros','aprender','aprender/historia/noe','aprender/mandamientos','aprender/sacramentos','aprender/misa','aprender/creemos']:
+      for h in ['inicio','cerca','semana','favoritas','evangelio','oraciones','oraciones/rosario','oraciones/o/angelus','retiros','aprender','aprender/historia/noe','aprender/mandamientos','aprender/sacramentos','aprender/misa','aprender/creemos','aprender/ano','aprender/iglesia','aprender/bienaventuranzas','aprender/obras','aprender/reto','aprender/historia/zaqueo']:
         await pg.goto('http://localhost:8799/#'+h); await pg.wait_for_timeout(1800)
         r=await pg.evaluate(JS)
         if r: print(w,h,r)
