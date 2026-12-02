@@ -403,12 +403,13 @@ function renderCard(){
   <div class="facts"><div class="fact ${s.k==='pronto'||s.k==='curso'?'g':''}"><span>Próxima misa</span><b class="s-${s.k}">${esc(s.t)}${s.d?' · '+esc(s.d):''}</b></div><div class="fact"><span>Distancia</span><b class="num">${fmtKm(d)} · ~${eta(d)} min</b></div>
   ${up?`<div class="fact wide"><span>Siguientes misas</span><b>${up}</b></div>`:''}
   ${c.tel?`<div class="fact"><span>Teléfono</span><b class="num">${esc(telFmt(c.tel))}</b></div>`:''}${c.parroco?`<div class="fact"><span>${esc(c.rol||'Párroco')}</span><b>${esc(c.parroco)}</b></div>`:''}</div>
-  <div class="cacts"><a class="btn guard" href="${route(c)}" target="_blank" rel="noopener">${ICON.go}Cómo llegar</a>${c.tel?`<a class="btn ghost" href="tel:${esc(c.tel.replace(/\D/g,''))}">${ICON.tel}Llamar</a>`:''}${c.web&&!/misas\.org|horariosmisa|misacerca/i.test(c.web)?`<a class="btn ghost" href="${esc(c.web)}" target="_blank" rel="noopener">${ICON.ext}Web</a>`:''}<button class="btn ghost" type="button" id="cedit">${ICON.edit}${c.usr||(c._orig||c).interpretado?'Corregir horario':'Añadir horario'}</button>${starBtn(c)}</div>
+  <div class="cacts"><a class="btn guard" href="${route(c)}" target="_blank" rel="noopener">${ICON.go}Cómo llegar</a>${c.tel?`<a class="btn ghost" href="tel:${esc(c.tel.replace(/\D/g,''))}">${ICON.tel}Llamar</a>`:''}${c.web&&!/misas\.org|horariosmisa|misacerca/i.test(c.web)?`<a class="btn ghost" href="${esc(c.web)}" target="_blank" rel="noopener">${ICON.ext}Web</a>`:''}<button class="btn edit" type="button" id="cedit">${ICON.edit}${c.usr||(c._orig||c).interpretado?'Editar horario':'Añadir horario'}</button>${starBtn(c)}</div>
   <h3 class="sub2" style="margin:16px 0 4px;font-size:15px">Horario semanal</h3>
   ${hasBoth?`<div class="seas"><button type="button" data-seas="inv" aria-pressed="${sk==='inv'}">Invierno${cur==='inv'?' · ahora':''}</button><button type="button" data-seas="ver" aria-pressed="${sk==='ver'}">Verano${cur==='ver'?' · ahora':''}</button></div>`:''}
   ${weekTable(c,hasBoth?sk:(emptySeason(c.h.inv)?'ver':'inv'))}
   ${c.obs?`<p class="note"><b>Observaciones${c.usr?'':' de la parroquia'}:</b> ${esc(c.obs)}</p>`:''}
   ${c.usr?`<p class="note usr"><b>Horario ${c.usr.tipo==='nuevo'?'añadido':'corregido'} por ${esc(c.usr.autor)}</b> (${esc(c.usr.rol.toLowerCase())}) el ${esc(c.usr.creado.slice(0,10).split('-').reverse().join('/'))}. Motivo: «${esc(c.usr.motivo)}». No lo ha comprobado Hoy hay misa.</p>${c._orig&&!emptySeason(c._orig.h.inv)?`<details class="note"><summary>Ver el horario anterior</summary>${weekTable({...c,h:c._orig.h},'inv')}</details>`:''}`:''}
+  ${(()=>{const L=AL.filter(a=>a.iglesia===c.id);return `<div class="al-fi"><h3 class="sub2" style="margin:16px 0 6px;font-size:15px">Misas y oraciones de alabanza</h3>${L.map(a=>alItem(a,true)).join('')||'<p class="note">No hay ninguna apuntada en esta iglesia.</p>'}<button class="btn ghost" type="button" id="caddal">${ICON.edit}Añadir alabanza en esta iglesia</button></div>`})()}
   ${c.texto?`<details class="note"><summary>Texto original publicado</summary><p>${esc(c.texto)}</p></details>`:''}
   ${c.osm&&!c.interpretado?'<p class="note"><b>Aún no tengo el horario de esta iglesia.</b> Si lo conoces, pulsa «Añadir horario»; si no, llama a la parroquia.</p>':''}
   ${c.manual&&!c.usr?`<p class="note"><b>Horario actualizado el ${esc(c.manual.split('-').reverse().join('/'))}.</b> Puede cambiar en festivos: compruébalo si vas un día especial.</p>`:''}
@@ -520,18 +521,132 @@ function renderKpis(){
   $('#foot').innerHTML=`Hoy hay misa · Mapa: © colaboradores de OpenStreetMap. Actualizado el ${esc(b.slice(8,10)+'/'+b.slice(5,7)+'/'+b.slice(0,4)+' '+b.slice(11))}.${META.fallos&&META.fallos.length?` <b>Aviso:</b> no se pudo actualizar alguna zona; se muestran los últimos datos válidos.`:''}<nav class="legal"><a href="legal.html#aviso-legal">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#terminos">Términos de uso</a><a href="legal.html#fuentes">Licencias</a><a href="#" data-cookies>Configurar cookies</a></nav><div class="by esc"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M3 7c3 0 3 3 6 3s3-3 6-3 3 3 6 3" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="b" d="M3 14c3 0 3 3 6 3s3-3 6-3 3 3 6 3" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg><span>Un proyecto de <a href="https://esclusa.eu" target="_blank" rel="noopener"><b>esclusa</b></a></span></div>`;
 }
 
+// ---------- misas y oraciones de alabanza (las aporta y corrige la gente: /api/alabanza) ----------
+let AL=[], ALF=null; // entradas activas y formulario abierto {modo:'nueva'|'corregir'|'baja', it, c}
+const ADIA=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'], AORD={'1':'primer','2':'segundo','3':'tercer','4':'cuarto',ultimo:'último'};
+const ATIPO={misa:'Misa con alabanza',oracion:'Oración de alabanza',otra:'Alabanza'};
+const AFREC=[['semanal','Todas las semanas'],['1','El 1.º del mes'],['2','El 2.º del mes'],['3','El 3.º del mes'],['4','El 4.º del mes'],['ultimo','El último del mes'],['varia','Fechas variables']];
+fetch('/api/alabanza').then(r=>r.ok?r.json():[]).then(d=>{AL=Array.isArray(d)?d:[];if(VIEW==='alabanza'||SEL!==null)render()}).catch(()=>{});
+function alCuando(a){
+  const d=ADIA[a.dia], pl=a.dia===5||a.dia===6?d+'s':d;
+  return (a.frec==='semanal'?`Todos los ${pl}`:a.frec==='varia'?`Algunos ${pl} (fechas variables)`:`El ${AORD[a.frec]} ${d} de cada mes`)+' a las '+a.hora;
+}
+function alProx(a){ // próxima fecha (YYYY-MM-DD) según la hora de Madrid
+  if(a.frec==='varia')return null;
+  const [y,m,dd]=NOW.date.split('-').map(Number), base=new Date(Date.UTC(y,m-1,dd)), hm=a.hora.split(':').map(Number), mins=hm[0]*60+hm[1];
+  for(let i=0;i<70;i++){
+    const t=new Date(base.getTime()+i*864e5), wd=(t.getUTCDay()+6)%7; if(wd!==a.dia)continue;
+    if(i===0&&mins<NOW.min)continue;
+    const n=Math.ceil(t.getUTCDate()/7), last=t.getUTCDate()+7>new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate();
+    if(a.frec==='semanal'||(a.frec==='ultimo'&&last)||String(n)===a.frec)return t.toISOString().slice(0,10);
+  }
+  return null;
+}
+function alProxTxt(a){
+  const f=alProx(a); if(!f)return 'Pregunta en la parroquia la próxima fecha';
+  if(f===NOW.date)return 'Hoy a las '+a.hora;
+  const t=new Date(f+'T12:00:00Z'); return 'Próxima: '+t.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+}
+function alItem(a,ficha){
+  const d=distKm(LOC.lat,LOC.lon,a.lat,a.lon), c=C.find(x=>x.id===a.iglesia);
+  return `<article class="al-it glass"><div class="al-h"><span class="al-tag ${a.tipo}">${ATIPO[a.tipo]||'Alabanza'}</span>${ficha?'':`<span class="al-km">${fmtKm(d)}</span>`}</div>
+   ${ficha?'':`<h3>${esc(a.nombre_iglesia)}</h3><p class="sub">${esc(a.localidad)}</p>`}
+   <p class="al-w"><b>${esc(alCuando(a))}</b><span>${esc(alProxTxt(a))}</span></p>
+   ${a.nota?`<p class="al-n">${esc(a.nota)}</p>`:''}
+   <p class="al-by">${a.autor==='Hoy hay misa'?'Comprobado en la web de la parroquia':`Añadido por ${esc(a.autor)} (${esc((a.rol||'').toLowerCase())})`} el ${esc(a.creado.slice(0,10).split('-').reverse().join('/'))}. Fuente: ${esc(a.motivo)}</p>
+   <div class="cacts">${ficha?'':`<a class="btn guard" href="${route(a)}" target="_blank" rel="noopener">${ICON.go}Cómo llegar</a>${c?`<button class="btn ghost" type="button" data-alver="${esc(a.iglesia)}">Ver iglesia</button>`:''}`}<button class="btn ghost" type="button" data-aled="${a.id}">${ICON.edit}Corregir</button><button class="btn ghost" type="button" data-albaja="${a.id}">Ya no se celebra</button></div></article>`;
+}
+function renderAl(){
+  const body=$('#abody'); if(!body)return;
+  if(ALF){alForm(body);return}
+  const L=AL.map(a=>({a,d:distKm(LOC.lat,LOC.lon,a.lat,a.lon)})).sort((x,y)=>x.d-y.d);
+  const cerca=L.filter(x=>x.d<=Math.max(RAD,25)), lejos=L.filter(x=>x.d>Math.max(RAD,25));
+  body.innerHTML=`<div class="al-hero"><p class="eyebrow">Horarios de misa</p><h2 class="title">Misas y oraciones de alabanza</h2>
+   <p>Misas con música de alabanza y ratos de oración cantada ante el Santísimo. <b>Esta lista la hacemos entre todos:</b> si conoces una que no está, añádela; si algo ha cambiado, corrígelo. Se publica al momento con tu nombre.</p>
+   <button class="btn guard" type="button" id="aladd">${ICON.edit}Añadir una misa o alabanza</button></div>
+   ${cerca.length?`<h3 class="al-sec">Cerca de ${esc(LOC.def?'Madrid':LOC.label||'ti')} <small>a menos de ${Math.max(RAD,25)} km</small></h3><div class="al-list">${cerca.map(x=>alItem(x.a)).join('')}</div>`:`<div class="info"><b>Aún no hay ninguna cerca de ${esc(LOC.def?'Madrid':LOC.label||'ti')}</b>¿Conoces alguna? Añádela y la verán todos.</div>`}
+   ${lejos.length?`<h3 class="al-sec">En otros sitios</h3><div class="al-list">${lejos.map(x=>alItem(x.a)).join('')}</div>`:''}`;
+}
+function alPick(q){
+  const n=norm(q||''); if(n.length<2)return [];
+  return C.filter(c=>c.k.includes(n)).map(c=>({c,d:distKm(LOC.lat,LOC.lon,c.lat,c.lon)})).sort((a,b)=>a.d-b.d).slice(0,8);
+}
+function alForm(body){
+  const F=ALF, it=F.it||{}, baja=F.modo==='baja', c=F.c;
+  const quien=`<fieldset><legend>Quién lo envía</legend>
+    <label class="efld"><span>Nombre y apellidos</span><input type="text" id="aaut" maxlength="80" autocomplete="name" required></label>
+    <label class="efld"><span>Email (no se publica)</span><input type="email" id="aema" maxlength="160" autocomplete="email" required></label>
+    <label class="efld"><span>Relación con la iglesia</span><select id="arol" required><option value="">Elige una opción</option>${EROL.map(r=>`<option>${r}</option>`).join('')}</select></label>
+    <label class="efld"><span>${baja?'¿Cómo sabes que ya no se celebra?':'¿De dónde sacas el dato?'}</span><textarea id="amot" maxlength="600" rows="2" required placeholder="${baja?'p. ej. Lo anunciaron en misa el domingo pasado':'p. ej. Voy todos los meses / lo pone la web de la parroquia'}"></textarea></label>
+    <input type="text" id="aweb" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"></fieldset>
+   <label class="echk decl"><input type="checkbox" id="aacc" required><span>Declaro que es cierto según mi conocimiento y acepto que se publiquen mi nombre, mi relación con la iglesia, la fuente y la fecha, y que se guarde un registro con mi email (ver <a href="legal.html#privacidad" target="_blank">privacidad</a>).</span></label>`;
+  body.innerHTML=`<div class="al-form glass"><button class="x" type="button" id="alx" aria-label="Cancelar">×</button>
+   <h2 class="title" style="margin-top:0">${baja?'Avisar de que ya no se celebra':F.modo==='corregir'?'Corregir esta alabanza':'Añadir una misa o alabanza'}</h2>
+   ${F.modo!=='nueva'?`<p class="sub">${esc(it.nombre_iglesia)} · ${esc(alCuando(it))}</p>`:''}
+   <form id="aform" class="eform" novalidate>
+   ${baja?'<p class="note">Se quitará de la lista al momento. Queda registrado quién lo pidió, por si hubiera un error.</p>':`
+    ${F.modo==='nueva'?`<label class="efld"><span>Iglesia</span>${c?`<b class="al-sel">${esc(c.nombre)}${c.localidad?' · '+esc(c.localidad):''} <button type="button" class="lnk" id="alcam">Cambiar</button></b>`:`<input type="search" id="alq" placeholder="Escribe el nombre de la iglesia o del pueblo" autocomplete="off"><span class="al-hint">Busca entre las iglesias de tu zona. Si no sale, ve antes a «Cerca de mí» y busca su pueblo.</span><div class="al-opts" id="alopts"></div>`}</label>`:''}
+    <label class="efld"><span>¿Qué es?</span><select id="atip">${Object.entries(ATIPO).map(([k,v])=>`<option value="${k}"${(it.tipo||'misa')===k?' selected':''}>${v==='Alabanza'?'Otra (explícalo en la nota)':v}</option>`).join('')}</select></label>
+    <div class="al-2"><label class="efld"><span>Día</span><select id="adia">${ADIA.map((d,i)=>`<option value="${i}"${(it.dia??6)===i?' selected':''}>${cap(d)}</option>`).join('')}</select></label>
+    <label class="efld"><span>Hora</span><input type="text" id="ahora" inputmode="numeric" maxlength="5" placeholder="20:30" value="${esc(it.hora||'')}"></label></div>
+    <label class="efld"><span>¿Cada cuánto?</span><select id="afrec">${AFREC.map(([k,v])=>`<option value="${k}"${(it.frec||'semanal')===k?' selected':''}>${v}</option>`).join('')}</select></label>
+    <label class="efld"><span>Nota (opcional)</span><textarea id="anota" maxlength="400" rows="2" placeholder="p. ej. Solo en invierno; con grupo de música joven">${esc(it.nota||'')}</textarea></label>`}
+   ${quien}
+   <p class="eerr" id="aerr" role="alert" hidden></p>
+   <div class="cacts"><button class="btn guard" type="submit" id="asend">${baja?'Quitar de la lista':'Publicar'}</button><button class="btn ghost" type="button" id="alcan">Cancelar</button></div>
+   </form></div>`;
+  scrollTo({top:0,behavior:'smooth'});
+  const fin=()=>{ALF=null;renderAl()}; $('#alx').onclick=fin; $('#alcan').onclick=fin;
+  if($('#alcam'))$('#alcam').onclick=()=>{ALF.c=null;renderAl()};
+  if($('#alq')){const q=$('#alq');q.oninput=()=>{$('#alopts').innerHTML=alPick(q.value).map(({c,d})=>`<button type="button" data-alpk="${esc(c.id)}"><b>${esc(c.nombre)}</b><span>${esc(c.localidad||'')} · ${fmtKm(d)}</span></button>`).join('')||(q.value.length>1?'<p class="al-hint">No la encuentro entre las iglesias cargadas.</p>':'')};q.focus()}
+  $('#aform').onsubmit=async e=>{
+    e.preventDefault(); const err=$('#aerr'); err.hidden=true; const bad=m=>{err.textContent=m;err.hidden=false;err.scrollIntoView({block:'nearest'})};
+    const b={autor:$('#aaut').value,email:$('#aema').value,rol:$('#arol').value,motivo:$('#amot').value,acepto:$('#aacc').checked,web:$('#aweb').value};
+    if(F.it)b.sustituye=F.it.id;
+    if(baja)b.baja=true; else{
+      if(F.modo==='nueva'){const c=ALF.c;if(!c)return bad('Elige la iglesia.');Object.assign(b,{iglesia:c.id,nombre_iglesia:c.nombre,localidad:c.localidad||'',lat:c.lat,lon:c.lon})}
+      let h=$('#ahora').value.trim().replace(/[.,h]/g,':'); if(/^\d{1,2}$/.test(h))h+=':00'; if(/^\d:/.test(h))h='0'+h;
+      if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(h))return bad('Escribe la hora así: 20:30.');
+      Object.assign(b,{tipo:$('#atip').value,dia:+$('#adia').value,hora:h,frec:$('#afrec').value,nota:$('#anota').value});
+    }
+    if(b.autor.trim().length<3)return bad('Escribe tu nombre y apellidos.');
+    if(!/^\S+@\S+\.\S+$/.test(b.email.trim()))return bad('Escribe un email válido.');
+    if(!b.rol)return bad('Indica tu relación con la iglesia.');
+    if(b.motivo.trim().length<10)return bad('Cuenta un poco más de dónde sacas el dato.');
+    if(!b.acepto)return bad('Marca la declaración para poder publicarlo.');
+    const btn=$('#asend'); btn.disabled=true; btn.textContent='Publicando…';
+    try{
+      const r=await fetch('/api/alabanza',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}), d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.ok)throw new Error(d.error||'No se ha podido guardar. Inténtalo de nuevo.');
+      if(b.sustituye)AL=AL.filter(x=>x.id!==b.sustituye); if(d.item)AL.push(d.item);
+      ALF=null; renderAl(); toast(baja?'<b>Gracias.</b> Ya no aparece en la lista.':'<b>¡Gracias!</b> Ya está publicado.');
+    }catch(x){btn.disabled=false;btn.textContent=baja?'Quitar de la lista':'Publicar';bad(x.message)}
+  };
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-aled],[data-albaja],[data-alpk],[data-alver],#aladd,#caddal'); if(!t)return;
+  if(t.id==='aladd'){ALF={modo:'nueva',c:null};renderAl();return}
+  if(t.id==='caddal'){ALF={modo:'nueva',c:C[SEL]};location.hash='alabanza';return}
+  if(t.dataset.alpk){ALF.c=C.find(c=>c.id===t.dataset.alpk);renderAl();return}
+  if(t.dataset.alver){const i=C.findIndex(c=>c.id===t.dataset.alver);if(i>=0){SEL=i;location.hash='cerca'}return}
+  const id=+(t.dataset.aled||t.dataset.albaja), it=AL.find(a=>a.id===id); if(!it)return;
+  ALF={modo:t.dataset.aled?'corregir':'baja',it,c:C.find(c=>c.id===it.iglesia)};
+  if(VIEW!=='alabanza')location.hash='alabanza';else renderAl();
+});
+
 // ---------- render general ----------
 function render(){
   compute(); renderQuick();
   if(VIEW==='cerca'){renderBest();renderList();renderCard();MAP.draw()}
   if(VIEW==='semana')renderWeek();
   if(VIEW==='favoritas')renderFavs();
+  if(VIEW==='alabanza')renderAl();
   renderKpis();
 }
-const MISAS=['cerca','semana','favoritas'], VIEWS=['inicio'].concat(MISAS,['evangelio','oraciones','aprender','retiros']); let GPSTRY=false;
+const MISAS=['cerca','semana','favoritas','alabanza'], VIEWS=['inicio'].concat(MISAS,['evangelio','oraciones','aprender','retiros']); let GPSTRY=false;
 function route_(){
   const full=decodeURI((location.hash||'#inicio').slice(1)), h=full.split(/[?\/#]/)[0]; VIEW=VIEWS.includes(h)?h:(h?'cerca':'inicio');
-  const grp=VIEW==='retiros'||VIEW==='inicio'||VIEW==='oraciones'||VIEW==='evangelio'||VIEW==='aprender'?VIEW:'misas'; document.body.dataset.grp=grp;
+  const grp=VIEW==='retiros'||VIEW==='inicio'||VIEW==='oraciones'||VIEW==='evangelio'||VIEW==='aprender'?VIEW:'misas'; document.body.dataset.grp=grp;document.body.dataset.view=VIEW;
   VIEWS.forEach(v=>$('#v-'+v).hidden=v!==VIEW);
   document.querySelectorAll('.tabs a').forEach(a=>{const on=a.dataset.grp?a.dataset.grp===grp:a.getAttribute('href')==='#'+VIEW;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const tool=VIEW==='cerca'||VIEW==='semana'; $('#tool').hidden=!tool; $('#quick').hidden=!tool;

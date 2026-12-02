@@ -12,9 +12,15 @@
   }
   function pinta(){
     const q=$('#q').value.toLowerCase(), e=$('#est').value;
-    const L=DATA.filter(r=>(!e||r.estado===e)&&(!q||[r.nombre_iglesia,r.autor,r.email,r.iglesia,r.motivo].join(' ').toLowerCase().includes(q)));
-    $('#msg').textContent=L.length+' cambios'+(L.length!==DATA.length?' de '+DATA.length:'');
-    $('#lista').innerHTML=L.map(r=>{const h=JSON.parse(r.h);return `<article class="c ${r.estado}"><h2><span>${esc(r.nombre_iglesia)}</span><span class="tag ${r.estado}">${r.estado}</span></h2>
+    const L=DATA.filter(r=>(!e||r.estado===e)&&(!q||[r.nombre_iglesia,r.autor,r.email,r.iglesia,r.motivo,r._t||''].join(' ').toLowerCase().includes(q)));
+    $('#msg').textContent=L.length+' cambios y alabanzas'+(L.length!==DATA.length?' de '+DATA.length:'');
+    const DIA=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'], FR={semanal:'Todas las semanas','1':'1.º del mes','2':'2.º del mes','3':'3.º del mes','4':'4.º del mes',ultimo:'Último del mes',varia:'Variable'};
+    $('#lista').innerHTML=L.map(r=>{if(r._t==='alabanza')return `<article class="c ${r.estado}"><h2><span>Alabanza · ${esc(r.nombre_iglesia)}</span><span class="tag ${r.estado}">${r.estado}</span></h2>
+      <dl><dt>Fecha</dt><dd>${fecha(r.creado)}</dd><dt>Qué</dt><dd>${r.estado==='baja'?'Aviso de que ya no se celebra':r.sustituye?'Corrección de la entrada '+r.sustituye:'Entrada nueva'}: ${esc(r.tipo)}, ${DIA[r.dia]} ${esc(FR[r.frec]||r.frec)} a las ${esc(r.hora)}</dd>
+      <dt>Autor</dt><dd>${esc(r.autor)} · ${esc(r.rol)} · <a href="mailto:${esc(r.email)}">${esc(r.email)}</a></dd><dt>Motivo</dt><dd>${esc(r.motivo)}</dd>${r.nota?`<dt>Nota</dt><dd>${esc(r.nota)}</dd>`:''}
+      <dt>Huella IP</dt><dd>${esc(r.ip)}</dd>${r.nota_admin?`<dt>Registro</dt><dd>${esc(r.nota_admin)}</dd>`:''}</dl>
+      ${r.estado==='activo'||r.estado==='revertido'||r.estado==='retirado'?`<button type="button" class="${r.estado==='activo'?'sec':''}" data-id="${r.id}" data-tabla="alabanza" data-a="${r.estado==='activo'?'revertido':'activo'}">${r.estado==='activo'?'Retirar':'Volver a activar'}</button>`:''}</article>`;
+      const h=JSON.parse(r.h);return `<article class="c ${r.estado}"><h2><span>${esc(r.nombre_iglesia)}</span><span class="tag ${r.estado}">${r.estado}</span></h2>
       <dl><dt>Fecha</dt><dd>${fecha(r.creado)}</dd><dt>Tipo</dt><dd>${r.tipo==='correccion'?'Corrección de un horario existente':'Horario nuevo'}</dd>
       <dt>Autor</dt><dd>${esc(r.autor)} · ${esc(r.rol)} · <a href="mailto:${esc(r.email)}">${esc(r.email)}</a></dd>
       <dt>Motivo</dt><dd>${esc(r.motivo)}</dd><dt>Horario</dt><dd>${horas(h)}</dd>${r.obs?`<dt>Observaciones</dt><dd>${esc(r.obs)}</dd>`:''}
@@ -33,7 +39,7 @@
     const b=e.target.closest('[data-id]'); if(!b)return;
     const nota=b.dataset.a==='revertido'?prompt('Motivo de la reversión (queda en el registro):',''):'';
     if(nota===null)return;
-    b.disabled=true; const r=await api('POST',{id:+b.dataset.id,estado:b.dataset.a,nota}); if(r.ok)carga(); else{b.disabled=false;alert('No se ha podido guardar.')}
+    b.disabled=true; const r=await api('POST',{id:+b.dataset.id,estado:b.dataset.a,nota,tabla:b.dataset.tabla}); if(r.ok)carga(); else{b.disabled=false;alert('No se ha podido guardar.')}
   };
   // ---------- cuentas de retiros ----------
   let U=[], REP=[];

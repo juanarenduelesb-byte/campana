@@ -1374,6 +1374,44 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
 .mision-mail svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:640px){.mision{margin-top:40px}.mision-in{padding:24px 20px}.mision p{font-size:16px}.mision-mail{font-size:15px;padding:0 16px}}
 @media(max-width:760px){body.or-rezando .mision{display:none}}
+/* alabanza, consejo de edición y «Entre todos» */
+body[data-view=alabanza] #band{display:none}
+body:not([data-grp=inicio]) .entre{display:none}
+@media(max-width:420px){#subnav a{font-size:12.5px;padding:8px 1px}}
+.al-form{margin-top:14px}
+.edit-tip{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--gold-t);color:var(--ink);font-size:15px;line-height:1.4}
+.edit-tip svg{width:20px;height:20px;flex:none;margin-top:1px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.edit{background:var(--gold-t);border-color:color-mix(in srgb,var(--gold) 45%,transparent);color:var(--ink);font-weight:700}
+.al-hero{margin:8px 0 18px}.al-hero p{color:var(--muted);font-size:16.5px;line-height:1.5;max-width:62ch;margin:6px 0 14px}.al-hero p b{color:var(--ink)}
+.al-hero .eyebrow{color:var(--gold);font-weight:650;font-size:14px;margin:0}
+.al-sec{font-family:var(--serif);font-weight:720;font-size:21px;margin:22px 0 10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.al-sec small{font-family:var(--sans);font-weight:500;font-size:14px;color:var(--muted)}
+.al-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.al-it{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--raise)}
+.al-fi .al-it{padding:12px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+.al-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.al-tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--wine-t);color:var(--wine)}.al-tag.oracion,.al-tag.otra{background:var(--gold-t);color:var(--gold)}
+.al-km{color:var(--muted);font-size:14px;font-weight:600}
+.al-it h3{font-family:var(--serif);font-weight:720;font-size:19px;margin:0}.al-it .sub{margin:2px 0 8px;color:var(--muted);font-size:14px}
+.al-w{margin:0 0 6px;display:flex;flex-direction:column;gap:2px}.al-w b{font-size:16px}.al-w span{color:var(--wine);font-size:14px;font-weight:600}
+.al-n{margin:0 0 6px;font-size:14.5px;line-height:1.45}.al-by{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.4}
+.al-it .cacts{display:flex;flex-wrap:wrap;gap:8px}.al-it .cacts .btn{min-height:40px;padding:0 12px;font-size:14px}
+.al-form{position:relative;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--raise);max-width:640px}
+.al-form .x{position:absolute;top:12px;right:12px}
+.al-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.al-opts{display:grid;gap:6px;margin-top:8px}.al-opts button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:inherit;color:inherit}.al-opts button span{color:var(--muted);font-size:13px}
+.al-hint{display:block;color:var(--muted);font-size:13px;margin-top:4px}.al-sel{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.al-sel .lnk{background:none;border:0;color:var(--wine);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.entre{padding-top:72px}
+.entre-in{max-width:1050px;margin:0 auto;padding:40px 44px;border-radius:24px;background:radial-gradient(120% 140% at 100% 0%,var(--gold-t),var(--raise) 55%);border:1px solid var(--line);box-shadow:var(--sh1)}
+.entre h2{font-family:var(--serif);font-weight:760;font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;line-height:1.05;margin:6px 0 12px}
+.entre-sub{color:var(--muted);font-size:18px;line-height:1.5;max-width:60ch;margin:0 0 22px}
+.entre-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.entre-c{padding:22px;border-radius:18px;background:var(--raise);border:1px solid var(--line)}
+.entre-c h3{font-family:var(--serif);font-weight:720;font-size:21px;margin:0 0 10px}
+.entre-c ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px;line-height:1.45}.entre-c ol b{color:var(--wine)}
+.entre-c .lx-more{margin-top:16px}
+.entre-ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:15px}
+.entre-ul li{display:flex;gap:8px;align-items:center}.entre-ul svg{width:18px;height:18px;fill:none;stroke:var(--wine);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:760px){.entre{padding-top:48px}.entre-in{padding:24px 20px}.entre-g{grid-template-columns:1fr}.entre-sub{font-size:16.5px}.al-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ap *,.ap-fly{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1383,7 +1421,7 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
   <div class="seg tabs"><span class="pill-ind"></span><a href="#inicio" data-grp="inicio">Inicio</a><a href="#cerca" data-grp="misas">Horarios de misa</a><a href="#evangelio" data-grp="evangelio">Evangelio</a><a href="#oraciones" data-grp="oraciones">Oraciones</a><a href="#aprender" data-grp="aprender">Aprender</a><a href="#retiros" data-grp="retiros">Retiros</a></div>
   <button class="icon-btn" id="theme" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
 </div></nav>
-<nav class="subnav" id="subnav" aria-label="Horarios de misa"><div class="sub tabs"><span class="pill-ind"></span><a href="#cerca">Cerca de mí</a><a href="#semana">Esta semana</a><a href="#favoritas">Favoritas</a></div></nav>
+<nav class="subnav" id="subnav" aria-label="Horarios de misa"><div class="sub tabs"><span class="pill-ind"></span><a href="#cerca">Cerca de mí</a><a href="#semana">Esta semana</a><a href="#favoritas">Favoritas</a><a href="#alabanza">Alabanza</a></div></nav>
 
 <nav class="subnav" id="subnav-ret" aria-label="Retiros"><div class="sub tabs"><span class="pill-ind"></span><a href="#retiros" data-t="retiros">Retiros</a><a href="#retiros/calendario" data-t="calendario">Calendario</a><a href="#retiros/curas" data-t="curas">Sacerdotes</a><a href="#retiros/espacios" data-t="espacios">Espacios</a><a href="#retiros/mensajes" data-t="mensajes">Mensajes <b id="rt-badge" class="rtb" hidden>0</b></a><a href="#retiros/panel" data-t="panel" id="rt-cuenta">Entrar</a></div></nav>
 <nav class="tabbar" aria-label="Secciones"><div class="tabin tabs"><span class="pill-ind"></span><a href="#inicio" class="tb" data-grp="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Inicio</span></a><a href="#cerca" class="tb" data-grp="misas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horarios</span></a><a href="#evangelio" class="tb" data-grp="evangelio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg><span>Evangelio</span></a><a href="#oraciones" class="tb" data-grp="oraciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v4.5M9.8 4.7h4.4"/><circle cx="12" cy="11" r="1.5"/><circle cx="7.6" cy="13.2" r="1.5"/><circle cx="16.4" cy="13.2" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg><span>Oraciones</span></a><a href="#aprender" class="tb" data-grp="aprender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg><span>Aprender</span></a><a href="#retiros" class="tb" data-grp="retiros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 10 8l3.5 6 2-3 4.5 8.5z"/><circle cx="17" cy="6" r="2"/></svg><span>Retiros</span></a></div></nav>
@@ -1412,6 +1450,7 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
       <a class="lx-row" href="#semana"><span class="lx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="lx-rt"><b>Esta semana</b><small>El domingo, las vísperas y los festivos</small></span><span class="lx-ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="lx-row" href="#evangelio"><span class="lx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span><span class="lx-rt"><b>Evangelio del día</b><small>Léelo o escúchalo</small></span><span class="lx-ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="lx-row" href="#oraciones/rosario"><span class="lx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v4.5M9.8 4.7h4.4"/><circle cx="12" cy="11" r="1.5"/><circle cx="7.6" cy="13.2" r="1.5"/><circle cx="16.4" cy="13.2" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></span><span class="lx-rt"><b>Rosario guiado</b><small>Con un asistente que reza contigo</small></span><span class="lx-ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="lx-row" href="#alabanza"><span class="lx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span class="lx-rt"><b>Misas de alabanza</b><small>Con música, cerca de ti</small></span><span class="lx-ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="lx-row" href="#aprender"><span class="lx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg></span><span class="lx-rt"><b>Aprende la fe</b><small>Historias de la Biblia y retos para niños</small></span><span class="lx-ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </nav>
   </div>
@@ -1500,6 +1539,7 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
 
 <div class="wrap">
   <section id="v-cerca">
+    <p class="edit-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span><b>¿Algún horario está mal o falta?</b> Toca la iglesia y pulsa «Editar horario». Se publica al momento y lo ve todo el mundo.</span></p>
     <div class="bests" id="best"></div>
     <div class="status" id="status"></div>
     <div class="explore">
@@ -1523,6 +1563,8 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
     <div id="wbody"></div>
   </section>
 
+  <section id="v-alabanza" hidden><div id="abody"></div></section>
+
   <section id="v-favoritas" hidden>
     <h2 class="title">Tus iglesias favoritas</h2>
     <div id="fbody"></div>
@@ -1537,6 +1579,19 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
 
 
   <div class="health"><p><b>Información orientativa.</b> Los horarios pueden cambiar sin aviso (festivos, vísperas, celebraciones especiales, Semana Santa, Navidad). Antes de desplazarte, llama a la parroquia para confirmarlo.</p></div>
+  <section class="lx-in entre">
+    <div class="entre-in">
+      <p class="lx-k">Entre todos</p>
+      <h2>¿Un horario está mal? Cámbialo tú.</h2>
+      <p class="entre-sub">Hoy hay misa la mejoramos entre todos. Cualquiera puede corregir un horario o añadir una misa de alabanza, y el cambio se ve al momento.</p>
+      <div class="entre-g">
+        <div class="entre-c"><h3>Editar el horario de una iglesia</h3><ol><li>Entra en <b>Horarios</b> y toca la iglesia, en la lista o en el mapa.</li><li>Pulsa <b>«Editar horario»</b> y escribe las horas de cada día.</li><li>Pon tu nombre y de dónde sacas el dato, y pulsa <b>Publicar</b>.</li></ol><a class="lx-more" href="#cerca">Ir a Horarios</a></div>
+        <div class="entre-c"><h3>Misas y oraciones de alabanza</h3><ol><li>Entra en <b>Horarios › Alabanza</b>.</li><li>Pulsa <b>«Añadir una misa o alabanza»</b>, elige la iglesia, el día y la hora.</li><li>Si alguna cambia o ya no se celebra, pulsa <b>«Corregir»</b> o <b>«Ya no se celebra»</b>.</li></ol><a class="lx-more" href="#alabanza">Ver misas de alabanza</a></div>
+      </div>
+      <ul class="entre-ul"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cada cambio lleva el nombre de quien lo hace y queda registrado</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Si alguien se equivoca, se puede deshacer</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Sin registrarse ni instalar nada</span></li></ul>
+    </div>
+  </section>
+
   <section class="mision" aria-labelledby="misionT">
     <div class="mision-in">
       <p class="mision-k">Por qué existe esta web</p>
