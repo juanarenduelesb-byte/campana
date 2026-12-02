@@ -23,7 +23,11 @@ area["ISO3166-1"="ES"][admin_level=2]->.es;
 nwr["amenity"="place_of_worship"]["religion"="christian"](area.es)(%s,%s,%s,%s);
 out center tags qt;"""
 UA_OSM = 'Campana/1.0 (horarios de misa; +https://github.com/juanarenduelesb-byte/campana)'
-NO_CATOLICA = re.compile(r'evang|protest|bapti|adventist|jehov|testigos|pentecost|mormon|latter|orthodox|ortodox|anglican|lutheran|metodist|methodist|filadelfia|asamblea|cristiana de|iglesia de cristo|nueva vida|ministerio', re.I)
+# Solo misas católicas: fuera cualquier confesión que no lo sea. OpenStreetMap a menudo no indica la confesión
+# (denomination); entonces se descarta por el nombre todo lo que suena a evangélica, bautista, ortodoxa, etc.
+NO_CATOLICA = re.compile(r"evang[eèé]lic|evangel[ií]stic|protest|\bbaptist(s|e|church)?\b|\b(iglesia|església|esglesia|comunidad|centro|primera iglesia|igrexa) bautista|adventist|jehov|testigos|sal[oó]n del reino|kingdom hall|pentecost|mormon|latter|[uú]ltimos d[ií]as|orthodox|ortodox|biserica|anglican|episcopal|lutheran|luteran|metodist|methodist|presbiter|menonit|cuáquer|quaker|filadelfia|asamblea|cristiana de|iglesia de cristo|ni cristo|nueva vida|vida nueva|vida abundante|fuente de vida|luz y vida|centro de vida|ministerio|iglesia de dios|church of god|centro cristiano|comunidad cristiana|iglesia cristiana|església cristiana|esglesia cristiana|vida cristiana|celebración cristiana|familiar cristiana|fraternidad cristiana|ayuda cristian|cristiana china|parroquia cristiana|campanario de iglesia cristiana|cruz iglesia cristiana|doctrina cristiana|b[ií]blic|bible|tabern[aá]culo|luz del mundo|alianza|renacer|hosanna|maranatha|shalom|adonai|getsem|reformad|nueva apost|nova apost|apostica|kyrk|kirk|kirche|kerk|turistikirkko|jesus is lord|deeper life|calvary|hillsong|ejército de salvaci|salvation army|al l[ií]mite|ad remisi|^oasis$|^casa de oraci[oó]n$|^vida nueva$|ecum[eé]nic|esp[ií]rita\b|escuela dominical|darrers dies|ministries|pr[ií]ncipe de paz|reconc[ií]liate con dios|restauraci[oó]n familiar|religion de la virjen", re.I)
+# Lugares que no son templos (tanatorios, panteones, museos…): tampoco se muestran.
+NO_TEMPLO = re.compile(r"tanator|pante[oó]n|museo|necr[oó]polis|^plaza$|^tumba$|^entrada$", re.I)
 
 def _pide(servidor, q):
     req = urllib.request.Request(servidor, data=urllib.parse.urlencode({'data': q}).encode(),
@@ -164,7 +168,7 @@ def main(fich=None):
         if not nombre: continue
         den = (tg.get('denomination') or '').lower()
         if den and den not in ('catholic', 'roman_catholic', 'católica', 'catolica'): continue
-        if NO_CATOLICA.search(nombre): continue
+        if NO_CATOLICA.search(nombre) or NO_TEMPLO.search(nombre): continue
         if e['type'] == 'node': lat, lon = e['lat'], e['lon']
         elif 'center' in e: lat, lon = e['center']['lat'], e['center']['lon']
         else: continue
@@ -203,5 +207,24 @@ def main(fich=None):
     print('OSM: %d iglesias católicas con nombre, %d nuevas (no oficiales) en %d provincias, %d con horario' % (vistos, idx['osm']['n'], len(capas), n_h))
     return 0
 
+def refiltra():
+    """Aplica el filtro de confesión a las capas ya publicadas (sin descargar de nuevo)."""
+    idx = json.load(open(os.path.join(DATA, 'indice.json'), encoding='utf8'))
+    fuera = []
+    for c in idx['osm']['capas']:
+        f = os.path.join(DATA, c['id'] + '.js'); t = open(f, encoding='utf8').read()
+        L = json.loads(t[t.index('=', t.index(']')) + 1:].rstrip().rstrip(';'))
+        malo = lambda x: NO_CATOLICA.search(x['nombre']) or NO_TEMPLO.search(x['nombre'])
+        K = [x for x in L if not malo(x)]
+        fuera += [x['nombre'] for x in L if malo(x)]
+        open(f, 'w', encoding='utf8').write("(window.CAMPANA_DATA=window.CAMPANA_DATA||{})[%s]=%s;\n" % (json.dumps(c['id']), json.dumps(K, ensure_ascii=False, separators=(',', ':'))))
+        c['n'] = len(K); c['ok'] = sum(1 for x in K if x['interpretado'])
+    idx['osm']['n'] = sum(c['n'] for c in idx['osm']['capas']); idx['osm']['ok'] = sum(c['ok'] for c in idx['osm']['capas'])
+    open(os.path.join(DATA, 'indice.json'), 'w', encoding='utf8').write(json.dumps(idx, ensure_ascii=False))
+    open(os.path.join(DATA, 'indice.js'), 'w', encoding='utf8').write('window.CAMPANA_IDX=' + json.dumps(idx, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    print('Quitadas %d no católicas:' % len(fuera)); print('\n'.join(sorted(fuera)))
+    return 0
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--refiltra']: sys.exit(refiltra())
     sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else None))
