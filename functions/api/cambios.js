@@ -1,7 +1,7 @@
 // Horarios aportados por usuarios.
 // GET  /api/cambios  -> último cambio activo de cada iglesia (solo datos públicos)
 // POST /api/cambios  -> registra un cambio (nombre, email, rol, motivo y declaración obligatorios)
-import { json, sha256 } from '../../lib/util.js';
+import { json, cacheado, borraCache, sha256 } from '../../lib/util.js';
 
 const ROLES = ['Párroco o sacerdote', 'Secretaría parroquial', 'Miembro de la comunidad', 'Feligrés', 'Otro'];
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -17,7 +17,10 @@ function temporada(t) {
 }
 const txt = (v, max) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').slice(0, max) : '');
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet(ctx) {
+  return cacheado(ctx.request, ctx, () => leer(ctx.env));
+}
+async function leer(env) {
   const { results } = await env.DB.prepare(
     `SELECT id, iglesia, tipo, h, obs, base, autor, rol, motivo, creado FROM cambios
      WHERE id IN (SELECT MAX(id) FROM cambios WHERE estado = 'activo' GROUP BY iglesia)`).all();
@@ -26,7 +29,9 @@ export async function onRequestGet({ env }) {
   return json(out, 200, { 'cache-control': 'public, max-age=30' });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
+  borraCache(request.url, ctx);
   let b;
   try { b = await request.json(); } catch { return json({ error: 'Datos no válidos.' }, 400); }
   if (b.web) return json({ ok: true }); // campo trampa para bots

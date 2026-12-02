@@ -1,7 +1,7 @@
 // Misas y oraciones de alabanza, aportadas y corregidas por la gente.
 // GET  /api/alabanza  -> entradas activas (solo datos públicos)
 // POST /api/alabanza  -> nueva entrada, corrección (sustituye: id) o baja (sustituye: id, baja: true)
-import { json, sha256 } from '../../lib/util.js';
+import { json, cacheado, borraCache, sha256 } from '../../lib/util.js';
 
 const ROLES = ['Párroco o sacerdote', 'Secretaría parroquial', 'Miembro de la comunidad', 'Feligrés', 'Otro'];
 const TIPOS = ['misa', 'oracion', 'otra'];
@@ -11,12 +11,17 @@ const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,100}\.[a-z]{2,24}$/i;
 const txt = (v, max) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').slice(0, max) : '');
 const PUB = 'id, iglesia, nombre_iglesia, localidad, lat, lon, tipo, dia, frec, hora, nota, autor, rol, motivo, sustituye, creado';
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet(ctx) {
+  return cacheado(ctx.request, ctx, () => leer(ctx.env));
+}
+async function leer(env) {
   const { results } = await env.DB.prepare(`SELECT ${PUB} FROM alabanza WHERE estado = 'activo' ORDER BY id`).all();
   return json(results, 200, { 'cache-control': 'public, max-age=30' });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
+  borraCache(request.url, ctx);
   let b;
   try { b = await request.json(); } catch { return json({ error: 'Datos no válidos.' }, 400); }
   if (b.web) return json({ ok: true }); // campo trampa para bots
