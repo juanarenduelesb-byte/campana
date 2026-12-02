@@ -1032,6 +1032,7 @@ h1 em,h2 em,.title em,.rh1 em,.or h1 em{color:inherit}
 .lx-f li svg{width:22px;height:22px;color:var(--wine);margin-top:1px}
 .lx-ph{justify-self:center;width:min(100%,300px);padding:9px;border-radius:40px;background:#1E1114;box-shadow:0 40px 70px -36px rgb(60 10 22/.55)}
 .lx-ph img{display:block;width:100%;height:auto;border-radius:32px}
+.lx-more{display:inline-flex;align-items:center;gap:6px;margin-top:20px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--wine);color:var(--wine-ink);font-weight:650;text-decoration:none}
 @media(max-width:900px){.lx-steps{grid-template-columns:1fr}.lx-f{grid-template-columns:1fr;gap:32px;padding:28px}.lx-rev .lx-ft{order:0}.lx-ph{width:min(100%,280px)}}
 /* ---------- portada viva ---------- */
 .lx-live{margin:6px 6px 10px;padding:18px;border-radius:16px;background:var(--wine-t);color:var(--ink)}
@@ -1402,6 +1403,7 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
       <a class="lx-row" href="#semana"><span class="lx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="lx-rt"><b>Esta semana</b><small>El domingo, las vísperas y los festivos</small></span><span class="lx-ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="lx-row" href="#evangelio"><span class="lx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span><span class="lx-rt"><b>Evangelio del día</b><small>Léelo o escúchalo</small></span><span class="lx-ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="lx-row" href="#oraciones/rosario"><span class="lx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v4.5M9.8 4.7h4.4"/><circle cx="12" cy="11" r="1.5"/><circle cx="7.6" cy="13.2" r="1.5"/><circle cx="16.4" cy="13.2" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></span><span class="lx-rt"><b>Rosario guiado</b><small>Con un asistente que reza contigo</small></span><span class="lx-ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="lx-row" href="#aprender"><span class="lx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg></span><span class="lx-rt"><b>Aprende la fe</b><small>Historias de la Biblia y retos para niños</small></span><span class="lx-ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </nav>
   </div>
 </section>
@@ -1422,27 +1424,32 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
   <h2>Todo lo que puedes hacer.</h2>
   <article class="lx-f">
     <div class="lx-ft"><p class="lx-k">Horarios de misa</p><h3>Cerca de mí</h3><p>Las misas que empiezan a tu alrededor, ordenadas por la que te da tiempo a llegar.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>La más cercana y la primera en empezar, siempre arriba</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Distancia y tiempo andando o en coche</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cambia el radio: de 5 a 100 km</span></li></ul></div>
-    <div class="lx-ph"><img loading="lazy" width="390" height="760" src="img/s_cerca.webp" alt="Pantalla Cerca de mí"></div>
+    <div class="lx-ph"><img loading="lazy" width="390" height="760" src="img/s_cerca.webp?v=2" alt="Pantalla Cerca de mí"></div>
   </article>
 
   <article class="lx-f lx-rev">
     <div class="lx-ft"><p class="lx-k">Horarios de misa</p><h3>Esta semana</h3><p>Planifica el domingo, la víspera o un festivo con tiempo.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Las misas de cada día de la semana</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Horario de invierno y de verano</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Filtra por misas en otros idiomas</span></li></ul></div>
-    <div class="lx-ph"><img loading="lazy" width="390" height="760" src="img/s_semana.webp" alt="Pantalla Esta semana"></div>
+    <div class="lx-ph"><img loading="lazy" width="390" height="760" src="img/s_semana.webp?v=2" alt="Pantalla Esta semana"></div>
   </article>
 
   <article class="lx-f">
     <div class="lx-ft"><p class="lx-k">Evangelio</p><h3>El Evangelio de cada día</h3><p>El Evangelio que se lee hoy en misa, completo, con las lecturas y el tiempo litúrgico.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Léelo entero o escúchalo con voz</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Mira el de mañana o el del domingo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Compártelo por WhatsApp en un toque</span></li></ul></div>
-    <div class="lx-ph"><img loading="lazy" width="390" height="760" src="img/s_evangelio.webp" alt="Pantalla Evangelio del día"></div>
+    <div class="lx-ph"><img loading="lazy" width="390" height="760" src="img/s_evangelio.webp?v=2" alt="Pantalla Evangelio del día"></div>
   </article>
 
   <article class="lx-f lx-rev">
     <div class="lx-ft"><p class="lx-k">Oraciones</p><h3>Oraciones y rosario guiado</h3><p>Las oraciones de siempre y un asistente para rezar el rosario, solo o acompañado.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>El asistente dirige y tú respondes, o al revés</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Los misterios que tocan cada día</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Letra grande y modo para leer a tu ritmo</span></li></ul></div>
-    <div class="lx-ph"><img loading="lazy" width="390" height="760" src="img/s_oraciones.webp" alt="Pantalla Oraciones"></div>
+    <div class="lx-ph"><img loading="lazy" width="390" height="760" src="img/s_oraciones.webp?v=2" alt="Pantalla Oraciones"></div>
   </article>
 
   <article class="lx-f">
+    <div class="lx-ft"><p class="lx-k">Aprender</p><h3>La fe, contada paso a paso</h3><p>Historias de la Biblia, los Mandamientos, los Sacramentos y la Misa, explicados con palabras sencillas. Pensado para niños y para catequesis, y útil para cualquiera.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Veinte historias ilustradas, de la Creación a Pentecostés</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Retos con preguntas y estrellas para ganar</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>La Misa, el año de la Iglesia y qué hay dentro de un templo</span></li></ul><a class="lx-more" href="#aprender">Empezar a aprender</a></div>
+    <div class="lx-ph"><img loading="lazy" width="390" height="760" src="img/s_aprender.webp?v=2" alt="Pantalla Aprender: la historia del nacimiento de Jesús"></div>
+  </article>
+
+  <article class="lx-f lx-rev">
     <div class="lx-ft"><p class="lx-k">Tus iglesias</p><h3>Favoritas y modo oscuro</h3><p>Guarda tu parroquia y la de tus padres, y tenlas siempre a mano.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Sin cuenta ni contraseña</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Modo oscuro para no deslumbrar en el templo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Añádela a la pantalla de inicio como una app</span></li></ul></div>
-    <div class="lx-ph"><img loading="lazy" width="390" height="760" src="img/s_favoritas.webp" alt="Pantalla Favoritas"></div>
+    <div class="lx-ph"><img loading="lazy" width="390" height="760" src="img/s_favoritas.webp?v=2" alt="Pantalla Favoritas"></div>
   </article>
 
 </section>
