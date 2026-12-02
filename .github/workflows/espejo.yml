@@ -1,0 +1,34 @@
+# Copia de emergencia de la web en GitHub Pages: https://juanarenduelesb-byte.github.io/campana/
+# Sirve cuando las IP de Cloudflare están bloqueadas en España (bloqueos de LaLiga los días de fútbol).
+# Se publica sola con cada cambio en main. Requiere activar una vez: Settings › Pages › Source: GitHub Actions.
+name: Copia de emergencia (GitHub Pages)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: espejo
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar la copia
+        run: |
+          mkdir -p _espejo && cp -r site/. _espejo/
+          rm -f _espejo/_headers _espejo/_routes.json _espejo/admin.html _espejo/admin.js
+          touch _espejo/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _espejo
+      - id: deploy
+        uses: actions/deploy-pages@v4

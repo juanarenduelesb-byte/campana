@@ -1,5 +1,7 @@
 (function(){
 'use strict';
+// En la copia de emergencia de GitHub Pages la API sigue en Cloudflare (pages.dev)
+const API=location.hostname.endsWith('github.io')?'https://campana-bii.pages.dev':'';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -320,7 +322,7 @@ function applyUsr(c){
   if(u.base&&u.base!==JSON.stringify(orig.h))return c;
   c._orig=orig; c.h=u.h; c.obs=u.obs; c.interpretado=true; c.usr=u; delete c._s; delete c._u; return c;
 }
-fetch('/api/cambios').then(r=>r.ok?r.json():{}).then(d=>{USR=d||{};C.forEach(applyUsr);render()}).catch(()=>{USR={}});
+fetch(API+'/api/cambios').then(r=>r.ok?r.json():{}).then(d=>{USR=d||{};C.forEach(applyUsr);render()}).catch(()=>{USR={}});
 const EDN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo y festivos'];
 const EROL=['Párroco o sacerdote','Secretaría parroquial','Miembro de la comunidad','Feligrés','Otro'];
 function parseHoras(v){
@@ -376,7 +378,7 @@ function renderEdit(c){
     if(!body.acepto)return bad('Marca la declaración para poder publicarlo.');
     const btn=$('#esend'); btn.disabled=true; btn.textContent='Publicando…';
     try{
-      const r=await fetch('/api/cambios',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}), d=await r.json().catch(()=>({}));
+      const r=await fetch(API+'/api/cambios',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}), d=await r.json().catch(()=>({}));
       if(!r.ok||!d.ok)throw new Error(d.error||'No se ha podido guardar. Inténtalo de nuevo.');
       if(d.cambio){USR=USR||{};USR[c.id]=d.cambio;if(c._orig){Object.assign(c,c._orig);delete c._orig;delete c.usr}applyUsr(c)}
       EDIT=null; render(); toast('<b>¡Gracias!</b> El horario ya está publicado.');
@@ -534,7 +536,7 @@ let AL=[], ALF=null; // entradas activas y formulario abierto {modo:'nueva'|'cor
 const ADIA=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'], AORD={'1':'primer','2':'segundo','3':'tercer','4':'cuarto',ultimo:'último'};
 const ATIPO={misa:'Misa con alabanza',oracion:'Oración de alabanza',otra:'Alabanza'};
 const AFREC=[['semanal','Todas las semanas'],['1','El 1.º del mes'],['2','El 2.º del mes'],['3','El 3.º del mes'],['4','El 4.º del mes'],['ultimo','El último del mes'],['varia','Fechas variables']];
-fetch('/api/alabanza').then(r=>r.ok?r.json():[]).then(d=>{AL=Array.isArray(d)?d:[];if(VIEW==='alabanza'||SEL!==null)render()}).catch(()=>{});
+fetch(API+'/api/alabanza').then(r=>r.ok?r.json():[]).then(d=>{AL=Array.isArray(d)?d:[];if(VIEW==='alabanza'||SEL!==null)render()}).catch(()=>{});
 function alCuando(a){
   const d=ADIA[a.dia], pl=a.dia===5||a.dia===6?d+'s':d;
   return (a.frec==='semanal'?`Todos los ${pl}`:a.frec==='varia'?`Algunos ${pl} (fechas variables)`:`El ${AORD[a.frec]} ${d} de cada mes`)+' a las '+a.hora;
@@ -624,7 +626,7 @@ function alForm(body){
     if(!b.acepto)return bad('Marca la declaración para poder publicarlo.');
     const btn=$('#asend'); btn.disabled=true; btn.textContent='Publicando…';
     try{
-      const r=await fetch('/api/alabanza',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}), d=await r.json().catch(()=>({}));
+      const r=await fetch(API+'/api/alabanza',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}), d=await r.json().catch(()=>({}));
       if(!r.ok||!d.ok)throw new Error(d.error||'No se ha podido guardar. Inténtalo de nuevo.');
       if(b.sustituye)AL=AL.filter(x=>x.id!==b.sustituye); if(d.item)AL.push(d.item);
       ALF=null; renderAl(); toast(baja?'<b>Gracias.</b> Ya no aparece en la lista.':'<b>¡Gracias!</b> Ya está publicado.');
@@ -653,7 +655,7 @@ document.querySelectorAll('.lx-ph img').forEach(i=>{const re=()=>{if(i.dataset.r
     if(b.email&&!/^\S+@\S+\.\S+$/.test(b.email))return bad('Revisa el email, o déjalo vacío.');
     if(!b.acepto)return bad('Marca la casilla de privacidad para poder enviarlo.');
     const btn=$('#csend');btn.disabled=true;btn.textContent='Enviando…';
-    try{const r=await fetch('/api/comentarios',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}),d=await r.json().catch(()=>({}));
+    try{const r=await fetch(API+'/api/comentarios',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}),d=await r.json().catch(()=>({}));
       if(!r.ok||!d.ok)throw new Error(d.error||'No se ha podido enviar. Inténtalo de nuevo o escríbeme al correo.');
       f.reset();$('#cok').hidden=false;btn.textContent='Enviar otro comentario';btn.disabled=false;
     }catch(x){btn.disabled=false;btn.textContent='Enviar comentario';bad(x.message)}};
