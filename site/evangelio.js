@@ -176,8 +176,42 @@ async function tarjeta() {
  el.querySelector('[data-ev=cel]').textContent = x.n;
  el.style.setProperty('--lc', (COLOR[x.co] || [0, '#9b7428'])[1]);
  el.hidden = false;
+ const d = await texto(x.ev[0]), b = el.querySelector('.evh-play');
+ if (d && d.a && b) {
+  b.hidden = false;
+  b.onclick = () => {
+   if (!AU) { AU = new Audio('audio/ev/' + clave(x.ev[0]) + '.mp3'); AU.onplay = AU.onpause = AU.onended = () => { b.innerHTML = (AU && !AU.paused ? I.pausa + 'Pausa' : I.play + 'Escuchar'); }; }
+   AU.paused ? AU.play().catch(() => {}) : AU.pause();
+  };
+ }
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tarjeta); else tarjeta();
+// El tiempo litúrgico en la portada: en Adviento, la corona con las velas que tocan encendidas.
+function corona(n) {
+ const col = ['#6d3b8c', '#6d3b8c', '#d68aa0', '#6d3b8c'], X = [22, 40, 58, 76];
+ const velas = X.map((x, i) => {
+  const on = i < n, y = i % 2 ? 46 : 42;
+  return `<rect x="${x - 4.5}" y="${y}" width="9" height="${70 - y}" rx="2.5" fill="${col[i]}"/>` + (on ? `<ellipse class="lx-glow" cx="${x}" cy="${y - 7}" rx="9" ry="11" fill="#E5B84B" opacity=".5"/><path class="lx-flame" d="M${x} ${y - 15}c4 5 5 8 0 12.5c-5-4.5-4-7.5 0-12.5z" fill="#F3CF72"/>` : `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - 4}" stroke="#2a161b" stroke-width="1.4"/>`);
+ }).join('');
+ return `<svg viewBox="0 0 98 96" aria-hidden="true"><ellipse cx="49" cy="74" rx="44" ry="13" fill="#2f5d3a"/><ellipse cx="49" cy="72" rx="36" ry="8" fill="#3f7a4b"/>${[10,24,40,58,74,88].map((x, i) => `<circle cx="${x}" cy="${74 + (i % 2 ? 6 : -4)}" r="3" fill="#b02a2a"/>`).join('')}${velas}</svg>`;
+}
+const ORD_ES = ['', 'primera', 'segunda', 'tercera', 'cuarta'];
+async function temporada() {
+ const el = document.getElementById('lx-season'); if (!el) return;
+ const x = await dia(hoyISO()); if (!x) return;
+ const m = (x.n || '').match(/(\d)\S*\s+(semana|domingo) de Adviento/i);
+ if (x.t === 'ADVENT' && m) {
+  const n = +m[1];
+  el.innerHTML = corona(n) + `<span><b>${n}.ª semana de Adviento</b><span>${n === 1 ? 'Encendemos la primera vela de la corona' : 'Ya arden ' + n + ' velas de la corona'}</span></span>`;
+ } else if (x.t === 'CHRISTMAS_TIME') {
+  el.innerHTML = `<svg viewBox="0 0 98 96" aria-hidden="true"><circle class="lx-glow" cx="49" cy="46" r="30" fill="#E5B84B" opacity=".4"/><path d="M49 10l7 26 26 10-26 10-7 26-7-26-26-10 26-10z" fill="#F3CF72"/></svg><span><b>Tiempo de Navidad</b><span>${esc(x.n)}</span></span>`;
+ } else {
+  const c = (COLOR[x.co] || [0, '#E5B84B'])[1];
+  el.innerHTML = `<svg viewBox="0 0 98 96" aria-hidden="true"><circle class="lx-glow" cx="49" cy="48" r="26" fill="${c}" opacity=".45"/><rect x="44" y="34" width="10" height="42" rx="3" fill="#FAF6F2"/><path class="lx-flame" d="M49 16c5 6 6 10 0 15.5c-6-5.5-5-9.5 0-15.5z" fill="#F3CF72"/></svg><span><b>${esc(TIEMPO[x.t] || 'Hoy')}</b><span>${esc(x.n)}</span></span>`;
+ }
+ el.hidden = false;
+}
+const arranca = () => { tarjeta(); temporada(); };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca); else arranca();
 
 function route(sub) {
  const m = (sub || '').match(/^\d{4}-\d{2}-\d{2}$/);

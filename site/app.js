@@ -551,7 +551,9 @@ function inicioKpis(){
 }
 
 window.toast=toast; window.esc=esc; window.moveInd=moveInd; // para retiros.js
-addEventListener('hashchange',route_);
+addEventListener('hashchange',()=>{ // transición suave entre secciones, donde el navegador la admite
+  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(route_);else route_();
+});
 function moveInd(){document.querySelectorAll('.tabs').forEach(t=>{const a=t.querySelector('a.on'),i=t.querySelector('.pill-ind');if(!a||!i||!a.offsetWidth)return;i.style.width=a.offsetWidth+'px';i.style.transform=`translateX(${a.offsetLeft}px)`})}
 addEventListener('resize',moveInd);
 if(document.fonts)document.fonts.ready.then(moveInd);
@@ -577,4 +579,47 @@ if(!CONSENT())showCookies(false);
 route_();
 ensureNear(DEFLOC.lat,DEFLOC.lon,60).then(ch=>{if(ch)render()});
 setInterval(()=>{render()},30000);
+// ---------- portada viva: las próximas misas a tu alrededor, con cuenta atrás ----------
+(function(){
+  const box=document.getElementById('lx-lbody'), clock=document.getElementById('lx-clock'); if(!box)return;
+  const hm=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'});
+  const tick=()=>{clock.textContent=hm.format(new Date())}; tick(); setInterval(tick,15000);
+  let LIST=[], T=0;
+  const andando=k=>Math.max(1,Math.round(k*1.3/4.8*60));
+  const falta=s=>{if(s<=0)return 'empezando';const m=Math.floor(s/60),x=s%60;if(m>=60){const h=Math.floor(m/60);return 'en '+h+' h '+(m%60?m%60+' min':'')}return 'en '+(m?m+' min ':'')+String(x).padStart(2,'0')+' s'};
+  function pinta(){
+    const n=nowMad(), sec=n.min*60+new Date().getSeconds();
+    box.querySelectorAll('[data-abs]').forEach(e=>{const s=e.dataset.abs*60-sec;e.textContent=falta(s);e.closest('.lx-m').classList.toggle('soon',s>0&&s<=1800)});
+  }
+  function muestra(lat,lon,label){
+    box.innerHTML='<p class="lx-ldim">Buscando misas cerca de ti…</p>';
+    const espera=()=>new Promise(r=>{const t=()=>LOADING?setTimeout(t,250):r();t()}); // por si otra carga sigue en marcha
+    ensureNear(lat,lon,20).then(espera).then(()=>{
+      const n=nowMad(), out=[];
+      for(const c of C){
+        if(c.res)continue;
+        const d=distKm(lat,lon,c.lat,c.lon); if(d>8)continue;
+        const u=upcoming(c,n,1,4), w=d<2.2?andando(d):eta(d);
+        const m=u.find(x=>x.abs-n.min>=w-3); if(m)out.push({c,d,m,w,pie:d<2.2});
+      }
+      out.sort((a,b)=>a.m.abs-b.m.abs||a.d-b.d);
+      LIST=out.slice(0,3);
+      if(!LIST.length){box.innerHTML='<p class="lx-ldim">No encuentro misas en las próximas horas a menos de 8 km. <a href="#cerca">Busca más lejos</a>.</p>';return}
+      box.innerHTML=LIST.map(({c,d,m,w,pie})=>`<a class="lx-m" href="#cerca" data-id="${esc(c.id)}"><span class="lx-mt">${m.k?'<small style="font-size:15px;letter-spacing:0;display:block;color:var(--muted)">mañana</small>':''}${m.t}</span><span class="lx-mn">${esc(c.nombre)}</span><span class="lx-md"><b data-abs="${m.abs}"></b> · ${fmtKm(d)} · ${w} min ${pie?'andando':'en coche'}</span></a>`).join('')+`<div class="lx-lfoot"><span class="lx-ldim" style="margin:0">${esc(label||'Cerca de ti')}</span><a href="#cerca">Ver todas →</a></div>`;
+      pinta(); clearInterval(T); T=setInterval(pinta,1000);
+    });
+  }
+  function pide(){
+    if(!navigator.geolocation){box.innerHTML='<p class="lx-ldim">Tu navegador no da la ubicación. <a href="#cerca">Busca tu pueblo</a>.</p>';return}
+    box.innerHTML='<p class="lx-ldim">Pidiendo tu ubicación…</p>';
+    navigator.geolocation.getCurrentPosition(p=>{
+      const la=p.coords.latitude, lo=p.coords.longitude; NEAR={lat:la,lon:lo};
+      const {p:pl,d}=nearestPlace(la,lo); muestra(la,lo,d<12&&pl?'Cerca de '+pl.n:'Cerca de ti');
+    },()=>{box.innerHTML='<p class="lx-ldim">No he podido leer tu ubicación. <a href="#cerca">Escribe tu pueblo o tu barrio</a>.</p>'},{timeout:9000,maximumAge:120000});
+  }
+  document.getElementById('lx-gps').addEventListener('click',pide);
+  // si ya diste permiso otra vez, se muestran solas
+  try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')pide()}).catch(()=>{})}catch(e){}
 })();
+})();
+
