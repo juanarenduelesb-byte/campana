@@ -446,12 +446,13 @@ const MAP=(function(){
     if(tiles)m.removeLayer(tiles);
     tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
   }
-  setTiles();
-  new MutationObserver(setTiles).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',setTiles);
+  // las teselas del mapa solo se piden cuando el mapa se ve (no al abrir Inicio, Evangelio…)
+  new MutationObserver(()=>{if(tiles)setTiles()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(tiles)setTiles()});
   const layer=L.layerGroup().addTo(m);
   function heroSet(){const h=heroes();const s=new Set();if(h){s.add(h.near.c.i);s.add(h.first.c.i)}return s}
   function draw(){
+    if(!tiles&&VIEW==='cerca'){m.invalidateSize();setTiles()}
     layer.clearLayers();
     const b=m.getBounds().pad(.25), hs=heroSet(), z=m.getZoom();
     if(z<8.5){ // vista de España: una burbuja por diócesis cubierta
