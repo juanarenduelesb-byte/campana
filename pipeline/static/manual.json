@@ -3,10 +3,158 @@
   "on13372436848": {
     "nota": "Iglesia de Peregrinos (Schoenstatt), Pozuelo de Alarcón",
     "localidad": "Pozuelo de Alarcón",
-    "h": {"inv": {"lab": [[], [], [], [], []], "visp": [], "fest": ["11:30", "13:00"]},
-          "ver": {"lab": [[], [], [], [], []], "visp": [], "fest": ["11:30", "13:00"]}},
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [],
+        "fest": [
+          "11:30",
+          "13:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [],
+        "fest": [
+          "11:30",
+          "13:00"
+        ]
+      }
+    },
     "obs": "Los días 18 de cada mes, Misa de Alianza a las 20:00.",
     "interpretado": true,
     "manual": "2026-11-30"
+  },
+  "md-843": {
+    "nota": "Asunción de Nuestra Señora (Aravaca). Corregido con la web de la parroquia (asuncionaravaca.es) y el aviso de una feligresa: las misas de 8:00 y 13:00 no son en el templo.",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "10:00",
+          "19:00",
+          "20:00"
+        ],
+        "fest": [
+          "09:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "19:00",
+          "20:00",
+          "21:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "10:00",
+          "20:00"
+        ],
+        "fest": [
+          "09:00",
+          "12:00",
+          "19:00",
+          "20:00",
+          "21:00"
+        ]
+      }
+    },
+    "obs": "Las misas de las 8:00 no son en el templo parroquial: las celebran los sacerdotes de la parroquia en comunidades religiosas de Aravaca, en las Hermanas de San Pedro Claver (de lunes a viernes a las 8:00; sábados a las 9:00) y en las Josefinas Trinitarias. Las Hermanas de Jesús, María y José tienen misa de lunes a sábado a las 13:00. Ermita de Nuestra Señora del Buen Camino: domingos y festivos a las 12:30, 13:30 y 18:30.",
+    "interpretado": true,
+    "manual": "2026-12-02"
+  },
+  "ow331165016": {
+    "nota": "Ermita de Nuestra Señora del Buen Camino (Aravaca), según la web de la parroquia de la Asunción.",
+    "localidad": "Madrid (Aravaca)",
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [],
+        "fest": [
+          "12:30",
+          "13:30",
+          "18:30"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [],
+        "fest": [
+          "12:30",
+          "13:30",
+          "18:30"
+        ]
+      }
+    },
+    "obs": "Depende de la parroquia de la Asunción de Aravaca. Sin misa diaria; los jueves hay exposición del Santísimo. En verano el horario puede cambiar.",
+    "interpretado": true,
+    "manual": "2026-12-02"
   }
 }
