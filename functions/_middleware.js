@@ -3,7 +3,7 @@
 // - campana-bii.pages.dev (la dirección antigua) → solo cuando ACTIVO sea true, es decir, cuando hoyhaymisa.es ya responda;
 //   antes rompería los enlaces que ya circulan. Las vistas previas (xxx.campana-bii.pages.dev) no se tocan.
 // Solo se aplica a páginas (ver site/_routes.json): los archivos estáticos no pasan por aquí y la API nunca se redirige.
-const ACTIVO = false; // desactivado unas horas: algunos proveedores aún guardan en caché que el dominio no existía
+const ACTIVO = true;
 const DOMINIO = 'https://hoyhaymisa.es';
 
 export async function onRequest(ctx) {
