@@ -1069,7 +1069,7 @@ h1 em,h2 em,.title em,.rh1 em,.or h1 em{color:inherit}
 #ev-home .evh-go{text-decoration:none}
 #ev-home .evh-play{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
 #ev-home .evh-play svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:640px){#ev-home .evh-play{flex:1 1 40%;justify-content:center}#ev-home .evh-go{flex:1 1 40%;width:auto}}
+@media(max-width:640px){#ev-home .evh-t{flex:1 1 100%;display:block}#ev-home .evh-play{flex:1 1 40%;justify-content:center}#ev-home .evh-go{flex:1 1 40%;width:auto}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 .lx-season .lx-med{display:block;width:172px;height:172px;flex:none;filter:drop-shadow(0 14px 22px rgb(0 0 0/.35))}
 .lx-season .lx-med svg{width:172px!important;height:172px!important}
@@ -1082,6 +1082,12 @@ h1 em,h2 em,.title em,.rh1 em,.or h1 em{color:inherit}
 @keyframes lx-tw{from{opacity:.25}to{opacity:1}}
 @media(max-width:560px){.lx-season .lx-med,.lx-season .lx-med svg{width:124px!important;height:124px!important}.lx-season{gap:16px}.lx-season b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.lx-season .tw{animation:none}}
+/* barra inferior: siempre cabe, también en móviles estrechos */
+.tabbar{width:calc(100vw - 20px);max-width:460px}
+.tabin{width:100%}
+.tabin .tb{flex:1 1 0;min-width:0;padding-left:2px;padding-right:2px}
+.tabin .tb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+@media(max-width:360px){.tabin .tb{font-size:11px}.tb svg{width:20px;height:20px}}
 </style>
 </head>
 <body>
