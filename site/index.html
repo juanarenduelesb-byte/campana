@@ -33,7 +33,7 @@
 :root{
   --bg:#f1eee9; --paper:#fbfaf7; --raise:#ffffff; --ink:#221a18; --muted:#6e6460; --faint:#857a74;
   --line:#e3ddd5; --line2:#d6cec4;
-  --wine:#6B1426; --wine-ink:#fff; --wine-t:#f3e4e4; --gold:#9b7428; --gold-t:#f1e8d4; --ok:#2f6b4f;
+  --wine:#6B1426; --wine-ink:#fff; --wine-t:#f3e4e4; --gold:#856220; --gold-t:#f1e8d4; --ok:#2f6b4f;
   --water:#dfe5e6; --land:#f7f5f1; --landline:#d9d2c8;
   --serif:"Bricolage Grotesque","Atkinson Hyperlegible Next",system-ui,sans-serif;
   --sans:"Atkinson Hyperlegible Next",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -168,7 +168,7 @@ h1 em{font-style:italic;color:var(--wine)}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .dot.s-pronto,.dot.s-curso{background:var(--wine);box-shadow:0 0 0 4px var(--wine-t)}
 .dot.s-hoy{background:var(--gold)} .dot.s-luego{background:var(--faint)} .dot.s-nd{background:transparent;border:1.5px solid var(--faint)}
-.st.s-pronto,.st.s-curso,b.s-pronto,b.s-curso{color:var(--wine)} .st.s-hoy,b.s-hoy{color:var(--gold)} .st.s-nd{color:var(--faint)}
+.st.s-pronto,.st.s-curso,b.s-pronto,b.s-curso{color:var(--wine)} .st.s-hoy,b.s-hoy{color:var(--gold)} .st.s-nd{color:var(--muted)}
 .badge{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:12px;background:var(--gold-t);color:var(--gold);vertical-align:2px;margin-left:4px}
 .badge.warn{background:var(--wine-t);color:var(--wine)}
 .stbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--faint);flex:none;transition:transform .45s var(--spring),color .3s}
@@ -1153,7 +1153,7 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
 /* barra superior de sección */
 .ap-bar{position:sticky;top:calc(var(--toph,64px) + 6px);z-index:20;display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px;pointer-events:none}
 .ap-bar>*{pointer-events:auto}
-.ap-back,.ap-stars{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;background:color-mix(in srgb,var(--raise) 85%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.ap-back,.ap-stars{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--raise);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .ap-back svg{width:18px;height:18px;stroke-width:2.2}
 .ap-stars{padding:0 14px}
 .ap-stars svg{width:18px;height:18px;fill:#E5B84B;stroke:none}
@@ -1353,6 +1353,17 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
 }
 .ap-path,.ap-paths>*{min-width:0}.ap-pt b{overflow-wrap:break-word}
 @media(max-width:360px){.ap h1{font-size:31px}.ap-path{gap:10px;padding:14px}.ap-pi{width:44px;height:44px}}
+/* pestañas: el texto activo solo se vuelve blanco cuando la píldora ya está debajo, sin rebote, y la barra no se funde en las transiciones de página */
+.seg .pill-ind,.subnav .pill-ind,.tabin .pill-ind{transition:transform .34s cubic-bezier(.2,.8,.2,1),width .34s cubic-bezier(.2,.8,.2,1)!important}
+.seg a,.tb,.subnav a{transition:none!important}
+.seg a.on,.tb.on,.subnav a.on{transition:color .18s ease .22s!important}
+.topnav{view-transition-name:topnav}.tabbar{view-transition-name:tabbar}
+::view-transition-old(topnav),::view-transition-old(tabbar){display:none}
+::view-transition-new(topnav),::view-transition-new(tabbar){animation:none}
+@media(prefers-reduced-motion:reduce){.seg .pill-ind,.subnav .pill-ind,.tabin .pill-ind,.seg a,.tb{transition:none!important}}
+/* barra inferior opaca: lo que pasa por detrás no tapa las palabras */
+.tabin{background:var(--raise)!important}
+.tb:not(.on){color:color-mix(in srgb,var(--ink) 72%,var(--raise))}
 @media(prefers-reduced-motion:reduce){.ap *,.ap-fly{animation:none!important;transition:none!important}}
 </style>
 </head>
