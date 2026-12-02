@@ -641,6 +641,9 @@ document.addEventListener('click',e=>{
   if(VIEW!=='alabanza')location.hash='alabanza';else renderAl();
 });
 
+// Capturas de la portada: si alguna no carga (red lenta, caché rota), se reintenta una vez
+document.querySelectorAll('.lx-ph img').forEach(i=>{const re=()=>{if(i.dataset.re)return;i.dataset.re=1;setTimeout(()=>{i.src=i.src.split('?')[0]+'?v=3&r='+Date.now()},1500)};i.addEventListener('error',re);if(i.complete&&!i.naturalWidth)re()});
+
 // ---------- comentarios del pie ----------
 (()=>{const f=$('#cform');if(!f)return;
   f.onsubmit=async e=>{e.preventDefault();const err=$('#cerr'),bad=m=>{err.textContent=m;err.hidden=false};err.hidden=true;
