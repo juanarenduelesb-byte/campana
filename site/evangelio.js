@@ -185,29 +185,35 @@ async function tarjeta() {
   };
  }
 }
-// El tiempo litúrgico en la portada: en Adviento, la corona con las velas que tocan encendidas.
-function corona(n) {
- const col = ['#6d3b8c', '#6d3b8c', '#d68aa0', '#6d3b8c'], X = [22, 40, 58, 76];
- const velas = X.map((x, i) => {
-  const on = i < n, y = i % 2 ? 46 : 42;
-  return `<rect x="${x - 4.5}" y="${y}" width="9" height="${70 - y}" rx="2.5" fill="${col[i]}"/>` + (on ? `<ellipse class="lx-glow" cx="${x}" cy="${y - 7}" rx="9" ry="11" fill="#E5B84B" opacity=".5"/><path class="lx-flame" d="M${x} ${y - 15}c4 5 5 8 0 12.5c-5-4.5-4-7.5 0-12.5z" fill="#F3CF72"/>` : `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - 4}" stroke="#2a161b" stroke-width="1.4"/>`);
- }).join('');
- return `<svg viewBox="0 0 98 96" aria-hidden="true"><ellipse cx="49" cy="74" rx="44" ry="13" fill="#2f5d3a"/><ellipse cx="49" cy="72" rx="36" ry="8" fill="#3f7a4b"/>${[10,24,40,58,74,88].map((x, i) => `<circle cx="${x}" cy="${74 + (i % 2 ? 6 : -4)}" r="3" fill="#b02a2a"/>`).join('')}${velas}</svg>`;
-}
+// El tiempo litúrgico en la portada: una escena distinta para cada tiempo y fiesta (img/temporada).
 const ORD_ES = ['', 'primera', 'segunda', 'tercera', 'cuarta'];
 async function temporada() {
  const el = document.getElementById('lx-season'); if (!el) return;
  const x = await dia(hoyISO()); if (!x) return;
- const m = (x.n || '').match(/(\d)\S*\s+(semana|domingo) de Adviento/i);
- if (x.t === 'ADVENT' && m) {
-  const n = +m[1];
-  el.innerHTML = corona(n) + `<span><b>${n}.ª semana de Adviento</b><span>${n === 1 ? 'Encendemos la primera vela de la corona' : 'Ya arden ' + n + ' velas de la corona'}</span></span>`;
- } else if (x.t === 'CHRISTMAS_TIME') {
-  el.innerHTML = `<svg viewBox="0 0 98 96" aria-hidden="true"><circle class="lx-glow" cx="49" cy="46" r="30" fill="#E5B84B" opacity=".4"/><path d="M49 10l7 26 26 10-26 10-7 26-7-26-26-10 26-10z" fill="#F3CF72"/></svg><span><b>Tiempo de Navidad</b><span>${esc(x.n)}</span></span>`;
- } else {
-  const c = (COLOR[x.co] || [0, '#E5B84B'])[1];
-  el.innerHTML = `<svg viewBox="0 0 98 96" aria-hidden="true"><circle class="lx-glow" cx="49" cy="48" r="26" fill="${c}" opacity=".45"/><rect x="44" y="34" width="10" height="42" rx="3" fill="#FAF6F2"/><path class="lx-flame" d="M49 16c5 6 6 10 0 15.5c-6-5.5-5-9.5 0-15.5z" fill="#F3CF72"/></svg><span><b>${esc(TIEMPO[x.t] || 'Hoy')}</b><span>${esc(x.n)}</span></span>`;
+ const n = x.n || '';
+ let k = 'ordinario', t1 = TIEMPO[x.t] || 'Hoy', t2 = n, velas = 0;
+ const adv = n.match(/(\d)\S*\s+(semana|domingo) de Adviento/i);
+ if (x.t === 'ADVENT' && adv) { k = 'adviento'; velas = +adv[1]; t1 = velas + '.ª semana de Adviento'; t2 = velas === 1 ? 'Encendemos la primera vela de la corona' : 'Ya arden ' + velas + ' velas de la corona'; }
+ else if (x.t === 'ADVENT') { k = 'adviento'; velas = 4; t1 = 'Adviento'; }
+ else if (x.t === 'CHRISTMAS_TIME') { k = 'navidad'; t1 = /Natividad|^Navidad/i.test(n) ? 'Hoy nace el Salvador' : 'Tiempo de Navidad'; }
+ else if (/Ramos/i.test(n)) { k = 'ramos'; t1 = 'Domingo de Ramos'; t2 = 'Comienza la Semana Santa'; }
+ else if (/Jueves Santo|Jueves de Semana Santa|Cena del Señor/i.test(n)) { k = 'jueves'; t1 = 'Jueves Santo'; t2 = 'La Cena del Señor'; }
+ else if (/Viernes Santo|Pasión del Señor|Sábado Santo/i.test(n)) { k = 'viernes'; t1 = /Sábado/i.test(n) ? 'Sábado Santo' : 'Viernes Santo'; t2 = /Sábado/i.test(n) ? 'Esta noche, la Vigilia pascual' : 'La Pasión del Señor'; }
+ else if (x.t === 'LENT' || x.t === 'PASCHAL_TRIDUUM') { k = 'cuaresma'; }
+ else if (/Pentecost/i.test(n)) { k = 'pentecostes'; t1 = 'Pentecostés'; t2 = 'Ven, Espíritu Santo'; }
+ else if (/Domingo de Pascua|Resurrección/i.test(n)) { k = 'pascua'; t1 = '¡Ha resucitado!'; t2 = 'Domingo de Pascua'; }
+ else if (x.t === 'EASTER_TIME') { k = 'pascua'; }
+ else if (/Cuerpo y Sangre|Corpus/i.test(n)) { k = 'jueves'; t1 = 'Corpus Christi'; }
+ // Vista previa de otra escena: ?escena=navidad (o adviento&velas=3, ramos, jueves, viernes, pascua, pentecostes, cuaresma, ordinario)
+ const qs = new URLSearchParams(location.search), fz = qs.get('escena');
+ if (fz && /^(adviento|navidad|cuaresma|ramos|jueves|viernes|pascua|pentecostes|ordinario)$/.test(fz)) {
+  k = fz; velas = fz === 'adviento' ? Math.min(4, Math.max(1, +qs.get('velas') || 1)) : 0;
+  const T = {adviento: [velas + '.ª semana de Adviento', velas === 1 ? 'Encendemos la primera vela de la corona' : 'Ya arden ' + velas + ' velas de la corona'], navidad: ['Hoy nace el Salvador', 'Natividad del Señor'], cuaresma: ['Cuaresma', 'Tiempo de conversión'], ramos: ['Domingo de Ramos', 'Comienza la Semana Santa'], jueves: ['Jueves Santo', 'La Cena del Señor'], viernes: ['Viernes Santo', 'La Pasión del Señor'], pascua: ['¡Ha resucitado!', 'Domingo de Pascua'], pentecostes: ['Pentecostés', 'Ven, Espíritu Santo'], ordinario: ['Tiempo Ordinario', 'Domingo XX del Tiempo Ordinario']}[k];
+  t1 = T[0]; t2 = T[1];
  }
+ const svg = await fetch('img/temporada/' + k + '.svg').then(r => r.ok ? r.text() : '').catch(() => ''); if (!svg) return;
+ el.dataset.n = velas;
+ el.innerHTML = `<span class="lx-med">${svg}</span><span><b>${esc(t1)}</b><span>${esc(t2)}</span></span>`;
  el.hidden = false;
 }
 const arranca = () => { tarjeta(); temporada(); };
