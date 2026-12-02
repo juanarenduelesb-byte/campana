@@ -514,7 +514,7 @@ function renderFavs(){
 // ---------- cabecera y pie ----------
 function renderKpis(){
   const hoy=C.reduce((a,c)=>a+timesOn(c,NOW.date).t.filter(t=>tmin(t)>=NOW.min-DUR).length,0);
-  $('#kpis').innerHTML=`<div class="kpi glass"><b class="num">${nf.format(IDX.dioc.reduce((a,d)=>a+d.n,0)+(IDX.osm?IDX.osm.n:0))}</b><span>iglesias en el mapa</span></div><div class="kpi glass g"><b class="num">${nf.format(hoy)}</b><span>misas que quedan hoy en tu zona</span></div><div class="kpi glass"><b class="num">${IDX.dioc.length}</b><span>diócesis cubiertas</span></div>`;
+  $('#kpis').innerHTML=`<div class="kpi glass"><b class="num">${nf.format(IDX.dioc.reduce((a,d)=>a+d.n,0)+(IDX.osm?IDX.osm.n:0))}</b><span>iglesias en el mapa</span></div><div class="kpi glass g"><b class="num">${nf.format(hoy)}</b><span>misas que quedan hoy en tu zona</span></div>`;
   const b=META.built;
   $('#foot').innerHTML=`Hoy hay misa · Mapa: © colaboradores de OpenStreetMap. Actualizado el ${esc(b.slice(8,10)+'/'+b.slice(5,7)+'/'+b.slice(0,4)+' '+b.slice(11))}.${META.fallos&&META.fallos.length?` <b>Aviso:</b> no se pudo actualizar alguna zona; se muestran los últimos datos válidos.`:''}<nav class="legal"><a href="legal.html#aviso-legal">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#terminos">Términos de uso</a><a href="legal.html#fuentes">Licencias</a><a href="#" data-cookies>Configurar cookies</a></nav><div class="by esc"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M3 7c3 0 3 3 6 3s3-3 6-3 3 3 6 3" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="b" d="M3 14c3 0 3 3 6 3s3-3 6-3 3 3 6 3" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg><span>Un proyecto de <a href="https://esclusa.eu" target="_blank" rel="noopener"><b>esclusa</b></a></span></div>`;
 }
@@ -536,7 +536,7 @@ function route_(){
   const tool=VIEW==='cerca'||VIEW==='semana'; $('#tool').hidden=!tool; $('#quick').hidden=!tool;
   if(VIEW==='inicio'){scrollTo(0,0);inicioKpis()}
   if(tool&&!GPSTRY){GPSTRY=true;gps(true)} // la ubicación se pide al entrar en Horarios, no en Inicio
-  document.title=VIEW==='inicio'?'Hoy hay misa · La próxima misa, cerca de ti':VIEW==='retiros'?'Retiros · Hoy hay misa':'Hoy hay misa · Horarios de misa cerca de ti';
+  document.title=VIEW==='inicio'?'Hoy hay misa · ¿Dónde hay misa hoy?':VIEW==='retiros'?'Retiros · Hoy hay misa':'Hoy hay misa · Horarios de misa cerca de ti';
   if(VIEW==='retiros'){scrollTo(0,0);RT.route(full.slice(8).replace(/^\//,''))}
   if(VIEW==='evangelio')EV.route(full.slice(10).replace(/^\//,''));else if(window.EV)EV.stop();
   if(VIEW==='oraciones')OR.route(full.slice(10).replace(/^\//,''));else if(window.OR)OR.stop();
