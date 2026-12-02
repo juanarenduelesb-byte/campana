@@ -119,7 +119,6 @@ async function render(iso) {
     <span class="ev-tm" id="ev-tm">0:00</span>
    </div>
    <div class="ev-texto" id="ev-texto"><p class="ev-cargando">Cargando el Evangelio…</p></div>
-   <p class="ev-fuente">Traducción de la Biblia de Torres Amat (1825), de dominio público, con la ortografía actual. En misa se proclama la traducción oficial de la Conferencia Episcopal Española, que puedes leer en <a href="${dominicos(iso)}" target="_blank" rel="noopener">dominicos.org</a>.</p>
   </article>
 
   ${x.alt ? `<details class="ev-altd"><summary><b>${otraLabel(x)}:</b> ${esc(x.alt[0])} — «${esc(x.alt[1].replace(/[.]$/, ''))}»</summary><div class="ev-texto" id="ev-alttexto"></div></details>` : ''}
