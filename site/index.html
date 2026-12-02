@@ -1365,6 +1365,15 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
 /* barra inferior opaca: lo que pasa por detrás no tapa las palabras */
 .tabin{background:var(--raise)!important}
 .tb:not(.on){color:color-mix(in srgb,var(--ink) 72%,var(--raise))}
+.mision{margin:56px 0 8px}
+.mision-in{max-width:1050px;margin:0 auto;padding:40px 44px 38px;border-radius:24px;background:var(--raise);border:1px solid var(--line);box-shadow:var(--sh1)}
+.mision-k{margin:0 0 8px;color:var(--gold);font-weight:650;font-size:14px}
+.mision h2{font-family:var(--serif);font-weight:740;font-size:clamp(24px,3.4vw,32px);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.mision p{color:var(--muted);font-size:17px;line-height:1.55;margin:0 0 12px;max-width:62ch}
+.mision-mail{display:inline-flex;align-items:center;gap:10px;margin-top:8px;min-height:50px;padding:0 20px;border-radius:12px;background:var(--wine);color:var(--wine-ink);font-weight:650;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.mision-mail svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){.mision{margin-top:40px}.mision-in{padding:24px 20px}.mision p{font-size:16px}.mision-mail{font-size:15px;padding:0 16px}}
+@media(max-width:760px){body.or-rezando .mision{display:none}}
 @media(prefers-reduced-motion:reduce){.ap *,.ap-fly{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1528,6 +1537,15 @@ body[data-grp=aprender] .subnav,body[data-grp=aprender] #band,body[data-grp=apre
 
 
   <div class="health"><p><b>Información orientativa.</b> Los horarios pueden cambiar sin aviso (festivos, vísperas, celebraciones especiales, Semana Santa, Navidad). Antes de desplazarte, llama a la parroquia para confirmarlo.</p></div>
+  <section class="mision" aria-labelledby="misionT">
+    <div class="mision-in">
+      <p class="mision-k">Por qué existe esta web</p>
+      <h2 id="misionT">Para que ir a misa y conocer a Dios sea fácil para todos.</h2>
+      <p>Hoy hay misa nace para ayudar: que encontrar una misa, leer el Evangelio, rezar o aprender la fe esté al alcance de cualquiera, estés donde estés. Ojalá sirva para que más gente vaya a misa y conozca un poco más a Dios.</p>
+      <p>¿Se te ocurre algo que mejoraría la web, o necesitas una herramienta para tu parroquia, tu comunidad o para ti? Escríbeme. Estoy abierto a añadirlo aquí o a hacerlo a medida para quien lo necesite: iglesias, sacerdotes, comunidades o particulares.</p>
+      <a class="mision-mail" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#106;&#117;&#97;&#110;&#97;&#114;&#101;&#110;&#100;&#117;&#101;&#108;&#101;&#115;&#98;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span>&#106;&#117;&#97;&#110;&#97;&#114;&#101;&#110;&#100;&#117;&#101;&#108;&#101;&#115;&#98;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</span></a>
+    </div>
+  </section>
   <footer id="foot"></footer>
   <div class="toast" id="toast" role="status" hidden></div>
   <div class="cookies" id="cookies" role="dialog" aria-modal="false" aria-labelledby="ckT" hidden>
