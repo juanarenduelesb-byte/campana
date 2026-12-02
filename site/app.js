@@ -283,6 +283,7 @@ function renderBest(){
 
 // ---------- lista ----------
 const FL=[['todas','Todas'],['hoy','Hoy'],['en','En inglés'],['fav','Favoritas']];
+const ordSel=id=>`<label class="ordsel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Ordenar por</span><select id="${id}" aria-label="Ordenar la lista">${OPTS_ORD.map(([k,t])=>`<option value="${k}"${ORD===k?' selected':''}>${t}</option>`).join('')}</select></label>`;
 const OPTS_ORD=[['cerca','Más cerca de mí'],['antes','La que antes empieza'],['llego','La primera a la que llego'],['nombre','Nombre (A–Z)']];
 function renderList(){
   const st=$('#status'), li=$('#list');
@@ -290,12 +291,13 @@ function renderList(){
   const hoy=ROWS.filter(c=>c._u&&c._u[0]&&c._u[0].k===0).length;
   st.innerHTML=`<span><span class="count num">${nf.format(ROWS.length)}</span> iglesias a menos de ${RAD} km${LOC.def?' de '+DEFLOC.label:''}</span>`+
     FL.map(([k,t])=>`<button type="button" class="qchip" data-f="${k}" aria-pressed="${FILT===k}">${t}${k==='hoy'?` <span class="n">${hoy}</span>`:''}${k==='fav'?` <span class="n">${ROWS.filter(isFav).length}</span>`:''}</button>`).join('')+
-    `<label class="ordsel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Ordenar por</span><select id="ordsel" aria-label="Ordenar la lista">${OPTS_ORD.map(([k,t])=>`<option value="${k}"${ORD===k?' selected':''}>${t}</option>`).join('')}</select></label>`;
+    `<span class="ordrow">${ordSel('ordsel')}</span>`;
+  const ob=$('#ordbox'); if(ob)ob.innerHTML=ordSel('ordsel2');
   if(!all.length){li.innerHTML=`<div class="empty"><b>Nada con este filtro</b>${FILT==='fav'?'Marca iglesias con la estrella para verlas aquí.':'Prueba a ampliar el radio o quitar el filtro.'}</div>`;return}
   li.innerHTML=all.map(c=>{const s=c._s;return `<div class="row${s.k==='pronto'||s.k==='curso'?' g':''}" role="button" tabindex="0" data-sel="${c.i}" aria-selected="${SEL===c.i}"><i class="dot s-${s.k}"></i><span class="t"><b>${esc(c.nombre)} ${langBadge(c)}</b><span>${esc(c.localidad)}${c.aprox?' · ubicación aproximada':''}</span></span><span class="km num">${fmtKm(c._d)}</span><span class="st s-${s.k}">${esc(s.t)}<small>${esc(s.d)}</small></span>${starBtn(c)}</div>`}).join('');
 }
 $('#status').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){kick();FILT=b.dataset.f;LS.set('filt',FILT);renderList();MAP.draw();return}});
-$('#status').addEventListener('change',e=>{if(e.target.id==='ordsel'){kick();ORD=e.target.value;LS.set('ord',ORD);renderList();const l=$('#list');if(l)l.scrollTop=0}});
+document.addEventListener('change',e=>{if(e.target.id==='ordsel'||e.target.id==='ordsel2'){kick();ORD=e.target.value;LS.set('ord',ORD);renderList();const l=$('#list');if(l)l.scrollTop=0}});
 $('#list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.row')){e.preventDefault();select(+e.target.dataset.sel,true)}});
 
 document.addEventListener('click',e=>{

@@ -1413,7 +1413,10 @@ body:not([data-grp=inicio]) .entre{display:none}
 .entre-ul li{display:flex;gap:8px;align-items:center}.entre-ul svg{width:18px;height:18px;fill:none;stroke:var(--wine);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(max-width:760px){.entre{padding-top:48px}.entre-in{padding:24px 20px}.entre-g{grid-template-columns:1fr}.entre-sub{font-size:16.5px}.al-list{grid-template-columns:1fr}}
 /* selector de orden de la lista */
-.ordsel{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:12px;border:1px solid var(--line);background:var(--raise);color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
+.ordrow{flex-basis:100%;display:flex;margin-top:4px}
+.ordbox{display:none}
+@media(max-width:900px){.ordrow{display:none}.ordbox{display:block}.ordbox .ordsel{width:100%}}
+.ordsel{display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:12px;border:1px solid var(--line);background:var(--raise);color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
 .ordsel svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--wine);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ordsel select{appearance:none;-webkit-appearance:none;border:0;border-radius:9px;background:var(--wine-t) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B1426' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px;color:var(--ink);font:inherit;font-weight:700;padding:9px 34px 9px 12px;cursor:pointer;max-width:100%}
 :root[data-theme=dark] .ordsel select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E0919A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
@@ -1551,6 +1554,7 @@ body:not([data-grp=inicio]) .entre{display:none}
     <div class="bests" id="best"></div>
     <div class="status" id="status"></div>
     <div class="explore">
+      <div class="ordbox" id="ordbox"></div>
       <div class="list glass" id="list"></div>
       <div class="mapbox">
         <div class="map" id="map">
