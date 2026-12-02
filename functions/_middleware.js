@@ -2,7 +2,8 @@
 // - www.hoyhaymisa.es → siempre.
 // - campana-bii.pages.dev (la dirección antigua) → solo cuando ACTIVO sea true, es decir, cuando hoyhaymisa.es ya responda;
 //   antes rompería los enlaces que ya circulan. Las vistas previas (xxx.campana-bii.pages.dev) no se tocan.
-// Solo se aplica a páginas (ver site/_routes.json): los archivos estáticos no pasan por aquí y la API nunca se redirige.
+// Ya solo se ejecuta para /api/* (ver site/_routes.json): las páginas son estáticas y no gastan peticiones de Functions.
+// La redirección de www y de pages.dev la hace ahora site/dominio.js en el navegador.
 const ACTIVO = true;
 const DOMINIO = 'https://hoyhaymisa.es';
 
