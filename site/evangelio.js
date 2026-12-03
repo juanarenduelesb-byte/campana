@@ -194,7 +194,15 @@ async function temporada() {
  let k = 'ordinario', t1 = TIEMPO[x.t] || 'Hoy', t2 = n, velas = 0;
  const adv = n.match(/(\d)\S*\s+(semana|domingo) de Adviento/i);
  if (x.t === 'ADVENT' && adv) { k = 'adviento'; velas = +adv[1]; t1 = velas + '.ª semana de Adviento'; t2 = velas === 1 ? 'Encendemos la primera vela de la corona' : 'Ya arden ' + velas + ' velas de la corona'; }
- else if (x.t === 'ADVENT') { k = 'adviento'; velas = 4; t1 = 'Adviento'; }
+ else if (x.t === 'ADVENT') {
+  // Días entre semana (o fiestas de santos): la semana de Adviento se calcula por la fecha.
+  // El Adviento empieza el cuarto domingo antes de Navidad; cada domingo se enciende una vela más.
+  const [y, m, d] = hoyISO().split('-').map(Number), hoy = Date.UTC(y, m - 1, d), nav = new Date(Date.UTC(y, 11, 25));
+  const ini = Date.UTC(y, 11, 25 - (nav.getUTCDay() || 7) - 21);
+  k = 'adviento'; velas = Math.min(4, Math.max(1, Math.floor((hoy - ini) / 6048e5) + 1));
+  t1 = velas + '.ª semana de Adviento';
+  t2 = n || (velas === 1 ? 'Encendemos la primera vela de la corona' : 'Ya arden ' + velas + ' velas de la corona');
+ }
  else if (x.t === 'CHRISTMAS_TIME') { k = 'navidad'; t1 = /Natividad|^Navidad/i.test(n) ? 'Hoy nace el Salvador' : 'Tiempo de Navidad'; }
  else if (/Ramos/i.test(n)) { k = 'ramos'; t1 = 'Domingo de Ramos'; t2 = 'Comienza la Semana Santa'; }
  else if (/Jueves Santo|Jueves de Semana Santa|Cena del Señor/i.test(n)) { k = 'jueves'; t1 = 'Jueves Santo'; t2 = 'La Cena del Señor'; }
