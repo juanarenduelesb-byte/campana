@@ -156,5 +156,54 @@
     "obs": "Depende de la parroquia de la Asunción de Aravaca. Sin misa diaria; los jueves hay exposición del Santísimo. En verano el horario puede cambiar.",
     "interpretado": true,
     "manual": "2026-12-02"
+  },
+  "l-pueblo-nuevo-misericordia": {
+    "nota": "Cartel de la parroquia del 30-nov-2026 (misa de 13:00) + misas en inglés de la capellanía (holasoto.com y chaplaincyenglish.substack.com), comunicado por el usuario el 5-dic-2026.",
+    "idiomas": [
+      "es",
+      "en"
+    ],
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "19:00"
+        ],
+        "fest": [
+          "10:30",
+          "13:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "19:00"
+        ],
+        "fest": [
+          "10:30",
+          "13:00"
+        ]
+      }
+    },
+    "obs": "Sábados a las 19:00, misa en inglés (Mass in English, vigil). Domingos a las 10:30, misa en inglés (Mass in English), y a las 13:00 en castellano. Horario de invierno desde el 30 de noviembre de 2026. Las misas en inglés las organiza la capellanía de habla inglesa del santuario. Despacho parroquial en Guadiaro (también para Pueblo Nuevo y Sotogrande): martes y jueves de 11:30 a 13:30 y miércoles de 17:00 a 19:00.",
+    "interpretado": true,
+    "manual": "2026-12-05"
+  },
+  "l-guadiaro-rosario": {
+    "nota": "Cartel de la parroquia del 30-nov-2026. holasoto.com sitúa la misa del viernes a las 19:00 en el Santuario de la Divina Misericordia; se mantiene el cartel oficial y se avisa en la nota.",
+    "obs": "De martes a domingo a las 19:00 (los lunes no hay misa). Exposición del Santísimo los jueves. Horario desde el 30 de noviembre de 2026. Ojo: una web local sitúa la misa del viernes a las 19:00 en el Santuario de la Divina Misericordia (Pueblo Nuevo); el cartel de la parroquia la pone aquí. Despacho parroquial en Guadiaro (también para Pueblo Nuevo y Sotogrande): martes y jueves de 11:30 a 13:30 y miércoles de 17:00 a 19:00.",
+    "manual": "2026-12-05"
   }
 }
