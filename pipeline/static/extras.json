@@ -1,0 +1,448 @@
+{
+ "_nota": "Iglesias que no aparecen en OpenStreetMap como templo católico y se añaden a mano a la capa OSM de su provincia (osm.py y extras.py). prov = número de capa osm-NN.",
+ "iglesias": [
+  {
+   "id": "x-jerez-catedral",
+   "nombre": "Catedral de Jerez (Divino Salvador)",
+   "localidad": "Jerez de la Frontera",
+   "calle": "Plaza de la Encarnación",
+   "num": "",
+   "cp": "",
+   "tel": "",
+   "parroco": "",
+   "rol": "",
+   "arciprestazgo": "",
+   "diocesis": "Asidonia-Jerez",
+   "url": "",
+   "fuente": "",
+   "actualizado": "2026-12-06",
+   "lat": 36.68232,
+   "lon": -6.14111,
+   "aprox": false,
+   "verano": [
+    6,
+    1,
+    9,
+    30
+   ],
+   "idiomas": [
+    "es"
+   ],
+   "res": false,
+   "h": {
+    "inv": {
+     "lab": [
+      [
+       "20:00"
+      ],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "11:00"
+     ]
+    },
+    "ver": {
+     "lab": [
+      [
+       "20:00"
+      ],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "11:00"
+     ]
+    }
+   },
+   "obs": "Entre semana, misa los lunes a las 20:00. Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+   "texto": "",
+   "interpretado": true,
+   "prov": 10
+  },
+  {
+   "id": "x-jerez-santa-marta",
+   "nombre": "Capilla de Santa Marta",
+   "localidad": "Jerez de la Frontera",
+   "calle": "Plaza de San Mateo",
+   "num": "",
+   "cp": "",
+   "tel": "",
+   "parroco": "",
+   "rol": "",
+   "arciprestazgo": "",
+   "diocesis": "Asidonia-Jerez",
+   "url": "",
+   "fuente": "",
+   "actualizado": "2026-12-06",
+   "lat": 36.6843,
+   "lon": -6.14542,
+   "aprox": false,
+   "verano": [
+    6,
+    1,
+    9,
+    30
+   ],
+   "idiomas": [
+    "es"
+   ],
+   "res": false,
+   "h": {
+    "inv": {
+     "lab": [
+      [],
+      [
+       "20:00"
+      ],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": []
+    },
+    "ver": {
+     "lab": [
+      [],
+      [
+       "20:30"
+      ],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": []
+    }
+   },
+   "obs": "Martes a las 20:00 en invierno y 20:30 en verano. Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+   "texto": "",
+   "interpretado": true,
+   "prov": 10
+  },
+  {
+   "id": "x-jerez-consuelo",
+   "nombre": "Capilla del Consuelo",
+   "localidad": "Jerez de la Frontera",
+   "calle": "Calle Ronda del Pelirón",
+   "num": "",
+   "cp": "",
+   "tel": "",
+   "parroco": "",
+   "rol": "",
+   "arciprestazgo": "",
+   "diocesis": "Asidonia-Jerez",
+   "url": "",
+   "fuente": "",
+   "actualizado": "2026-12-06",
+   "lat": 36.68744,
+   "lon": -6.12597,
+   "aprox": false,
+   "verano": [
+    6,
+    1,
+    9,
+    30
+   ],
+   "idiomas": [
+    "es"
+   ],
+   "res": false,
+   "h": {
+    "inv": {
+     "lab": [
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "13:00"
+     ]
+    },
+    "ver": {
+     "lab": [
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "13:00"
+     ]
+    }
+   },
+   "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+   "texto": "",
+   "interpretado": true,
+   "prov": 10
+  },
+  {
+   "id": "x-jerez-inmaculada",
+   "nombre": "La Inmaculada",
+   "localidad": "Jerez de la Frontera",
+   "calle": "Calle Mercedes",
+   "num": "",
+   "cp": "",
+   "tel": "",
+   "parroco": "",
+   "rol": "",
+   "arciprestazgo": "",
+   "diocesis": "Asidonia-Jerez",
+   "url": "",
+   "fuente": "",
+   "actualizado": "2026-12-06",
+   "lat": 36.67709,
+   "lon": -6.14201,
+   "aprox": true,
+   "verano": [
+    6,
+    1,
+    9,
+    30
+   ],
+   "idiomas": [
+    "es"
+   ],
+   "res": false,
+   "h": {
+    "inv": {
+     "lab": [
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "09:00"
+     ]
+    },
+    "ver": {
+     "lab": [
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "09:00"
+     ]
+    }
+   },
+   "obs": "Ubicación aproximada (calle Mercedes). Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+   "texto": "",
+   "interpretado": true,
+   "prov": 10
+  },
+  {
+   "id": "x-jerez-san-jose-obrero",
+   "nombre": "Capilla de San José Obrero",
+   "localidad": "Jerez de la Frontera",
+   "calle": "Barriada de San José Obrero",
+   "num": "",
+   "cp": "",
+   "tel": "",
+   "parroco": "",
+   "rol": "",
+   "arciprestazgo": "",
+   "diocesis": "Asidonia-Jerez",
+   "url": "",
+   "fuente": "",
+   "actualizado": "2026-12-06",
+   "lat": 36.70242,
+   "lon": -6.10534,
+   "aprox": true,
+   "verano": [
+    6,
+    1,
+    9,
+    30
+   ],
+   "idiomas": [
+    "es"
+   ],
+   "res": false,
+   "h": {
+    "inv": {
+     "lab": [
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [
+      "20:00"
+     ],
+     "fest": []
+    },
+    "ver": {
+     "lab": [
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [
+      "20:00"
+     ],
+     "fest": []
+    }
+   },
+   "obs": "Ubicación aproximada (barriada de San José Obrero). Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+   "texto": "",
+   "interpretado": true,
+   "prov": 10
+  },
+  {
+   "id": "x-jerez-cartuja",
+   "nombre": "Cartuja de la Defensión (Hermanas de Belén)",
+   "localidad": "Jerez de la Frontera",
+   "calle": "",
+   "num": "",
+   "cp": "",
+   "tel": "",
+   "parroco": "",
+   "rol": "",
+   "arciprestazgo": "",
+   "diocesis": "Asidonia-Jerez",
+   "url": "",
+   "fuente": "",
+   "actualizado": "2026-12-06",
+   "lat": 36.6543,
+   "lon": -6.09287,
+   "aprox": false,
+   "verano": [
+    6,
+    1,
+    9,
+    30
+   ],
+   "idiomas": [
+    "es"
+   ],
+   "res": false,
+   "h": {
+    "inv": {
+     "lab": [
+      [],
+      [
+       "09:00"
+      ],
+      [],
+      [
+       "09:00"
+      ],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "10:00"
+     ]
+    },
+    "ver": {
+     "lab": [
+      [],
+      [
+       "09:00"
+      ],
+      [],
+      [
+       "09:00"
+      ],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "10:00"
+     ]
+    }
+   },
+   "obs": "Martes y jueves a las 09:00; domingos a las 10:00. Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+   "texto": "",
+   "interpretado": true,
+   "prov": 10
+  },
+  {
+   "id": "x-aravaca-buen-camino",
+   "nombre": "Ermita de Nuestra Señora del Buen Camino",
+   "localidad": "Madrid (Aravaca)",
+   "calle": "",
+   "num": "",
+   "cp": "",
+   "tel": "",
+   "parroco": "",
+   "rol": "",
+   "arciprestazgo": "",
+   "diocesis": "Madrid",
+   "url": "",
+   "fuente": "",
+   "actualizado": "2026-12-02",
+   "lat": 40.46196,
+   "lon": -3.77909,
+   "aprox": false,
+   "verano": [
+    6,
+    1,
+    9,
+    30
+   ],
+   "idiomas": [
+    "es"
+   ],
+   "res": false,
+   "h": {
+    "inv": {
+     "lab": [
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "12:30",
+      "13:30",
+      "18:30"
+     ]
+    },
+    "ver": {
+     "lab": [
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "visp": [],
+     "fest": [
+      "12:30",
+      "13:30",
+      "18:30"
+     ]
+    }
+   },
+   "obs": "Depende de la parroquia de la Asunción de Aravaca. Sin misa diaria; los jueves hay exposición del Santísimo. En verano el horario puede cambiar.",
+   "texto": "",
+   "interpretado": true,
+   "prov": 27
+  }
+ ]
+}

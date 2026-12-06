@@ -7,7 +7,7 @@ Datos © colaboradores de OpenStreetMap, licencia ODbL (https://www.openstreetma
 Uso:  python osm.py            (descarga de Overpass y genera site/data/osm-*.js)
       python osm.py fichero.json  (usa una descarga ya hecha)"""
 import json, os, re, sys, math, time, urllib.request, urllib.parse
-import manual
+import manual, extras
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from misas_lib import UA, empty_season, season_empty
 from temporadas import DEFECTO
@@ -187,6 +187,7 @@ def main(fich=None):
              'osm': 1, 'web': tg.get('website') or tg.get('contact:website') or ''}
         manual.aplica([x])
         grupos.setdefault(provincia_de(lon, lat, P), []).append(x)
+    extras.en_grupos(grupos)
     os.makedirs(DATA, exist_ok=True)
     for f in os.listdir(DATA):
         if f.startswith('osm-'): os.remove(os.path.join(DATA, f))

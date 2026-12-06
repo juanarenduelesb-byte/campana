@@ -205,5 +205,1934 @@
     "nota": "Cartel de la parroquia del 30-nov-2026. holasoto.com sitúa la misa del viernes a las 19:00 en el Santuario de la Divina Misericordia; se mantiene el cartel oficial y se avisa en la nota.",
     "obs": "De martes a domingo a las 19:00 (los lunes no hay misa). Exposición del Santísimo los jueves. Horario desde el 30 de noviembre de 2026. Ojo: una web local sitúa la misa del viernes a las 19:00 en el Santuario de la Divina Misericordia (Pueblo Nuevo); el cartel de la parroquia la pone aquí. Despacho parroquial en Guadiaro (también para Pueblo Nuevo y Sotogrande): martes y jueves de 11:30 a 13:30 y miércoles de 17:00 a 19:00.",
     "manual": "2026-12-05"
+  },
+  "or16832040": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "09:00",
+          "12:00",
+          "20:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "09:00",
+          "12:00",
+          "20:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow256083837": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "13:00"
+          ],
+          [
+            "13:00"
+          ],
+          [
+            "13:00"
+          ],
+          [
+            "13:00"
+          ],
+          [
+            "13:00"
+          ]
+        ],
+        "visp": [
+          "13:00"
+        ],
+        "fest": [
+          "21:30"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "13:00"
+          ],
+          [
+            "13:00"
+          ],
+          [
+            "13:00"
+          ],
+          [
+            "13:00"
+          ],
+          [
+            "13:00"
+          ]
+        ],
+        "visp": [
+          "13:00"
+        ],
+        "fest": [
+          "21:30"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow263013020": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "19:30"
+          ],
+          [
+            "19:30"
+          ],
+          [
+            "19:30"
+          ],
+          [
+            "19:30"
+          ],
+          [
+            "19:30"
+          ]
+        ],
+        "visp": [
+          "13:00",
+          "19:30"
+        ],
+        "fest": [
+          "11:30",
+          "13:30"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "19:30"
+          ],
+          [
+            "19:30"
+          ],
+          [
+            "19:30"
+          ],
+          [
+            "19:30"
+          ],
+          [
+            "19:30"
+          ]
+        ],
+        "visp": [
+          "13:00",
+          "19:30"
+        ],
+        "fest": [
+          "11:30",
+          "13:30"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow298002409": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [],
+          [
+            "19:00"
+          ]
+        ],
+        "visp": [
+          "19:00"
+        ],
+        "fest": [
+          "11:00",
+          "19:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [],
+          [
+            "19:00"
+          ]
+        ],
+        "visp": [
+          "19:00"
+        ],
+        "fest": [
+          "11:00",
+          "19:00"
+        ]
+      }
+    },
+    "obs": "Los jueves no hay misa. Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow318240433": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "08:30",
+            "20:15"
+          ],
+          [
+            "08:30",
+            "20:15"
+          ],
+          [
+            "08:30",
+            "20:15"
+          ],
+          [
+            "08:30",
+            "20:15"
+          ],
+          [
+            "08:30",
+            "20:15"
+          ]
+        ],
+        "visp": [
+          "08:30",
+          "20:15"
+        ],
+        "fest": [
+          "08:30",
+          "13:00",
+          "20:15"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "08:30",
+            "20:15"
+          ],
+          [
+            "08:30",
+            "20:15"
+          ],
+          [
+            "08:30",
+            "20:15"
+          ],
+          [
+            "08:30",
+            "20:15"
+          ],
+          [
+            "08:30",
+            "20:15"
+          ]
+        ],
+        "visp": [
+          "08:30",
+          "20:15"
+        ],
+        "fest": [
+          "08:30",
+          "13:00",
+          "20:15"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow298357607": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "09:00",
+            "10:00",
+            "20:00"
+          ],
+          [
+            "09:00",
+            "10:00",
+            "20:00"
+          ],
+          [
+            "09:00",
+            "10:00",
+            "20:00"
+          ],
+          [
+            "09:00",
+            "10:00",
+            "20:00"
+          ],
+          [
+            "09:00",
+            "10:00",
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "09:00",
+          "10:00",
+          "20:00"
+        ],
+        "fest": [
+          "10:00",
+          "11:00",
+          "12:30",
+          "20:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "09:00",
+            "10:00",
+            "20:00"
+          ],
+          [
+            "09:00",
+            "10:00",
+            "20:00"
+          ],
+          [
+            "09:00",
+            "10:00",
+            "20:00"
+          ],
+          [
+            "09:00",
+            "10:00",
+            "20:00"
+          ],
+          [
+            "09:00",
+            "10:00",
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "09:00",
+          "10:00",
+          "20:00"
+        ],
+        "fest": [
+          "10:00",
+          "11:00",
+          "12:30",
+          "20:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow298001075": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "10:00",
+          "20:00"
+        ],
+        "fest": [
+          "11:00",
+          "12:00",
+          "20:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ],
+          [
+            "10:00",
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "10:00",
+          "20:00"
+        ],
+        "fest": [
+          "11:00",
+          "12:00",
+          "20:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow298331555": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "09:30",
+            "12:00",
+            "20:00"
+          ],
+          [
+            "09:30",
+            "12:00",
+            "20:00"
+          ],
+          [
+            "09:30",
+            "12:00",
+            "20:00"
+          ],
+          [
+            "09:30",
+            "12:00",
+            "20:00"
+          ],
+          [
+            "09:30",
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "09:30",
+          "12:00",
+          "20:00"
+        ],
+        "fest": [
+          "09:30",
+          "12:00",
+          "13:00",
+          "20:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "09:30",
+            "12:00",
+            "20:00"
+          ],
+          [
+            "09:30",
+            "12:00",
+            "20:00"
+          ],
+          [
+            "09:30",
+            "12:00",
+            "20:00"
+          ],
+          [
+            "09:30",
+            "12:00",
+            "20:00"
+          ],
+          [
+            "09:30",
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "09:30",
+          "12:00",
+          "20:00"
+        ],
+        "fest": [
+          "09:30",
+          "12:00",
+          "13:00",
+          "20:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow397239155": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "08:30",
+            "20:00"
+          ],
+          [
+            "08:30",
+            "20:00"
+          ],
+          [
+            "08:30",
+            "20:00"
+          ],
+          [
+            "08:30",
+            "20:00"
+          ],
+          [
+            "08:30",
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "08:30",
+          "20:00"
+        ],
+        "fest": [
+          "12:00",
+          "20:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "08:30",
+            "20:00"
+          ],
+          [
+            "08:30",
+            "20:00"
+          ],
+          [
+            "08:30",
+            "20:00"
+          ],
+          [
+            "08:30",
+            "20:00"
+          ],
+          [
+            "08:30",
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "08:30",
+          "20:00"
+        ],
+        "fest": [
+          "20:00"
+        ]
+      }
+    },
+    "obs": "La misa del domingo a las 12:00 no se celebra en julio y agosto. Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06",
+    "verano": [
+      7,
+      1,
+      8,
+      31
+    ]
+  },
+  "ow299745793": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "12:30",
+            "20:30"
+          ],
+          [
+            "12:30",
+            "20:30"
+          ],
+          [
+            "12:30",
+            "20:30"
+          ],
+          [
+            "12:30",
+            "20:30"
+          ],
+          [
+            "12:30",
+            "20:30"
+          ]
+        ],
+        "visp": [
+          "12:30",
+          "20:30"
+        ],
+        "fest": [
+          "20:30"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "12:30",
+            "20:30"
+          ],
+          [
+            "12:30",
+            "20:30"
+          ],
+          [
+            "12:30",
+            "20:30"
+          ],
+          [
+            "12:30",
+            "20:30"
+          ],
+          [
+            "12:30",
+            "20:30"
+          ]
+        ],
+        "visp": [
+          "12:30",
+          "20:30"
+        ],
+        "fest": [
+          "20:30"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow299843633": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "11:30",
+          "20:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "11:30",
+          "20:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow398545939": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "09:15"
+          ],
+          [
+            "09:15"
+          ],
+          [
+            "09:15"
+          ],
+          [
+            "09:15"
+          ],
+          [
+            "09:15"
+          ]
+        ],
+        "visp": [
+          "19:30"
+        ],
+        "fest": [
+          "09:30",
+          "11:00",
+          "13:00",
+          "19:30"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "09:15"
+          ],
+          [
+            "09:15"
+          ],
+          [
+            "09:15"
+          ],
+          [
+            "09:15"
+          ],
+          [
+            "09:15"
+          ]
+        ],
+        "visp": [
+          "19:30"
+        ],
+        "fest": [
+          "09:30",
+          "11:00",
+          "13:00",
+          "19:30"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow712667680": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ]
+        ],
+        "visp": [
+          "12:00"
+        ],
+        "fest": [
+          "12:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ]
+        ],
+        "visp": [
+          "12:00"
+        ],
+        "fest": [
+          "12:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow197436344": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "20:00"
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "20:30"
+        ],
+        "fest": []
+      },
+      "ver": {
+        "lab": [
+          [
+            "20:30"
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "20:30"
+        ],
+        "fest": []
+      }
+    },
+    "obs": "Lunes a las 20:00 en invierno y 20:30 en verano. Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow297176615": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          [
+            "20:30"
+          ]
+        ],
+        "visp": [],
+        "fest": []
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          [
+            "20:30"
+          ]
+        ],
+        "visp": [],
+        "fest": []
+      }
+    },
+    "obs": "Misa semanal los viernes. Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow298611885": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [],
+        "fest": []
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [],
+        "fest": []
+      }
+    },
+    "obs": "Misa el primer sábado de cada mes a las 13:00. Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow298001534": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "13:00",
+          "20:30"
+        ],
+        "fest": []
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "13:00",
+          "20:30"
+        ],
+        "fest": []
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow318343647": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "20:30"
+        ],
+        "fest": []
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "20:30"
+        ],
+        "fest": []
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow304015192": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [
+            "20:30"
+          ],
+          [],
+          []
+        ],
+        "visp": [],
+        "fest": []
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [
+            "21:00"
+          ],
+          [],
+          []
+        ],
+        "visp": [],
+        "fest": []
+      }
+    },
+    "obs": "Miércoles a las 20:30 en invierno y 21:00 en verano. Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow131443095": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "11:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "21:00"
+        ],
+        "fest": [
+          "11:00"
+        ]
+      }
+    },
+    "obs": "Sábado a las 20:00 en invierno y 21:00 en verano. Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow398186617": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "12:00",
+          "20:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "12:00",
+          "20:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow391987383": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "11:00",
+          "20:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "11:00",
+          "20:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow560480688": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "12:00",
+          "20:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "12:00",
+          "20:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow393372174": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ]
+        ],
+        "visp": [
+          "19:00"
+        ],
+        "fest": [
+          "11:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ]
+        ],
+        "visp": [
+          "19:00"
+        ],
+        "fest": [
+          "11:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow1257937600": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "19:45"
+          ],
+          [
+            "19:45"
+          ],
+          [
+            "19:45"
+          ],
+          [
+            "19:45"
+          ],
+          [
+            "19:45"
+          ]
+        ],
+        "visp": [
+          "19:45"
+        ],
+        "fest": [
+          "11:00",
+          "12:30",
+          "19:45"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "19:45"
+          ],
+          [
+            "19:45"
+          ],
+          [
+            "19:45"
+          ],
+          [
+            "19:45"
+          ],
+          [
+            "19:45"
+          ]
+        ],
+        "visp": [
+          "19:45"
+        ],
+        "fest": [
+          "11:00",
+          "12:30",
+          "19:45"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow259925606": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "10:00",
+            "20:30"
+          ],
+          [
+            "10:00",
+            "20:30"
+          ],
+          [
+            "10:00",
+            "20:30"
+          ],
+          [
+            "10:00",
+            "20:30"
+          ],
+          [
+            "10:00",
+            "20:30"
+          ]
+        ],
+        "visp": [
+          "20:30"
+        ],
+        "fest": [
+          "11:00",
+          "13:00",
+          "20:30"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "10:00",
+            "20:30"
+          ],
+          [
+            "10:00",
+            "20:30"
+          ],
+          [
+            "10:00",
+            "20:30"
+          ],
+          [
+            "10:00",
+            "20:30"
+          ],
+          [
+            "10:00",
+            "20:30"
+          ]
+        ],
+        "visp": [
+          "20:30"
+        ],
+        "fest": [
+          "11:00",
+          "13:00",
+          "20:30"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow397793920": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "20:30"
+          ],
+          [
+            "20:30"
+          ],
+          [
+            "20:30"
+          ],
+          [
+            "20:30"
+          ],
+          [
+            "20:30"
+          ]
+        ],
+        "visp": [
+          "20:30"
+        ],
+        "fest": [
+          "11:00",
+          "12:00",
+          "13:00",
+          "20:30"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "20:30"
+          ],
+          [
+            "20:30"
+          ],
+          [
+            "20:30"
+          ],
+          [
+            "20:30"
+          ],
+          [
+            "20:30"
+          ]
+        ],
+        "visp": [
+          "20:30"
+        ],
+        "fest": [
+          "11:00",
+          "12:00",
+          "13:00",
+          "20:30"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow564804892": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "20:30"
+        ],
+        "fest": [
+          "11:00",
+          "20:30"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "20:30"
+        ],
+        "fest": [
+          "11:00",
+          "20:30"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow390432881": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "09:00",
+          "12:00",
+          "20:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ],
+          [
+            "19:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "09:00",
+          "12:00",
+          "20:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "or16742179": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "11:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ],
+          [
+            "20:00"
+          ]
+        ],
+        "visp": [
+          "20:00"
+        ],
+        "fest": [
+          "11:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06",
+    "nombre": "Divina Pastora (Capuchinos)"
+  },
+  "ow323306929": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "19:30"
+        ],
+        "fest": [
+          "10:00",
+          "19:30"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "visp": [
+          "19:30"
+        ],
+        "fest": [
+          "10:00",
+          "19:30"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow263008371": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [
+            "18:30"
+          ],
+          [
+            "18:30"
+          ],
+          [
+            "18:30"
+          ],
+          [
+            "18:30"
+          ],
+          [
+            "18:30"
+          ]
+        ],
+        "visp": [],
+        "fest": [
+          "10:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [
+            "18:30"
+          ],
+          [
+            "18:30"
+          ],
+          [
+            "18:30"
+          ],
+          [
+            "18:30"
+          ],
+          [
+            "18:30"
+          ]
+        ],
+        "visp": [],
+        "fest": [
+          "10:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow485550217": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "h": {
+      "inv": {
+        "lab": [
+          [],
+          [],
+          [],
+          [
+            "18:30"
+          ],
+          []
+        ],
+        "visp": [],
+        "fest": [
+          "11:00"
+        ]
+      },
+      "ver": {
+        "lab": [
+          [],
+          [],
+          [],
+          [
+            "18:30"
+          ],
+          []
+        ],
+        "visp": [],
+        "fest": [
+          "11:00"
+        ]
+      }
+    },
+    "obs": "Horario de una semana normal (noviembre de 2026). En verano, Navidad, Cuaresma, Semana Santa y festivos puede cambiar: confírmalo con la parroquia.",
+    "interpretado": true,
+    "manual": "2026-12-06"
+  },
+  "ow263014400": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "obs": "Horario por confirmar: no hemos encontrado un horario fiable. Si lo conoces, pulsa «Editar horario».",
+    "manual": "2026-12-06"
+  },
+  "ow564085820": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "obs": "Horario por confirmar: no hemos encontrado un horario fiable. Si lo conoces, pulsa «Editar horario».",
+    "manual": "2026-12-06"
+  },
+  "ow320714201": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "obs": "Horario por confirmar: no hemos encontrado un horario fiable. Si lo conoces, pulsa «Editar horario».",
+    "manual": "2026-12-06"
+  },
+  "ow396865038": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "obs": "Horario por confirmar: no hemos encontrado un horario fiable. Si lo conoces, pulsa «Editar horario».",
+    "manual": "2026-12-06"
+  },
+  "ow451217428": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "obs": "Horario por confirmar: no hemos encontrado un horario fiable. Si lo conoces, pulsa «Editar horario».",
+    "manual": "2026-12-06"
+  },
+  "ow400185245": {
+    "nota": "Jerez: horarios de una semana normal recopilados en noviembre de 2026 (listado de jerezcofrade.tv basado en listados parroquiales y cofrades). Comunicado por el usuario el 6-dic-2026.",
+    "localidad": "Jerez de la Frontera",
+    "obs": "Horario por confirmar: no hemos encontrado un horario fiable. Si lo conoces, pulsa «Editar horario».",
+    "manual": "2026-12-06"
   }
 }
