@@ -17,6 +17,7 @@ def main():
         f = os.path.join(DATA, c['id'] + '.js'); t = open(f, encoding='utf8').read()
         L = json.loads(t[t.index(']=') + 2:t.rindex(';')])
         N = [x for x in L if x['id'].startswith('x-') or not osm.cerca_oficial(x['lat'], x['lon'], OF, x['nombre'])]
+        c['ok'] = sum(1 for x in N if x.get('interpretado'))   # recuento siempre (manual.py no lo actualiza)
         if len(N) == len(L): continue
         quitadas += len(L) - len(N)
         open(f, 'w', encoding='utf8').write("(window.CAMPANA_DATA=window.CAMPANA_DATA||{})[%s]=%s;\n" % (json.dumps(c['id']), json.dumps(N, ensure_ascii=False, separators=(',', ':'))))

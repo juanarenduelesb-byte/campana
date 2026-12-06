@@ -744,6 +744,231 @@ false
 2.17707,
 true
 ],
+"bm-alfantega-alfantega": [
+41.82897,
+0.14845,
+true
+],
+"bm-almunia-de-san-juan-almunia-de-san-juan": [
+41.93553,
+0.24356,
+true
+],
+"bm-artasona-artasona": [
+42.13495,
+0.2401,
+true
+],
+"bm-barbastro-capuchinas": [
+42.03722,
+0.11873,
+false
+],
+"bm-barbastro-catedral-de-la-asuncion": [
+42.036,
+0.12238,
+false
+],
+"bm-barbastro-hermanitas": [
+42.0367,
+0.12724,
+true
+],
+"bm-barbastro-hospital-de-barbastro": [
+42.03327,
+0.11115,
+false
+],
+"bm-barbastro-misioneros": [
+42.0367,
+0.12724,
+true
+],
+"bm-barbastro-monasterio-del-pueyo": [
+42.0356,
+0.05606,
+false
+],
+"bm-barbastro-san-francisco": [
+42.03768,
+0.12709,
+false
+],
+"bm-barbastro-san-jose": [
+42.0848,
+-0.04527,
+false
+],
+"bm-binaced-binaced": [
+41.8143,
+0.2098,
+true
+],
+"bm-castejon-del-puente-castejon-del-puente": [
+41.96244,
+0.15755,
+true
+],
+"bm-castillazuelo-castillazuelo": [
+42.06863,
+0.06474,
+true
+],
+"bm-cofita-cofita": [
+41.98842,
+0.19514,
+true
+],
+"bm-conchel-conchel": [
+41.88295,
+0.14336,
+true
+],
+"bm-coscojuela-de-fantova-coscojuela-de-fantova": [
+42.14228,
+0.16902,
+true
+],
+"bm-costean-costean": [
+42.08669,
+0.17752,
+true
+],
+"bm-cregenzan-cregenzan": [
+42.08007,
+0.13644,
+true
+],
+"bm-el-grado-el-grado": [
+42.15237,
+0.22282,
+true
+],
+"bm-enate-enate": [
+42.07986,
+0.2199,
+true
+],
+"bm-estada-estada": [
+42.07184,
+0.23391,
+true
+],
+"bm-estadilla-estadilla": [
+42.05735,
+0.24352,
+true
+],
+"bm-estiche-estiche": [
+42.09324,
+-0.41296,
+true
+],
+"bm-fonz-fonz": [
+42.01131,
+0.25728,
+false
+],
+"bm-fornillos-fornillos": [
+41.97812,
+0.06295,
+true
+],
+"bm-hoz-de-barbastro-hoz-de-barbastro": [
+42.14008,
+0.13309,
+true
+],
+"bm-huerta-de-vero-huerta-de-vero": [
+42.11456,
+0.01562,
+true
+],
+"bm-ilche-ilche": [
+41.93791,
+0.0511,
+true
+],
+"bm-monzon-carrasca": [
+41.90072,
+0.20598,
+false
+],
+"bm-monzon-catedral-de-santa-maria": [
+41.91282,
+0.19267,
+true
+],
+"bm-monzon-monasterio-de-la-inmaculada": [
+41.91282,
+0.19267,
+true
+],
+"bm-monzon-san-jose": [
+41.91282,
+0.1905,
+false
+],
+"bm-monzon-san-juan": [
+41.91742,
+0.1842,
+false
+],
+"bm-monzon-santuario-maria-auxiliadora": [
+41.91282,
+0.19267,
+true
+],
+"bm-naval-naval": [
+42.19478,
+0.1518,
+true
+],
+"bm-olvena-olvena": [
+42.10784,
+0.26035,
+true
+],
+"bm-peraltilla-peraltilla": [
+42.04599,
+-0.00833,
+true
+],
+"bm-pomar-de-cinca-pomar-de-cinca": [
+41.85143,
+0.12942,
+true
+],
+"bm-pozan-de-vero-pozan-de-vero": [
+42.08116,
+0.03214,
+true
+],
+"bm-pueyo-de-santa-cruz-pueyo-de-santa-cruz": [
+41.85707,
+0.15684,
+true
+],
+"bm-salas-altas-salas-altas": [
+42.11563,
+0.07855,
+true
+],
+"bm-salas-bajas-salas-bajas": [
+42.09683,
+0.08526,
+true
+],
+"bm-selgua-selgua": [
+41.92981,
+0.11875,
+true
+],
+"bm-valcarca-valcarca": [
+41.83803,
+0.23662,
+true
+],
 "cc-catedral-de-coria": [
 39.9825,
 -6.53724,
@@ -3508,6 +3733,151 @@ false
 36.20599,
 -5.34118,
 false
+],
+"le-basilica-de-san-isidoro": [
+42.60082,
+-5.57071,
+false
+],
+"le-basilica-nuestra-senora-del-camino": [
+42.59345,
+-5.56164,
+true
+],
+"le-capilla-de-las-siervas-de-jesus": [
+42.60041,
+-5.57074,
+false
+],
+"le-iglesia-de-san-francisco": [
+42.59307,
+-5.57,
+false
+],
+"le-iglesia-de-san-marcos": [
+42.60214,
+-5.58166,
+false
+],
+"le-monasterio-de-la-purisima-concepcion-concepcionistas": [
+42.59345,
+-5.56164,
+true
+],
+"le-monasterio-de-santa-maria-de-carbajal-benedictinas": [
+42.5951,
+-5.56818,
+false
+],
+"le-monasterio-santa-m-de-sandoval": [
+42.59345,
+-5.56164,
+true
+],
+"le-parroquia-el-humilladero": [
+42.59345,
+-5.56164,
+true
+],
+"le-parroquia-jesus-divino-obrero": [
+42.59706,
+-5.56325,
+false
+],
+"le-parroquia-la-anunciacion": [
+42.60028,
+-5.59288,
+false
+],
+"le-parroquia-la-anunciacion-de-ntra-sra-villaobispo-de-las-regu": [
+42.59345,
+-5.56164,
+true
+],
+"le-parroquia-la-asuncion-de-nuestra-senora-leon": [
+42.60939,
+-5.57206,
+false
+],
+"le-parroquia-nuestra-madre-del-buen-consejo-pp-agustinos": [
+42.59345,
+-5.56164,
+true
+],
+"le-parroquia-nuestra-senora-del-mercado": [
+42.59489,
+-5.56913,
+false
+],
+"le-parroquia-nuestra-senora-del-rosario": [
+42.58276,
+-5.55854,
+false
+],
+"le-parroquia-san-claudio": [
+42.59252,
+-5.57556,
+false
+],
+"le-parroquia-san-francisco-de-la-vega": [
+42.59209,
+-5.58139,
+false
+],
+"le-parroquia-san-froilan": [
+42.59345,
+-5.56164,
+true
+],
+"le-parroquia-san-isidro-labrador": [
+42.60789,
+-5.58117,
+false
+],
+"le-parroquia-san-juan-de-regla": [
+42.59345,
+-5.56164,
+true
+],
+"le-parroquia-san-juan-y-san-pedro-de-renueva": [
+42.60885,
+-5.58129,
+false
+],
+"le-parroquia-san-lorenzo": [
+42.54484,
+-5.56162,
+false
+],
+"le-parroquia-san-marcelo": [
+42.59737,
+-5.57135,
+false
+],
+"le-parroquia-san-martin": [
+42.59723,
+-5.56728,
+false
+],
+"le-parroquia-santa-ana": [
+42.59455,
+-5.56594,
+false
+],
+"le-parroquia-santa-marina-la-real": [
+42.60105,
+-5.56919,
+false
+],
+"le-parroquia-santo-toribio-de-mogrovejo": [
+42.59227,
+-5.56003,
+false
+],
+"le-santa-iglesia-catedral-de-leon": [
+42.59345,
+-5.56164,
+true
 ],
 "ll-ager-sant-vicenc-martir": [
 42.00004,
