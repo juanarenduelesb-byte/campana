@@ -51,6 +51,12 @@ y un índice de cobertura (`site/data/indice.js`); la web carga solo las dióces
 ### Formatos que entiende el generador
 
 - Tablas por día (Sevilla, Valladolid, Salamanca, Tenerife), servicios de datos de la propia diócesis (Madrid, Granada) y hojas de cálculo (Pamplona, necesita `openpyxl`).
+- Diciembre 2026: Mallorca (formulario por áreas, invierno y verano), Albacete (archivo de datos de su buscador), Vic (una ficha por templo, desde el sitemap) y Canarias-Las Palmas (texto libre; lo mensual o ambiguo queda en observaciones sin interpretar).
+- `pipeline/dedupe_osm.py` quita de las capas de OpenStreetMap las iglesias que pasan a tener fuente oficial, sin volver a descargar OpenStreetMap.
+
+## Feed para la app del móvil
+
+`site/data/app/v1/` es el contrato estable que lee la app (JSON puro, `indice.json` con un hash por capa y espejos). Lo genera `pipeline/app_feed.py`; los workflows, `manual.py`, `extras.py` y `dedupe_osm.py` lo rehacen, y `check.py` falla si se queda desfasado. Cambios incompatibles: nueva carpeta `v2`, nunca romper `v1`.
 - Texto libre en español y catalán (`pipeline/texto.py`): «Lunes a sábado: 19h», bloques LABORABLES / VÍSPERAS / FESTIVOS, «Feiners: dimecres i divendres 20:00h».
 - Las coordenadas salen de la propia web cuando las publica; si no, de OpenStreetMap (Nominatim, 1 consulta por segundo, con caché en `pipeline/static/geo_cache.json`). Si el resultado cae fuera de la zona de la diócesis, se usa la localidad y la ficha lo marca como ubicación aproximada.
 - Diócesis revisadas sin horarios legibles todavía: Burgos (no publica la localidad de cada misa), Getafe y Jaén (solo directorio, sin horarios), Cartagena (buscador en mantenimiento), Huelva (PDF), Ibiza (solo la ciudad).

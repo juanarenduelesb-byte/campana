@@ -1,4 +1,9 @@
 {
+"ab-35631": [
+38.42182,
+-2.18119,
+false
+],
 "al-ajalvir-parroquia-de-la-purisima-concepcion": [
 40.53449,
 -3.48073,
@@ -3984,6 +3989,191 @@ true
 0.61692,
 true
 ],
+"lp-arrieta-haria-lanzarote": [
+29.13181,
+-13.46183,
+false
+],
+"lp-conil-lanzarote": [
+28.96899,
+-13.6686,
+false
+],
+"lp-el-cardon-fuerteventura": [
+28.34979,
+-14.10809,
+true
+],
+"lp-el-mojon-lanzarote": [
+29.06825,
+-13.51781,
+false
+],
+"lp-espiritu-santo": [
+28.09991,
+-15.41637,
+false
+],
+"lp-femes-lanzarote": [
+28.91379,
+-13.77894,
+false
+],
+"lp-giniginamar-fuerteventura": [
+28.2024,
+-14.07331,
+false
+],
+"lp-inmaculada-concepcion-la-lajita-fuerteventura": [
+28.18327,
+-14.15168,
+false
+],
+"lp-la-asomada-lanzarote": [
+28.96079,
+-13.68999,
+false
+],
+"lp-las-brenas-lanzarote": [
+28.91992,
+-13.81044,
+false
+],
+"lp-los-valles-lanzarote": [
+29.08395,
+-13.5231,
+false
+],
+"lp-macher-lanzarote": [
+28.94837,
+-13.68391,
+false
+],
+"lp-maguez-haria-lanzarote": [
+29.16003,
+-13.49509,
+false
+],
+"lp-mala-haria-lanzarote": [
+29.09827,
+-13.4679,
+false
+],
+"lp-nazaret-lanzarote": [
+29.03791,
+-13.56083,
+false
+],
+"lp-nuestra-senora-de-fatima-aldea-blanca": [
+27.8499,
+-15.5879,
+true
+],
+"lp-nuestra-senora-de-guadalupe-juan-grande": [
+27.8499,
+-15.5879,
+true
+],
+"lp-nuestra-senora-de-la-caridad-del-cobre-orilla-baja": [
+27.8499,
+-15.5879,
+true
+],
+"lp-nuestra-senora-de-las-nieves-lanzarote": [
+29.05889,
+-13.55019,
+true
+],
+"lp-nuestra-senora-de-los-dolores-mancha-blanca-tinajo": [
+29.04384,
+-13.68166,
+false
+],
+"lp-playa-blanca-lanzarote": [
+28.86319,
+-13.8299,
+false
+],
+"lp-puerto-del-carmen-lanzarote": [
+28.92044,
+-13.65068,
+false
+],
+"lp-punta-mujeres-haria-lanzarote": [
+29.14481,
+-13.44761,
+false
+],
+"lp-sagrado-corazon-de-maria-tarajalejo-fuerteventura": [
+28.19467,
+-14.11514,
+false
+],
+"lp-san-antonio-de-padua-tias-lanzarote": [
+28.96232,
+-13.6638,
+true
+],
+"lp-san-antonio-de-padua-toto-fuerteventura": [
+28.3595,
+-14.08762,
+false
+],
+"lp-san-antonio-maria-claret": [
+28.09621,
+-15.48044,
+false
+],
+"lp-san-jose-tesejerague-fuerteventura": [
+28.28061,
+-14.11036,
+false
+],
+"lp-san-marcos-tiscamanita-fuerteventura": [
+28.35052,
+-14.03585,
+false
+],
+"lp-santo-hermano-pedro": [
+28.12887,
+-15.4349,
+true
+],
+"lp-santuario-nuestra-senora-de-la-pena-fuerteventura": [
+28.39303,
+-14.0715,
+false
+],
+"lp-tahiche-lanzarote": [
+29.01136,
+-13.53635,
+false
+],
+"lp-templo-ecumenico-el-salvador-playa-del-ingles-gran-canaria": [
+27.8499,
+-15.5879,
+true
+],
+"lp-teseguite-lanzarote": [
+29.05463,
+-13.53185,
+false
+],
+"lp-tiagua-munique-soo-lanzarote": [
+29.03971,
+-13.63629,
+true
+],
+"lp-uga-lanzarote": [
+28.95016,
+-13.74414,
+false
+],
+"lp-ye-haria-lanzarote": [
+29.19486,
+-13.47908,
+false
+],
 "lu-608544": [
 42.99131,
 -7.59083,
@@ -5568,6 +5758,1151 @@ true
 36.78184,
 -4.09881,
 true
+],
+"ma-esglesia-de-sa-casa-blanca-sant-jordi-parroquia-de-sant-jord": [
+39.55445,
+2.77794,
+true
+],
+"ma-esglesia-de-sant-elm-ponent-s-arraco-placa-weyler": [
+39.57799,
+2.39215,
+false
+],
+"ma-esglesia-de-sta-maria-sa-coma-carrer-heura": [
+39.57739,
+3.37343,
+false
+],
+"ma-la-seu-catedral-palma-carrer-capiscolat-2-1er": [
+39.56747,
+2.64817,
+false
+],
+"ma-parroquia-de-crist-rei-inca-carrer-la-balanguera": [
+39.71608,
+2.90285,
+false
+],
+"ma-parroquia-de-crist-rei-manacor-carrer-de-l-angel": [
+39.57163,
+3.21066,
+false
+],
+"ma-parroquia-de-crist-rei-palma-carrer-baltasar-valenti": [
+39.58972,
+2.6828,
+false
+],
+"ma-parroquia-de-l-assumpcio-de-la-mare-de-deu-s-illot-placa-vel": [
+39.56179,
+3.37189,
+true
+],
+"ma-parroquia-de-l-assumpcio-de-maria-can-picafort-avinguda-dels": [
+39.77157,
+3.03415,
+true
+],
+"ma-parroquia-de-l-assumpcio-de-maria-puigpunyent-placa-lleo-xii": [
+39.62732,
+2.52831,
+true
+],
+"ma-parroquia-de-l-assumpcio-palma-carrer-contesti": [
+39.57631,
+2.63307,
+false
+],
+"ma-parroquia-de-l-encarnacio-palma-carrer-joan-munar": [
+39.58,
+2.65707,
+false
+],
+"ma-parroquia-de-l-immaculat-cor-de-maria-palma-carrer-henri-dun": [
+39.5862,
+2.65765,
+false
+],
+"ma-parroquia-de-la-concepcio-cas-concos-des-cavaller-carrer-met": [
+39.41873,
+3.13832,
+false
+],
+"ma-parroquia-de-la-immaculada-concepcio-caimari-placa-d-espanya": [
+39.7711,
+2.90345,
+true
+],
+"ma-parroquia-de-la-immaculada-concepcio-es-llombards-placa-de-l": [
+39.34094,
+3.09737,
+false
+],
+"ma-parroquia-de-la-immaculada-concepcio-galilea-placa-pius-xii": [
+39.60869,
+2.50521,
+false
+],
+"ma-parroquia-de-la-immaculada-concepcio-palma-establiments-plac": [
+39.62641,
+2.62199,
+false
+],
+"ma-parroquia-de-la-immaculada-concepcio-palma-son-sardina-placa": [
+39.60745,
+2.66609,
+true
+],
+"ma-parroquia-de-la-immaculada-i-el-beat-ramon-llull-randa-carre": [
+39.5264,
+2.915,
+false
+],
+"ma-parroquia-de-la-mare-de-deu-de-la-victoria-l-horta-soller-ca": [
+39.77867,
+2.70721,
+false
+],
+"ma-parroquia-de-la-mare-de-deu-de-montserrat-palma-carrer-mare-": [
+39.58104,
+2.67553,
+false
+],
+"ma-parroquia-de-la-mare-de-deu-del-carme-i-sant-pere-apostol-po": [
+39.84235,
+3.13377,
+false
+],
+"ma-parroquia-de-la-nativitat-de-la-mare-de-deu-lloseta-carrer-c": [
+39.71918,
+2.86722,
+false
+],
+"ma-parroquia-de-la-nativitat-de-la-verge-maria-fornalutx-carrer": [
+39.78268,
+2.74062,
+false
+],
+"ma-parroquia-de-la-nativitat-de-maria-banyalbufar-placa-de-la-v": [
+39.68716,
+2.51367,
+false
+],
+"ma-parroquia-de-la-purissima-concepcio-palma-cami-de-sa-vileta": [
+39.58935,
+2.62443,
+false
+],
+"ma-parroquia-de-la-resurreccio-palma-carrer-orquidia-1c-4-1": [
+39.56958,
+2.65007,
+true
+],
+"ma-parroquia-de-la-sagrada-familia-palma-carrer-jose-maria-usan": [
+39.58799,
+2.66269,
+false
+],
+"ma-parroquia-de-la-santissima-trinitat-palma-carrer-tomas-forte": [
+39.58917,
+2.67371,
+false
+],
+"ma-parroquia-de-la-transfiguracio-del-senyor-arta-carrer-costa-": [
+39.69501,
+3.35063,
+true
+],
+"ma-parroquia-de-la-transfiguracio-del-senyor-palma-placa-sant-s": [
+39.56392,
+2.60021,
+false
+],
+"ma-parroquia-de-la-visitacio-de-la-verge-maria-consell-placa-ma": [
+39.6686,
+2.81343,
+false
+],
+"ma-parroquia-de-mare-de-deu-del-carme-port-de-pollenca-placa-mi": [
+39.90759,
+3.08173,
+false
+],
+"ma-parroquia-de-mare-de-deu-dels-angels-pollenca-carrer-colon": [
+39.87758,
+3.01679,
+false
+],
+"ma-parroquia-de-nostra-senyora-d-atotxa-ariany-carrer-rectoria": [
+39.6508,
+3.11153,
+true
+],
+"ma-parroquia-de-nostra-senyora-de-l-esperanca-santa-ponca-carre": [
+39.51863,
+2.48799,
+false
+],
+"ma-parroquia-de-nostra-senyora-de-la-consolacio-porreres-placa-": [
+39.51743,
+3.02449,
+false
+],
+"ma-parroquia-de-nostra-senyora-de-la-font-de-deu-i-sant-bernat-": [
+39.60149,
+2.64217,
+false
+],
+"ma-parroquia-de-nostra-senyora-de-la-lactancia-s-arenal-carrer-": [
+39.50113,
+2.75979,
+false
+],
+"ma-parroquia-de-nostra-senyora-de-la-salut-maria-de-la-salut-pl": [
+39.66666,
+3.07339,
+false
+],
+"ma-parroquia-de-nostra-senyora-de-la-salut-palma-carrer-salut": [
+39.56036,
+2.62279,
+false
+],
+"ma-parroquia-de-nostra-senyora-de-la-soledat-palma-carrer-siqui": [
+39.56986,
+2.67313,
+false
+],
+"ma-parroquia-de-nostra-senyora-de-lluc-i-sant-pere-lluc-escorca": [
+39.82292,
+2.88481,
+false
+],
+"ma-parroquia-de-nostra-senyora-de-lluc-palma-carrer-moreneta": [
+39.59659,
+2.68709,
+false
+],
+"ma-parroquia-de-nostra-senyora-de-loreto-lloret-de-vistalegre-p": [
+39.61793,
+2.97517,
+true
+],
+"ma-parroquia-de-nostra-senyora-de-portals-portals-nous-placa-or": [
+39.53503,
+2.5705,
+true
+],
+"ma-parroquia-de-nostra-senyora-del-carme-cala-rajada-carrer-isa": [
+39.71007,
+3.45849,
+false
+],
+"ma-parroquia-de-nostra-senyora-del-carme-es-capdella-carrer-maj": [
+39.57898,
+2.46968,
+false
+],
+"ma-parroquia-de-nostra-senyora-del-carme-palma-carrer-bartomeu-": [
+39.54978,
+2.69622,
+false
+],
+"ma-parroquia-de-nostra-senyora-del-carme-port-d-andratx-placa-d": [
+39.544,
+2.38919,
+false
+],
+"ma-parroquia-de-nostra-senyora-del-carme-portocolom-placa-de-sa": [
+39.42564,
+3.26541,
+false
+],
+"ma-parroquia-de-nostra-senyora-del-carme-portol-carrer-major": [
+39.61596,
+2.76499,
+false
+],
+"ma-parroquia-de-nostra-senyora-del-remei-palma-carrer-esglesia-": [
+39.55898,
+2.6758,
+false
+],
+"ma-parroquia-de-nostra-senyora-del-roser-palma-placa-ntra-sra-d": [
+39.56958,
+2.65007,
+true
+],
+"ma-parroquia-de-nostra-senyora-del-toro-el-toro-avinguda-neptun": [
+39.98508,
+4.11309,
+true
+],
+"ma-parroquia-de-nostra-senyora-del-toro-el-toro-avinguda-neptun#loc": [
+39.49338,
+2.47723,
+false
+],
+"ma-parroquia-de-nostra-senyora-dels-angels-cala-millor-carrer-r": [
+39.60503,
+3.3834,
+false
+],
+"ma-parroquia-de-nostra-senyora-dels-dolors-manacor-placa-de-la-": [
+39.56838,
+3.21036,
+false
+],
+"ma-parroquia-de-sant-agusti-palma-placa-santa-monica": [
+39.55164,
+2.59952,
+false
+],
+"ma-parroquia-de-sant-albert-el-gran-platja-de-muro-carrer-creue": [
+39.80818,
+3.11846,
+true
+],
+"ma-parroquia-de-sant-alonso-rodriguez-palma-carrer-costa-i-llob": [
+39.57532,
+2.65774,
+false
+],
+"ma-parroquia-de-sant-alonso-rodriguez-pont-d-inca-marratxi-plac": [
+39.60748,
+2.70789,
+true
+],
+"ma-parroquia-de-sant-andreu-santanyi-placa-major": [
+39.35436,
+3.12882,
+false
+],
+"ma-parroquia-de-sant-antoni-abat-sa-pobla-placa-de-l-esglesia": [
+39.76974,
+3.02468,
+true
+],
+"ma-parroquia-de-sant-antoni-abat-son-ferriol-carrer-sant-joan-d": [
+39.57455,
+2.71619,
+false
+],
+"ma-parroquia-de-sant-antoni-de-la-platja-can-pastilla-carrer-pa": [
+39.53687,
+2.71815,
+false
+],
+"ma-parroquia-de-sant-bartomeu-15-07230-montuiri-placa-major": [
+39.56738,
+2.98187,
+false
+],
+"ma-parroquia-de-sant-bartomeu-alaro-carrer-rectoria": [
+39.70516,
+2.78867,
+false
+],
+"ma-parroquia-de-sant-bartomeu-capdepera-carrer-dr-gomez-ulla": [
+39.70085,
+3.43049,
+false
+],
+"ma-parroquia-de-sant-bartomeu-palma-placa-vicari-josep-llinas": [
+39.58674,
+2.61634,
+false
+],
+"ma-parroquia-de-sant-bartomeu-ses-salines-placa-de-sant-bartome": [
+38.89355,
+1.40681,
+false
+],
+"ma-parroquia-de-sant-bartomeu-ses-salines-placa-de-sant-bartome#loc": [
+40.04045,
+4.12373,
+false
+],
+"ma-parroquia-de-sant-bartomeu-soller-gv-gran-via": [
+39.7663,
+2.71505,
+true
+],
+"ma-parroquia-de-sant-bartomeu-valldemossa-carrer-rectoria": [
+39.71033,
+2.62554,
+false
+],
+"ma-parroquia-de-sant-cosme-i-sant-damia-pina-carrer-esglesia": [
+39.59956,
+2.92488,
+false
+],
+"ma-parroquia-de-sant-crist-peguera-placa-matilde-waring": [
+39.53966,
+2.4515,
+false
+],
+"ma-parroquia-de-sant-crist-s-arraco-placa-weyler": [
+39.57799,
+2.39215,
+false
+],
+"ma-parroquia-de-sant-cristofol-biniali-placa-sant-cristofol": [
+39.6406,
+2.85991,
+false
+],
+"ma-parroquia-de-sant-domingo-inca-avinguda-de-les-germanies": [
+39.72022,
+2.90638,
+false
+],
+"ma-parroquia-de-sant-feliu-llubi-placa-de-l-esglesia": [
+39.70065,
+3.00453,
+false
+],
+"ma-parroquia-de-sant-ferran-las-maravillas-carrer-sant-ramon-no": [
+39.50086,
+2.75045,
+true
+],
+"ma-parroquia-de-sant-francesc-d-assis-es-pil-lari-cami-muntanya": [
+39.52843,
+2.75571,
+false
+],
+"ma-parroquia-de-sant-francesc-de-paula-palma-carrer-general-rie": [
+39.58813,
+2.64561,
+false
+],
+"ma-parroquia-de-sant-isidre-s-aranjassa-carrer-s-aranjassa": [
+39.54106,
+2.77675,
+false
+],
+"ma-parroquia-de-sant-isidre-s-horta-placa-de-sant-isidre": [
+39.40755,
+3.20922,
+false
+],
+"ma-parroquia-de-sant-jaume-alcudia-placa-jaume-ques-prevere": [
+39.85162,
+3.12092,
+false
+],
+"ma-parroquia-de-sant-jaume-de-s-estanyol-s-estanyol-de-migjorn-": [
+39.36262,
+2.9182,
+true
+],
+"ma-parroquia-de-sant-jaume-palma-carrer-sagristia-de-st-jaume": [
+39.5725,
+2.64822,
+false
+],
+"ma-parroquia-de-sant-joan-baptista-calvia-carrer-serral": [
+39.56251,
+2.50909,
+false
+],
+"ma-parroquia-de-sant-joan-baptista-deia-carrer-rvd-jeroni-pons": [
+39.74774,
+2.64834,
+true
+],
+"ma-parroquia-de-sant-joan-baptista-estellencs-placa-constitucio": [
+39.65339,
+2.48161,
+false
+],
+"ma-parroquia-de-sant-joan-baptista-mancor-de-la-vall-carrer-met": [
+39.74969,
+2.87069,
+false
+],
+"ma-parroquia-de-sant-joan-baptista-muro-carrer-bisbe-ramon-de-t": [
+39.73739,
+3.05784,
+false
+],
+"ma-parroquia-de-sant-joan-baptista-sant-joan-carrer-palma": [
+39.5962,
+3.03512,
+false
+],
+"ma-parroquia-de-sant-joan-baptista-son-servera-placa-de-sant-jo": [
+39.62042,
+3.3601,
+false
+],
+"ma-parroquia-de-sant-joan-d-avila-palma-carrer-ciutat-de-queret": [
+39.56564,
+2.6653,
+false
+],
+"ma-parroquia-de-sant-jordi-colonia-de-sant-jordi-carrer-major": [
+39.31539,
+2.99412,
+false
+],
+"ma-parroquia-de-sant-jordi-sant-jordi-placa-monteros": [
+39.55442,
+2.77728,
+false
+],
+"ma-parroquia-de-sant-josep-del-terme-palma-placa-parroquia": [
+39.60553,
+2.67841,
+false
+],
+"ma-parroquia-de-sant-josep-obrer-palma-carrer-ferrer-de-pallare": [
+39.57567,
+2.66843,
+false
+],
+"ma-parroquia-de-sant-josep-s-alqueria-blanca-placa-sant-josep": [
+39.38802,
+3.16466,
+false
+],
+"ma-parroquia-de-sant-julia-campos-carrer-bisbe-tallades": [
+39.43131,
+3.01979,
+true
+],
+"ma-parroquia-de-sant-juniper-serra-son-ferrer-carrer-ocell-del-": [
+39.50042,
+2.50577,
+false
+],
+"ma-parroquia-de-sant-llatzer-pla-de-na-tesa-carrer-sant-llatzer": [
+39.59813,
+2.70825,
+false
+],
+"ma-parroquia-de-sant-llorenc-palmanova-carrer-m-dels-sants-oliv": [
+39.5237,
+2.53838,
+true
+],
+"ma-parroquia-de-sant-llorenc-sant-llorenc-carrer-rector-pasqual": [
+39.52419,
+2.53551,
+true
+],
+"ma-parroquia-de-sant-llorenc-selva-placa-d-espanya": [
+39.75448,
+2.90072,
+true
+],
+"ma-parroquia-de-sant-marcal-sa-cabaneta-marratxi-placa-pedro-de": [
+39.62161,
+2.75023,
+true
+],
+"ma-parroquia-de-sant-mateu-bunyola-placa-rector-marroig": [
+39.69684,
+2.70068,
+false
+],
+"ma-parroquia-de-sant-miquel-arcangel-calonge-carrer-rvd-antoni-": [
+39.40074,
+3.204,
+true
+],
+"ma-parroquia-de-sant-miquel-campanet-carrer-llorenc-riber": [
+39.77394,
+2.96706,
+false
+],
+"ma-parroquia-de-sant-miquel-felanitx-placa-font-de-sta-margalid": [
+39.47317,
+3.14768,
+true
+],
+"ma-parroquia-de-sant-miquel-llucmajor-placa-sta-catalina-thomas": [
+39.49085,
+2.89132,
+true
+],
+"ma-parroquia-de-sant-miquel-palma-carrer-arabi": [
+39.5728,
+2.6518,
+false
+],
+"ma-parroquia-de-sant-miquel-son-carrio-carrer-costa-i-llobera": [
+39.58605,
+3.31954,
+false
+],
+"ma-parroquia-de-sant-nicolau-palma-carrer-orfila": [
+39.57076,
+2.64862,
+false
+],
+"ma-parroquia-de-sant-pau-manacor-placa-arquitecte-bennassar-s-n": [
+39.56965,
+3.21065,
+true
+],
+"ma-parroquia-de-sant-pau-palma-carrer-marti-boneo": [
+39.58101,
+2.63118,
+false
+],
+"ma-parroquia-de-sant-pere-buger-carrer-major": [
+39.75845,
+2.98418,
+false
+],
+"ma-parroquia-de-sant-pere-claver-palma-carrer-ses-rafeletes": [
+39.56958,
+2.65007,
+true
+],
+"ma-parroquia-de-sant-pere-colonia-de-sant-pere-carrer-sant-mate": [
+39.73788,
+3.27891,
+false
+],
+"ma-parroquia-de-sant-pere-esporles-carrer-rectoria": [
+39.67044,
+2.57569,
+false
+],
+"ma-parroquia-de-sant-pere-i-sant-pau-algaida-carrer-del-rei": [
+39.55925,
+2.8948,
+false
+],
+"ma-parroquia-de-sant-pere-petra-carrer-rectoria": [
+39.61343,
+3.11076,
+false
+],
+"ma-parroquia-de-sant-pere-sencelles-placa-de-la-vila": [
+39.6476,
+2.89774,
+true
+],
+"ma-parroquia-de-sant-pius-x-palma-carrer-beatriu-de-pinos": [
+39.56958,
+2.65007,
+true
+],
+"ma-parroquia-de-sant-ramon-de-penyafort-port-de-soller-carrer-c": [
+39.79744,
+2.697,
+false
+],
+"ma-parroquia-de-sant-roc-palma-carrer-rvd-gabriel-bestard": [
+39.56958,
+2.65007,
+true
+],
+"ma-parroquia-de-sant-sebastia-palma-carrer-rafael-rodriguez-men": [
+39.57684,
+2.64169,
+false
+],
+"ma-parroquia-de-santa-anna-moscari-carrer-sor-maria-dels-dolors": [
+39.76503,
+2.93568,
+true
+],
+"ma-parroquia-de-santa-barbara-vilafranca-de-bonany-carrer-esgle": [
+39.56817,
+3.08803,
+false
+],
+"ma-parroquia-de-santa-brigida-palma-carrer-miquel-rossello-i-al": [
+39.56958,
+2.65007,
+true
+],
+"ma-parroquia-de-santa-catalina-thomas-palma-placa-santa-pagesa": [
+39.58189,
+2.64936,
+false
+],
+"ma-parroquia-de-santa-creu-palma-carrer-sant-llorenc": [
+39.57033,
+2.64341,
+false
+],
+"ma-parroquia-de-santa-eugenia-santa-eugenia-carrer-de-l-esglesi": [
+39.62184,
+2.83713,
+false
+],
+"ma-parroquia-de-santa-eulalia-palma-placa-santa-eulalia": [
+39.5695,
+2.65123,
+false
+],
+"ma-parroquia-de-santa-margalida-castrense-palma-carrer-sant-miq": [
+39.57247,
+2.65172,
+false
+],
+"ma-parroquia-de-santa-margalida-santa-margalida-carrer-constitu": [
+39.70258,
+3.10154,
+false
+],
+"ma-parroquia-de-santa-maria-andratx-carrer-general-bernat-riera": [
+39.57701,
+2.41972,
+false
+],
+"ma-parroquia-de-santa-maria-assumpta-badies-badia-blava-placa-m": [
+39.43239,
+2.75561,
+true
+],
+"ma-parroquia-de-santa-maria-costitx-placa-des-jardi": [
+39.65759,
+2.94968,
+true
+],
+"ma-parroquia-de-santa-maria-de-robines-binissalem-placa-de-l-es": [
+39.68848,
+2.84216,
+false
+],
+"ma-parroquia-de-santa-maria-de-sineu-sineu-placa-sant-marc": [
+39.64289,
+3.0107,
+false
+],
+"ma-parroquia-de-santa-maria-del-cami-santa-maria-del-cami-carre": [
+39.64762,
+2.77977,
+false
+],
+"ma-parroquia-de-santa-maria-del-mar-cala-d-or-placa-de-la-figue": [
+39.37115,
+3.23002,
+true
+],
+"ma-parroquia-de-santa-maria-la-major-inca-placa-orient": [
+39.72168,
+2.91218,
+false
+],
+"ma-parroquia-de-santa-maria-mare-de-l-esglesia-palmanyola-carre": [
+39.66252,
+2.67041,
+true
+],
+"ma-parroquia-de-santa-tecla-biniamar-placa-major": [
+39.73112,
+2.87228,
+false
+],
+"ma-parroquia-de-santa-teresa-de-l-infant-jesus-palma-carrer-pil": [
+39.5693,
+2.62641,
+false
+],
+"ma-parroquia-de-verge-del-carme-porto-cristo-placa-del-carme": [
+39.5427,
+3.33477,
+false
+],
+"ma-parroquia-de-verge-maria-reina-de-la-pau-son-serra-de-marina": [
+39.73451,
+3.22939,
+false
+],
+"ma-parroquia-del-beat-ramon-llull-palma-carrer-francesc-marti-m": [
+39.58198,
+2.63815,
+false
+],
+"ma-parroquia-del-sagrat-cor-de-jesus-son-macia-carrer-major": [
+39.51386,
+3.21592,
+false
+],
+"ma-parroquia-del-sagrat-cor-palma-carrer-son-ventallol": [
+39.57999,
+2.66269,
+false
+],
+"ma-parroquia-personal-alemanya-palma-carrer-forn-de-l-olivera": [
+39.56958,
+2.65007,
+true
+],
+"ma-parroquia-personal-de-nostra-senyora-emperadriu-de-la-xina-p": [
+39.57578,
+2.65803,
+false
+],
+"ma-santuari-de-l-anunciacio-de-maria-la-sang-palma-palma-placa-": [
+39.57361,
+2.64713,
+false
+],
+"ma-santuari-de-la-bonanova-la-bonanova-palma-placa-bonanova": [
+39.5586,
+2.61421,
+false
+],
+"maps:https://maps.app.goo.gl/2ErngtX4Xnu2xGwL9": [
+43.35313,
+-4.06869,
+false
+],
+"maps:https://maps.app.goo.gl/2NX2pH9SvdC3A8gc8": [
+43.36053,
+-4.06521,
+false
+],
+"maps:https://maps.app.goo.gl/3DQNRpijHmvpnfKh9": [
+43.32494,
+-4.39374,
+false
+],
+"maps:https://maps.app.goo.gl/3KAGUnjksYdWtypd9": [
+43.31231,
+-4.17558,
+false
+],
+"maps:https://maps.app.goo.gl/3ML3sn4hy2rmc1aWA": [
+43.32156,
+-4.19161,
+false
+],
+"maps:https://maps.app.goo.gl/4XRrB6uewvr78KeF6": [
+43.34405,
+-4.03609,
+false
+],
+"maps:https://maps.app.goo.gl/5BPq7XWpvmddNYWr5": [
+43.34034,
+-4.15825,
+false
+],
+"maps:https://maps.app.goo.gl/5kp5Bd6pnEmvuyeN9": [
+43.30117,
+-4.2075,
+false
+],
+"maps:https://maps.app.goo.gl/81oMieGSy7fEZf4X8": [
+43.33164,
+-4.04268,
+false
+],
+"maps:https://maps.app.goo.gl/841ycSdyFnuPkATi8": [
+43.3604,
+-4.0581,
+false
+],
+"maps:https://maps.app.goo.gl/8AEGe3mCNMHGfsVj8": [
+43.29079,
+-4.22345,
+false
+],
+"maps:https://maps.app.goo.gl/AHxp6KtT9GKrif5U7": [
+43.32055,
+-4.51214,
+false
+],
+"maps:https://maps.app.goo.gl/BL2Q5UE98qMDfQxw7": [
+43.33877,
+-4.17473,
+false
+],
+"maps:https://maps.app.goo.gl/CGZkmVWDqZQhEwPm9": [
+43.30829,
+-4.21837,
+false
+],
+"maps:https://maps.app.goo.gl/DdC17QaA8CiqXeSZ8": [
+43.34637,
+-4.04304,
+false
+],
+"maps:https://maps.app.goo.gl/ENnLFFQyt7dFCwZw5": [
+43.10043,
+-3.28268,
+false
+],
+"maps:https://maps.app.goo.gl/FN6XwtyZVuVKBLQdA": [
+43.34596,
+-4.0626,
+false
+],
+"maps:https://maps.app.goo.gl/FaAJN55smqQsdneQ6": [
+43.36185,
+-4.39102,
+false
+],
+"maps:https://maps.app.goo.gl/GG5GSCPVB9uhJTfA8": [
+43.09955,
+-3.28358,
+false
+],
+"maps:https://maps.app.goo.gl/JDWFFWtkR4yWCpf19": [
+43.34216,
+-4.05177,
+false
+],
+"maps:https://maps.app.goo.gl/JQKwLNSBeAPfaRQJ7": [
+43.34903,
+-4.1823,
+false
+],
+"maps:https://maps.app.goo.gl/Jc6Y58Nd1nZPgQyj6": [
+43.33731,
+-4.32652,
+false
+],
+"maps:https://maps.app.goo.gl/Ku3edCkpF3LMacY28": [
+43.294,
+-4.23782,
+false
+],
+"maps:https://maps.app.goo.gl/LEdDCQeZEq1GrY1h7": [
+43.34067,
+-4.05766,
+false
+],
+"maps:https://maps.app.goo.gl/LrBBnpcGF1z6cddE7": [
+43.35611,
+-4.41698,
+false
+],
+"maps:https://maps.app.goo.gl/MATgfUYU98SAwTjx8": [
+43.25418,
+-4.40744,
+false
+],
+"maps:https://maps.app.goo.gl/NJwoPVWp6KGLBM246": [
+43.35192,
+-4.04718,
+false
+],
+"maps:https://maps.app.goo.gl/NPiPHP3dW8VzWPHW8": [
+43.34829,
+-4.04902,
+false
+],
+"maps:https://maps.app.goo.gl/PmmSVKRLPWEWwTTE9": [
+43.32429,
+-4.01334,
+false
+],
+"maps:https://maps.app.goo.gl/PoG1Fuqbhsr3rvkk9": [
+43.32406,
+-4.07186,
+false
+],
+"maps:https://maps.app.goo.gl/Q3PaiyASSFrwymeUA": [
+43.2569,
+-4.41926,
+false
+],
+"maps:https://maps.app.goo.gl/QwvvraFkKn5u8jHg7": [
+43.34982,
+-4.50401,
+false
+],
+"maps:https://maps.app.goo.gl/TcnGbHqcg9hnxZ6j6": [
+43.31442,
+-4.35394,
+false
+],
+"maps:https://maps.app.goo.gl/US2cTEZ2475KXkoF9": [
+43.36355,
+-4.48536,
+false
+],
+"maps:https://maps.app.goo.gl/VF67LgHW9hLkNDgJ6": [
+43.29982,
+-4.17781,
+false
+],
+"maps:https://maps.app.goo.gl/VamjiBgafncnqQA88": [
+43.32868,
+-3.50662,
+false
+],
+"maps:https://maps.app.goo.gl/VcKBw4aiSbLfwBoy6": [
+43.28732,
+-4.30588,
+false
+],
+"maps:https://maps.app.goo.gl/WQTPdSt7yEmtwio47": [
+43.34424,
+-4.14946,
+false
+],
+"maps:https://maps.app.goo.gl/WgcCUueJj7xs7yd97": [
+43.34939,
+-4.4833,
+false
+],
+"maps:https://maps.app.goo.gl/WkSfRy84Nj4CvpZw7": [
+43.33251,
+-4.21238,
+false
+],
+"maps:https://maps.app.goo.gl/X49Pzd6fQ8N7TWqm8": [
+43.29703,
+-4.23934,
+false
+],
+"maps:https://maps.app.goo.gl/ZEoHxgGEMTjqvjT96": [
+43.36535,
+-4.49916,
+false
+],
+"maps:https://maps.app.goo.gl/ZgKzaEiKN1jzzTYH7": [
+43.07633,
+-3.33461,
+false
+],
+"maps:https://maps.app.goo.gl/ZsQTsVnAmdR9BMGU8": [
+43.03668,
+-3.17559,
+false
+],
+"maps:https://maps.app.goo.gl/a6XojfyzSdTM3CfJ6": [
+43.32083,
+-4.49848,
+false
+],
+"maps:https://maps.app.goo.gl/aXEE9RCmGbGfr3QY6": [
+43.31683,
+-4.30138,
+false
+],
+"maps:https://maps.app.goo.gl/aXM3Q56g2wy2NXiC7": [
+43.08595,
+-3.31587,
+false
+],
+"maps:https://maps.app.goo.gl/anM8QNDzQtjoUXfMA": [
+43.32693,
+-3.45135,
+false
+],
+"maps:https://maps.app.goo.gl/cCtGbchSHeoNmD2u6": [
+43.30767,
+-4.23682,
+false
+],
+"maps:https://maps.app.goo.gl/cyiw3u6Wc6y9NiNR8": [
+43.33778,
+-4.24359,
+false
+],
+"maps:https://maps.app.goo.gl/dEJLfKnQMBcJvbFv9": [
+43.31828,
+-4.05567,
+false
+],
+"maps:https://maps.app.goo.gl/deckawneBe4tBny27": [
+43.14965,
+-3.18236,
+false
+],
+"maps:https://maps.app.goo.gl/ePGAVAWduFrZVuGC9": [
+43.34582,
+-4.46076,
+false
+],
+"maps:https://maps.app.goo.gl/gJTxhxqdpFzqHvyS9": [
+43.24911,
+-4.4745,
+false
+],
+"maps:https://maps.app.goo.gl/iLdMhqoZdGjcqXaa9": [
+43.36221,
+-4.16065,
+false
+],
+"maps:https://maps.app.goo.gl/jGwacgGG8RD8Qvfc9": [
+43.09069,
+-3.35682,
+false
+],
+"maps:https://maps.app.goo.gl/k56q5xzdWDfZNANb8": [
+43.38224,
+-4.26303,
+false
+],
+"maps:https://maps.app.goo.gl/mfB7UeWdAF21uAvUA": [
+43.31836,
+-4.35256,
+false
+],
+"maps:https://maps.app.goo.gl/nXQrUA6hNuRiQKpq8": [
+43.36642,
+-4.51888,
+false
+],
+"maps:https://maps.app.goo.gl/nvZvgizG9FvXNoZ8A": [
+43.31898,
+-4.19102,
+false
+],
+"maps:https://maps.app.goo.gl/oHdQ8oGeVB8mWMRC7": [
+43.34347,
+-3.41583,
+false
+],
+"maps:https://maps.app.goo.gl/ruFj3V8ZiwqdkRiA7": [
+43.33484,
+-4.04342,
+false
+],
+"maps:https://maps.app.goo.gl/ruHb3Zfon2GzLTTW8": [
+43.32941,
+-4.09015,
+false
+],
+"maps:https://maps.app.goo.gl/ry1p6ucHi5iUFmQNA": [
+43.35151,
+-4.36116,
+false
+],
+"maps:https://maps.app.goo.gl/sMGQdygU3euB6LCW8": [
+43.34867,
+-4.44104,
+false
+],
+"maps:https://maps.app.goo.gl/tWx5j6HYetArPdCn6": [
+43.10727,
+-3.25313,
+false
+],
+"maps:https://maps.app.goo.gl/udCdH7dHheZEgRCPA": [
+43.10384,
+-3.34533,
+false
+],
+"maps:https://maps.app.goo.gl/uyGWhaA8uxjNJqoo6": [
+43.2879,
+-4.24031,
+false
+],
+"maps:https://maps.app.goo.gl/wMSfDZUPSvFcN4D48": [
+43.3716,
+-4.51853,
+false
+],
+"maps:https://maps.app.goo.gl/zeswzUmw5u5a81Jq9": [
+43.06733,
+-3.31902,
+false
 ],
 "maria-auxiliadora-puerto-real": [
 36.52752,
@@ -14882,6 +16217,796 @@ false
 "va-tzorital": [
 42.23798,
 -5.0221,
+true
+],
+"vi-catedral-basilica-de-sant-pere-de-vic": [
+41.92842,
+2.25559,
+false
+],
+"vi-crist-rei-de-manresa": [
+41.72811,
+1.82262,
+false
+],
+"vi-divina-pastora-de-vic": [
+41.93138,
+2.26022,
+false
+],
+"vi-la-sagrada-familia-digualada": [
+41.58493,
+1.61695,
+false
+],
+"vi-la-soledat-digualada": [
+41.57776,
+1.62245,
+false
+],
+"vi-mare-de-deu-de-la-merce-de-calldetenes": [
+41.92592,
+2.2838,
+false
+],
+"vi-mare-de-deu-de-lesperanca-de-manresa": [
+41.73771,
+1.82228,
+false
+],
+"vi-mare-de-deu-de-montserrat-de-torello": [
+42.0523,
+2.25384,
+false
+],
+"vi-mare-de-deu-del-carme-de-manresa": [
+41.72435,
+1.82687,
+false
+],
+"vi-mare-de-deu-del-carme-de-vic": [
+41.9302,
+2.25459,
+true
+],
+"vi-mare-de-deu-del-remei-de-vic": [
+41.92185,
+2.24949,
+false
+],
+"vi-mare-de-deu-del-roser-de-manresa": [
+41.71526,
+1.80569,
+false
+],
+"vi-nostra-senyora-de-gracia-de-manlleu": [
+42.00127,
+2.27312,
+false
+],
+"vi-nostra-senyora-de-lurdes-de-vic": [
+41.92167,
+2.25367,
+false
+],
+"vi-sagrada-familia-de-manresa": [
+41.72577,
+1.8397,
+false
+],
+"vi-sant-andreu-daguilar-de-segarra": [
+41.7315,
+1.63311,
+false
+],
+"vi-sant-andreu-de-castellcir": [
+41.76078,
+2.15002,
+false
+],
+"vi-sant-andreu-de-castellnou-de-bages": [
+41.83415,
+1.83709,
+false
+],
+"vi-sant-andreu-de-gurb": [
+41.95538,
+2.22208,
+false
+],
+"vi-sant-andreu-de-pujalt": [
+41.71751,
+1.42296,
+false
+],
+"vi-sant-andreu-de-tona": [
+41.84968,
+2.22698,
+false
+],
+"vi-sant-andreu-dorista": [
+41.93247,
+2.0598,
+false
+],
+"vi-sant-bartomeu-del-grau": [
+41.98384,
+2.17292,
+false
+],
+"vi-sant-boi-de-llucanes": [
+42.05752,
+2.15181,
+false
+],
+"vi-sant-cristofol-de-campdevanol": [
+42.22454,
+2.16733,
+false
+],
+"vi-sant-cristofol-de-tavertet": [
+41.99552,
+2.41928,
+false
+],
+"vi-sant-domenec-de-vic": [
+41.92796,
+2.2524,
+false
+],
+"vi-sant-esteve-de-granollers-de-la-plana": [
+41.97659,
+2.27484,
+false
+],
+"vi-sant-esteve-de-llanars": [
+42.32045,
+2.34431,
+false
+],
+"vi-sant-esteve-de-tavernoles": [
+41.95206,
+2.32671,
+false
+],
+"vi-sant-esteve-de-vinyoles-doris": [
+42.03782,
+2.23164,
+false
+],
+"vi-sant-feliu-de-codines": [
+41.68808,
+2.16179,
+false
+],
+"vi-sant-feliu-de-monistrol-de-calders": [
+41.75978,
+2.01409,
+false
+],
+"vi-sant-feliu-de-torello": [
+42.04692,
+2.2631,
+false
+],
+"vi-sant-feliu-sasserra": [
+41.94464,
+2.02621,
+false
+],
+"vi-sant-fruitos-de-bages": [
+41.76502,
+1.86324,
+false
+],
+"vi-sant-fruitos-de-balenya-hostalets": [
+41.81598,
+2.236,
+false
+],
+"vi-sant-fruitos-de-castelltercol": [
+41.75149,
+2.12115,
+false
+],
+"vi-sant-genis-de-taradell": [
+41.87616,
+2.28541,
+false
+],
+"vi-sant-genis-doris": [
+42.04072,
+2.23065,
+false
+],
+"vi-sant-hilari-de-sacalm": [
+41.87863,
+2.50806,
+false
+],
+"vi-sant-hilari-de-vilanova-del-cami": [
+41.57088,
+1.64336,
+false
+],
+"vi-sant-hipolit-de-voltrega": [
+42.01579,
+2.23743,
+false
+],
+"vi-sant-iscle-i-santa-victoria-de-rajadell": [
+41.72892,
+1.70631,
+false
+],
+"vi-sant-jaume-de-calaf": [
+41.73333,
+1.51115,
+false
+],
+"vi-sant-jaume-dolzinelles": [
+41.77401,
+1.89714,
+true
+],
+"vi-sant-joan-davinyo": [
+41.86274,
+1.97138,
+false
+],
+"vi-sant-joan-de-vilatorrada": [
+41.74413,
+1.80528,
+false
+],
+"vi-sant-joan-i-pau-de-les-abadesses": [
+42.23374,
+2.28548,
+true
+],
+"vi-sant-josep-de-manresa": [
+41.73468,
+1.8241,
+false
+],
+"vi-sant-josep-obrer-de-ripoll": [
+42.19305,
+2.194,
+false
+],
+"vi-sant-julia-de-vallfogona-de-ripolles": [
+42.19749,
+2.30675,
+false
+],
+"vi-sant-julia-de-vilatorta": [
+41.92251,
+2.32443,
+false
+],
+"vi-sant-llorenc-dargencola": [
+41.57012,
+1.44011,
+false
+],
+"vi-sant-llorenc-savall": [
+41.67651,
+2.06011,
+false
+],
+"vi-sant-marti-dalbars": [
+42.04482,
+2.07069,
+false
+],
+"vi-sant-marti-de-mura": [
+41.69921,
+1.97631,
+false
+],
+"vi-sant-marti-de-sacalm": [
+42.01447,
+2.54753,
+false
+],
+"vi-sant-marti-de-sentfores": [
+41.91352,
+2.22808,
+false
+],
+"vi-sant-marti-de-sescorts": [
+42.02269,
+2.32022,
+false
+],
+"vi-sant-marti-de-sesgueioles": [
+41.70132,
+1.48627,
+false
+],
+"vi-sant-marti-de-torroella": [
+41.77367,
+1.78852,
+false
+],
+"vi-sant-marti-de-tous": [
+41.55988,
+1.52462,
+false
+],
+"vi-sant-marti-de-viladrau": [
+41.84761,
+2.38933,
+false
+],
+"vi-sant-marti-de-vilallonga-de-ter": [
+42.33145,
+2.31172,
+false
+],
+"vi-sant-marti-del-brull": [
+41.81672,
+2.30551,
+false
+],
+"vi-sant-mateu-de-bages": [
+41.7956,
+1.73469,
+false
+],
+"vi-sant-maure-de-santa-margarida-de-montbui": [
+41.57555,
+1.60638,
+false
+],
+"vi-sant-miquel-de-castellgali": [
+41.67641,
+1.83972,
+false
+],
+"vi-sant-miquel-de-castelltallat": [
+41.80118,
+1.74438,
+false
+],
+"vi-sant-miquel-de-rupit": [
+42.02416,
+2.4657,
+false
+],
+"vi-sant-miquel-de-setcases": [
+42.37566,
+2.30116,
+false
+],
+"vi-sant-miquel-de-setcases#loc": [
+42.37314,
+2.30038,
+false
+],
+"vi-sant-miquel-dels-sants-de-balenya": [
+41.84187,
+2.25148,
+false
+],
+"vi-sant-pau-de-manlleu": [
+42.00606,
+2.28463,
+false
+],
+"vi-sant-pau-de-seguries": [
+42.26353,
+2.36705,
+false
+],
+"vi-sant-pere-apostol-de-manresa": [
+41.7297,
+1.83135,
+false
+],
+"vi-sant-pere-apostol-dodena": [
+41.59875,
+1.59291,
+false
+],
+"vi-sant-pere-de-gallifa": [
+41.69509,
+2.11269,
+false
+],
+"vi-sant-pere-de-gombren": [
+42.24851,
+2.09101,
+false
+],
+"vi-sant-pere-de-jorba": [
+41.60471,
+1.54091,
+false
+],
+"vi-sant-pere-de-perafita": [
+42.05081,
+2.12129,
+false
+],
+"vi-sant-pere-de-rellinars": [
+41.64145,
+1.89478,
+false
+],
+"vi-sant-pere-de-roda-de-ter": [
+41.98033,
+2.30904,
+false
+],
+"vi-sant-pere-de-santpedor": [
+41.78427,
+1.83909,
+false
+],
+"vi-sant-pere-de-torello": [
+42.07525,
+2.29745,
+false
+],
+"vi-sant-pere-de-vacarisses": [
+41.60697,
+1.91743,
+false
+],
+"vi-sant-pere-de-viladecavalls": [
+41.78933,
+1.99187,
+false
+],
+"vi-sant-pere-dosor": [
+41.94525,
+2.55663,
+false
+],
+"vi-sant-pere-sallavinera": [
+41.73642,
+1.57446,
+false
+],
+"vi-sant-quirze-i-santa-julita-de-besora": [
+42.10082,
+2.22273,
+false
+],
+"vi-sant-quirze-i-santa-julita-de-muntanyola": [
+41.87837,
+2.17759,
+false
+],
+"vi-sant-quirze-i-santa-julita-de-safaja": [
+41.72716,
+2.153,
+true
+],
+"vi-sant-rafael-de-figaro": [
+41.72165,
+2.27383,
+false
+],
+"vi-sant-ramon-de-cabrianes": [
+41.79925,
+1.9104,
+false
+],
+"vi-sant-roc-de-cantonigros": [
+42.04111,
+2.40999,
+false
+],
+"vi-sant-sadurni-de-callus": [
+41.78316,
+1.78428,
+false
+],
+"vi-sant-sadurni-de-salelles": [
+41.7016,
+1.78595,
+false
+],
+"vi-sant-salvador-de-guardiola": [
+41.67294,
+1.76477,
+false
+],
+"vi-sant-vicenc-castelloli": [
+41.59584,
+1.70223,
+false
+],
+"vi-sant-vicenc-de-calders": [
+41.78933,
+1.99187,
+false
+],
+"vi-sant-vicenc-de-castellbell": [
+41.64182,
+1.86182,
+false
+],
+"vi-sant-vicenc-de-castellet": [
+41.66886,
+1.86232,
+false
+],
+"vi-sant-vicenc-de-conill": [
+41.72545,
+1.46071,
+true
+],
+"vi-sant-vicenc-de-fals": [
+41.74212,
+1.714,
+false
+],
+"vi-sant-vicenc-de-malla": [
+41.88719,
+2.23471,
+false
+],
+"vi-sant-vicenc-de-prats-de-llucanes": [
+42.0107,
+2.03106,
+false
+],
+"vi-sant-vicenc-de-riells-del-fai": [
+41.69886,
+2.19851,
+false
+],
+"vi-sant-vicenc-de-torello": [
+42.06444,
+2.27134,
+false
+],
+"vi-sant-vicenc-despinelves": [
+41.86874,
+2.4175,
+false
+],
+"vi-santa-cecilia-de-mollo": [
+42.34873,
+2.40512,
+false
+],
+"vi-santa-cecilia-de-voltrega": [
+41.9929,
+2.22223,
+false
+],
+"vi-santa-coloma-de-centelles": [
+41.7981,
+2.21966,
+false
+],
+"vi-santa-eugenia-de-berga": [
+41.90376,
+2.2803,
+false
+],
+"vi-santa-eugenia-del-congost": [
+41.73454,
+2.26761,
+false
+],
+"vi-santa-eulalia-de-riuprimer": [
+41.9099,
+2.19052,
+false
+],
+"vi-santa-magdalena-de-lespelt": [
+41.59896,
+1.59258,
+true
+],
+"vi-santa-magdalena-del-pont-de-vilomara": [
+41.6999,
+1.87061,
+false
+],
+"vi-santa-margarida-de-montbui": [
+41.55537,
+1.60507,
+false
+],
+"vi-santa-maria-daiguafreda": [
+41.76925,
+2.25172,
+true
+],
+"vi-santa-maria-dalpens": [
+42.11953,
+2.10167,
+true
+],
+"vi-santa-maria-dartes": [
+41.79816,
+1.95352,
+false
+],
+"vi-santa-maria-de-besora": [
+42.1268,
+2.25723,
+false
+],
+"vi-santa-maria-de-borreda": [
+42.13542,
+1.99414,
+false
+],
+"vi-santa-maria-de-camprodon": [
+42.31379,
+2.36884,
+false
+],
+"vi-santa-maria-de-collsuspina": [
+41.8252,
+2.17478,
+false
+],
+"vi-santa-maria-de-copons": [
+41.63673,
+1.51899,
+false
+],
+"vi-santa-maria-de-corco": [
+42.03121,
+2.3704,
+false
+],
+"vi-santa-maria-de-cornet": [
+41.89527,
+1.93742,
+false
+],
+"vi-santa-maria-de-folgueroles": [
+41.93893,
+2.31941,
+false
+],
+"vi-santa-maria-de-la-gleva": [
+42.00397,
+2.24165,
+false
+],
+"vi-santa-maria-de-la-pobla-de-claramunt": [
+41.55461,
+1.67487,
+false
+],
+"vi-santa-maria-de-la-seu-de-manresa": [
+41.72889,
+1.82868,
+true
+],
+"vi-santa-maria-de-la-torre-dorista": [
+41.95691,
+2.05282,
+false
+],
+"vi-santa-maria-de-lestany": [
+41.86892,
+2.11216,
+false
+],
+"vi-santa-maria-de-manlleu": [
+42.00135,
+2.28436,
+false
+],
+"vi-santa-maria-de-matamala": [
+42.15832,
+2.08917,
+false
+],
+"vi-santa-maria-de-moia": [
+41.81181,
+2.09815,
+false
+],
+"vi-santa-maria-de-montesquiu": [
+42.10873,
+2.20861,
+true
+],
+"vi-santa-maria-de-montmaneu": [
+41.64347,
+1.3626,
+false
+],
+"vi-santa-maria-de-montmaneu#loc": [
+41.62566,
+1.41419,
+false
+],
+"vi-santa-maria-de-montserrat-de-manresa": [
+41.72889,
+1.82868,
+true
+],
+"vi-santa-maria-de-navarcles": [
+41.75286,
+1.9043,
+false
+],
+"vi-santa-maria-de-ripoll": [
+42.17182,
+2.19541,
+false
+],
+"vi-santa-maria-de-rocafort": [
+41.71705,
+1.93645,
+false
+],
+"vi-santa-maria-de-rubio": [
+41.64415,
+1.56982,
+false
+],
+"vi-santa-maria-de-sallent": [
+41.82323,
+1.89649,
+false
+],
+"vi-santa-maria-de-seva": [
+41.83867,
+2.27893,
+false
+],
+"vi-santa-maria-de-talamanca": [
+41.73797,
+1.97731,
+false
+],
+"vi-santa-maria-de-valldaura-de-manresa": [
+41.72419,
+1.82219,
+false
+],
+"vi-santa-maria-de-viladordis": [
+41.72445,
+1.86346,
+false
+],
+"vi-santa-maria-dels-prats-de-rei": [
+41.70502,
+1.54204,
+false
+],
+"vi-santa-maria-dhorta-davinyo": [
+41.82551,
+1.96839,
+false
+],
+"vi-santa-maria-digualada": [
+41.58656,
+1.60968,
+false
+],
+"vi-santa-maria-dolo": [
+41.87187,
+2.0345,
+false
+],
+"vi-santa-maria-dolost": [
+41.98623,
+2.09609,
+false
+],
+"vi-santuari-de-la-mare-de-deu-de-la-pietat-igualada": [
+41.5806,
+1.60993,
+true
+],
+"vi-santuari-de-la-mare-de-deu-de-lajuda-balenya": [
+41.82141,
+2.223,
 true
 ],
 "za-zamora-cristo-rey": [
