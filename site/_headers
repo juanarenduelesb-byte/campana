@@ -27,3 +27,9 @@
 
 /sw.js
   Cache-Control: no-cache
+
+/data/app/*
+  Access-Control-Allow-Origin: *
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=0, must-revalidate

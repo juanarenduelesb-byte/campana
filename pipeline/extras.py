@@ -47,3 +47,4 @@ if __name__ == '__main__':
     idx['osm']['n'] = sum(c['n'] for c in idx['osm']['capas']); idx['osm']['ok'] = sum(c['ok'] for c in idx['osm']['capas'])
     open(os.path.join(DATA, 'indice.json'), 'w', encoding='utf8').write(json.dumps(idx, ensure_ascii=False))
     open(os.path.join(DATA, 'indice.js'), 'w', encoding='utf8').write('window.CAMPANA_IDX=' + json.dumps(idx, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    import app_feed; app_feed.genera()  # la app lee data/app/v1: se rehace siempre

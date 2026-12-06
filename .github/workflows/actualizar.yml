@@ -67,6 +67,9 @@ jobs:
         timeout-minutes: 60
         run: python3 pipeline/osm.py
 
+      - name: Feed de la app
+        run: python3 pipeline/app_feed.py
+
       - name: Validar
         run: python3 pipeline/check.py
 

@@ -33,3 +33,4 @@ if __name__ == '__main__':
         if aplica(L):
             open(p, 'w', encoding='utf8').write(m.group(1) + json.dumps(L, ensure_ascii=False, separators=(',', ':')) + ';\n')
             print('aplicado en', f)
+    import app_feed; app_feed.genera()  # la app lee data/app/v1: se rehace siempre

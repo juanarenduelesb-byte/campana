@@ -27,3 +27,5 @@ for d in idx['dioc']:
     if d['estado'] != 'ok': aviso.append(d['nombre'] + ' (datos antiguos)')
 print(f"{len(idx['dioc'])} diócesis, {total} iglesias. Avisos: {aviso or 'ninguno'}")
 if err: print('ERROR:', '; '.join(err)); sys.exit(1)
+import app_feed
+if not app_feed.al_dia(): print('ERROR: el feed de la app (data/app/v1) no está al día: ejecuta pipeline/app_feed.py'); sys.exit(1)

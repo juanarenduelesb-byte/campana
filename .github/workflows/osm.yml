@@ -22,6 +22,8 @@ jobs:
           python-version: '3.12'
       - name: Descargar y generar
         run: python3 pipeline/osm.py
+      - name: Feed de la app
+        run: python3 pipeline/app_feed.py
       - name: Validar
         run: python3 pipeline/check.py
       - name: Publicar
@@ -40,6 +42,7 @@ jobs:
           open('site/data/indice.json', 'w', encoding='utf8').write(json.dumps(i, ensure_ascii=False))
           open('site/data/indice.js', 'w', encoding='utf8').write('window.CAMPANA_IDX=' + json.dumps(i, ensure_ascii=False, separators=(',', ':')) + ';\n')
           PY
+            python3 pipeline/app_feed.py
             git add -A site/data
             if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
             git commit -q -m "Iglesias de OpenStreetMap $(TZ=Europe/Madrid date '+%Y-%m-%d %H:%M')"
