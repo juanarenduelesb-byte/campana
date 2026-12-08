@@ -93,6 +93,11 @@ jobs:
             echo "La rama ha cambiado; se rehace la publicación (intento $intento)"
             sleep $((intento * 5))
             git fetch -q origin main
+            # Si mientras tanto ha cambiado el código o las fuentes (pipeline/), estos datos salen de una versión
+            # vieja: publicarlos borraría lo nuevo (diócesis añadidas, feed de la app...). Se deja para la próxima vez.
+            if ! git diff --quiet "$GITHUB_SHA" origin/main -- pipeline .github; then
+              echo "El código ha cambiado durante la actualización: no se publican estos datos"; exit 0
+            fi
             git reset -q --hard origin/main
             publicar
           done

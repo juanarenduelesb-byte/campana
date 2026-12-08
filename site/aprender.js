@@ -341,7 +341,7 @@ function home() {
   <section class="ap-hero">
    <div class="ap-hl">
     <p class="eyebrow">Aprender</p>
-    <h1>La fe, contada paso a paso.</h1>
+    <h1>La fe, contada paso a paso</h1>
     <p class="lead">Veinte historias de la Biblia, los Mandamientos, los Sacramentos, la Misa, el año de la Iglesia y mucho más, explicados de forma sencilla. Para niños, para catequesis y para cualquiera que quiera aprender.</p>
     ${sig ? `<a class="btn pri ap-go" href="#aprender/historia/${sig.id}">${IC.libro}${hechas ? 'Continúa' : 'Empieza'}: ${esc(sig.t)}</a>` : '<a class="btn pri ap-go" href="#aprender/misa">Repasa la Misa</a>'}
    </div>

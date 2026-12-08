@@ -270,7 +270,7 @@ const RT = (function () {
       if ((d.salud || d.dieta) && !d.saludOk) throw new Error('Marca el consentimiento de salud o deja vacíos esos campos.');
       d.propio = quien === 'yo'; d.inv = r.inv || invDe(r.id);
       const x = await api('POST', `retiros/${r.id}/inscribir`, d);
-      T(x.espera ? `<b>Estás en la lista de espera</b> (puesto ${x.posicion}). Si se libera una plaza, te avisamos por mensaje.` : `<b>¡Inscrito!</b> Quedan ${x.libres} plazas. Añádelo a tu calendario.`, 7000);
+      T(x.espera ? `<b>Estás en la lista de espera</b> (puesto ${x.posicion}). Si se libera una plaza, te avisamos por mensaje.` : `<b>Inscrito.</b> Quedan ${x.libres} plazas. Añádelo a tu calendario.`, 7000);
       vRetiro(r.id);
     });
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -640,7 +640,7 @@ const RT = (function () {
   // ---------- panel privado ----------
   // ---------- cartas ----------
   const enlaceCarta = t => location.origin + '/#retiros/carta/' + t;
-  const textoWa = (para, titulo, url) => `Hola. ${para} va al retiro «${titulo}» y estamos reuniendo cartas por sorpresa para que las lea allí. Escríbele la tuya en este enlace y pásaselo a quien quieras (¡sin que se entere!): ${url}`;
+  const textoWa = (para, titulo, url) => `Hola. ${para} va al retiro «${titulo}» y estamos reuniendo cartas por sorpresa para que las lea allí. Escríbele la tuya en este enlace y pásaselo a quien quieras (sin que se entere): ${url}`;
   const copiar = async (t, ok) => { try { await navigator.clipboard.writeText(t); T(ok || 'Enlace copiado.'); } catch { prompt('Copia el enlace:', t); } };
   const leeArchivo = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(new Error('No he podido leer el archivo.')); r.readAsDataURL(f); });
   const fC = s => { const d = new Date(s); return `${d.getDate()} ${MESC[d.getMonth()]} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
@@ -655,7 +655,7 @@ const RT = (function () {
       <p class="rt-pub">${I.cal}${e(d.retiro.titulo)} · ${e(rango(d.retiro.inicio, d.retiro.fin))}${d.retiro.ciudad ? ' · ' + e(d.retiro.ciudad) : ''}</p>
       ${d.cerrado ? vacio(e(d.cerrado)) : `
       <p class="rt-lead">${e(pn)} va a vivir este retiro y allí, por sorpresa, recibirá las cartas de quienes le quieren. Escríbele la tuya: la leerá durante el retiro.</p>
-      <p class="rt-alert">🤫 <b>Es una sorpresa.</b> No se lo cuentes a ${e(pn)}.</p>
+      <p class="rt-alert"><b>Es una sorpresa.</b> No se lo cuentes a ${e(pn)}.</p>
       <section class="rt-box glass" id="rt-cw"><form id="rt-cf" class="eform">
         ${campo('nombre', 'Tu nombre y apellidos', { req: 1, max: 80, ac: 'name', help: 'Así sabrá de quién es la carta.' })}
         ${campo('texto', 'Tu carta', { area: 1, rows: 12, max: 20000, ph: `Querido/a ${pn}…` })}
@@ -753,7 +753,7 @@ const RT = (function () {
           ${chk('ok', 'Consiento que el organizador, su equipo y la cocina de la casa conozcan mi dieta o alergias para este retiro. Se borran 30 días después.', { cls: 'small' })}
           <p class="eerr" hidden></p><button class="btn guard" type="submit">Unirme al equipo</button></form></section>`}</div>`;
     const f = document.getElementById('rt-eqf');
-    if (f) form(f, async v => { if (v.dieta && !v.ok) throw new Error('Marca el consentimiento o deja vacía la dieta.'); await api('POST', 'equipo/unirse/' + encodeURIComponent(token), v); T('<b>¡Ya eres del equipo!</b>'); go('retiros/dia/' + r.id); });
+    if (f) form(f, async v => { if (v.dieta && !v.ok) throw new Error('Marca el consentimiento o deja vacía la dieta.'); await api('POST', 'equipo/unirse/' + encodeURIComponent(token), v); T('<b>Ya eres del equipo.</b>'); go('retiros/dia/' + r.id); });
   }
 
   // ---------- día del retiro ----------
@@ -843,7 +843,7 @@ const RT = (function () {
         ${r.espacio ? `<fieldset><legend>La casa: ${e(r.espacio.nombre)}</legend>${estrellas(0, 'espNota')}${campo('espTexto', 'Tu opinión sobre la casa', { area: 1, rows: 3, max: 1000, opt: 1, ph: 'Habitaciones, comida, capilla, limpieza…' })}
           ${chk('espPublica', 'Publicar mi opinión sobre la casa en su página (sin mi nombre), para ayudar a otros organizadores.', { cls: 'small' })}</fieldset>` : ''}
         <p class="eerr" hidden></p><button class="btn guard" type="submit">Enviar valoración</button></form></section></div>`;
-    form(document.getElementById('rt-valf'), async v => { if (!v.nota) throw new Error('Elige de 1 a 5 estrellas.'); await api('POST', `retiros/${id}/valorar`, v); T('<b>¡Gracias!</b> Tu valoración ayuda a mejorar los próximos retiros.'); go('retiros/panel'); });
+    form(document.getElementById('rt-valf'), async v => { if (!v.nota) throw new Error('Elige de 1 a 5 estrellas.'); await api('POST', `retiros/${id}/valorar`, v); T('<b>Gracias.</b> Tu valoración ayuda a mejorar los próximos retiros.'); go('retiros/panel'); });
   }
   async function vGrupo(id) {
     const g = RID;
@@ -860,7 +860,7 @@ const RT = (function () {
     let M = d.mensajes, ult = M.length ? M[M.length - 1].id : 0;
     const msg = m => `<div class="rt-msg${m.autor === d.yo ? ' yo' : ''}" data-mid="${m.id}">${m.autor !== d.yo ? `<b>${e(m.nombre)}</b>` : ''}<p>${nl(m.texto)}</p><small>${e(fC(m.creado))}${m.autor === d.yo || d.gestor ? ` · <button type="button" class="lnk" data-borra="${m.id}">Borrar</button>` : ''}${m.autor !== d.yo ? ` · <button type="button" class="lnk" data-denuncia="${m.id}">Denunciar</button>` : ''}</small></div>`;
     el().innerHTML = cab + `<p class="rt-pub">${I.gente}${d.miembros.length} ${d.miembros.length === 1 ? 'miembro' : 'miembros'}: ${e(d.miembros.map(m => pnom(m.nombre)).join(', '))}</p>
-      <section class="rt-box glass rt-grupo"><div class="rt-hilo" id="rt-hilo">${M.map(msg).join('') || '<p class="rt-small" id="rt-vacio">Todavía no hay mensajes. ¡Rompe el hielo!</p>'}</div>
+      <section class="rt-box glass rt-grupo"><div class="rt-hilo" id="rt-hilo">${M.map(msg).join('') || '<p class="rt-small" id="rt-vacio">Todavía no hay mensajes. Escribe el primero.</p>'}</div>
       <form id="rt-gf" class="rt-escribe"><textarea name="texto" rows="2" maxlength="2000" required placeholder="Escribe al grupo…"></textarea><button class="btn guard" type="submit">Enviar</button></form></section>
       <button type="button" class="lnk" id="rt-salir">Salir del grupo</button>`;
     const hilo = document.getElementById('rt-hilo'); hilo.scrollTop = hilo.scrollHeight;
@@ -1012,7 +1012,7 @@ const RT = (function () {
           <p class="eerr" hidden></p><button class="btn guard wide" type="submit">Crear cuenta</button></form>`}</div>`;
       el().querySelectorAll('[data-m]').forEach(b => b.onclick = () => { modo = b.dataset.m; pinta(); });
       el().querySelectorAll('[data-rol]').forEach(b => b.onclick = () => { rol = b.dataset.rol; pinta(); });
-      const fin = async () => { await yo(true); T(`<b>¡Hola, ${e(pnom(ME.nombre))}!</b>`); go(sig.startsWith('retiros') ? sig : 'retiros'); };
+      const fin = async () => { await yo(true); T(`<b>Hola, ${e(pnom(ME.nombre))}</b>`); go(sig.startsWith('retiros') ? sig : 'retiros'); };
       const fl = document.getElementById('rt-log'); if (fl) form(fl, async d => { await api('POST', 'auth/login', d); await fin(); });
       const fa = document.getElementById('rt-alta'); if (fa) form(fa, async d => { d.rol = rol; await api('POST', 'auth/registro', d); await fin(); });
     };

@@ -117,7 +117,7 @@ h1 em{font-style:italic;color:var(--wine)}
 .gmsg{grid-column:1/-1;padding:4px 14px 6px;color:var(--muted);font-size:15px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
 .qlab{align-self:center;font-size:13px;font-weight:600;color:var(--mute,#6E5A60);margin-right:2px}
-.qchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;border-radius:12px;padding:8px 15px;font-size:15px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .35s var(--ease)}
+.qchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;border-radius:12px;padding:8px 15px;font-size:15px;font-weight:500;color:var(--muted);cursor:pointer;transition:color .35s var(--ease),background-color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
 .qchip:hover{color:var(--ink);border-color:var(--line2)}
 .qchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .qchip .dot{width:6px;height:6px}
@@ -254,7 +254,7 @@ h1 em{font-style:italic;color:var(--wine)}
 /* ---------- semana, favoritas, fuentes ---------- */
 .title{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:44px 0 8px;text-wrap:balance}
 .days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:16px 0 4px;scrollbar-width:none}
-.dchip{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:var(--raise);border-radius:18px;padding:12px 16px;min-width:118px;cursor:pointer;text-align:left;transition:all .4s var(--ease)}
+.dchip{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:var(--raise);border-radius:18px;padding:12px 16px;min-width:118px;cursor:pointer;text-align:left;transition:color .4s var(--ease),background-color .4s var(--ease),border-color .4s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease)}
 .dchip span{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .dchip b{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.05}
 .dchip i{font-style:normal;font-size:13px;color:var(--muted)}
@@ -1456,7 +1456,7 @@ body:not([data-grp=inicio]) .entre{display:none}
   <div class="lx-in lx-hgrid">
     <div class="lx-hl">
       <div class="lx-season" id="lx-season" hidden></div>
-      <p class="lx-kick">Horarios de misa en toda España</p>
+      <p class="lx-kick">Horarios de misa en España</p>
       <h1>¿Dónde hay misa hoy?</h1>
       <p class="lx-lead">La misa más cercana y la que empieza antes, estés donde estés. Gratis, sin registro y con letra clara.</p>
       <div class="lx-btns">
@@ -1483,7 +1483,7 @@ body:not([data-grp=inicio]) .entre{display:none}
 <div id="ev-home" hidden><i class="evh-c"></i><a class="evh-t" href="#evangelio"><small>Evangelio de hoy · <span data-ev="ref"></span></small><b data-ev="tit"></b><span data-ev="cel"></span></a><button type="button" class="evh-play" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Escuchar</button><a class="evh-go" href="#evangelio">Leer</a></div>
 
 <section class="lx-in lx-how">
-  <h2>Así de fácil.</h2>
+  <h2>Encontrar misa, en tres pasos</h2>
   <p class="lx-sub">No hace falta registrarse ni instalar nada. Funciona en cualquier móvil.</p>
   <ol class="lx-steps">
     <li><b>Pulsa «Buscar misa cerca de mí»</b><span>Deja que use tu ubicación o escribe tu pueblo, tu barrio o tu código postal.</span></li>
@@ -1493,7 +1493,7 @@ body:not([data-grp=inicio]) .entre{display:none}
 </section>
 
 <section class="lx-in lx-feats">
-  <h2>Todo lo que puedes hacer.</h2>
+  <h2>Qué puedes hacer en Hoy hay misa</h2>
   <article class="lx-f">
     <div class="lx-ft"><p class="lx-k">Horarios de misa</p><h3>Cerca de mí</h3><p>Las misas que empiezan a tu alrededor, ordenadas por la que te da tiempo a llegar.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>La más cercana y la primera en empezar, siempre arriba</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Distancia y tiempo andando o en coche</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cambia el radio: de 5 a 100 km</span></li></ul></div>
     <div class="lx-ph"><img loading="lazy" decoding="async" width="390" height="760" src="img/s_cerca.webp?v=3" alt="Pantalla Cerca de mí"></div>
@@ -1535,7 +1535,7 @@ body:not([data-grp=inicio]) .entre{display:none}
 </section>
 
 <section class="lx-in lx-end">
-  <div><h2>Tenla a mano como una app.</h2><p>Añádela a la pantalla de inicio de tu móvil desde el menú del navegador.</p></div>
+  <div><h2>Tenla a mano como una app</h2><p>Añádela a la pantalla de inicio de tu móvil desde el menú del navegador.</p></div>
   <a class="lx-b lx-b1" href="#cerca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Buscar misa ahora</a>
 </section>
 
@@ -1607,7 +1607,7 @@ body:not([data-grp=inicio]) .entre{display:none}
   <section class="lx-in entre">
     <div class="entre-in">
       <p class="lx-k">Entre todos</p>
-      <h2>¿Un horario está mal? Cámbialo tú.</h2>
+      <h2>¿Un horario está mal? Cámbialo tú</h2>
       <p class="entre-sub">Hoy hay misa la mejoramos entre todos. Cualquiera puede corregir un horario o añadir una misa de alabanza, y el cambio se ve al momento.</p>
       <div class="entre-g">
         <div class="entre-c"><h3>Editar el horario de una iglesia</h3><ol><li>Entra en <b>Horarios</b> y toca la iglesia, en la lista o en el mapa.</li><li>Pulsa <b>«Editar horario»</b> y escribe las horas de cada día.</li><li>Pon tu nombre y de dónde sacas el dato, y pulsa <b>Publicar</b>.</li></ol><a class="lx-more" href="#cerca">Ir a Horarios</a></div>
@@ -1620,7 +1620,7 @@ body:not([data-grp=inicio]) .entre{display:none}
   <section class="mision" aria-labelledby="misionT">
     <div class="mision-in">
       <p class="mision-k">Por qué existe esta web</p>
-      <h2 id="misionT">Para que ir a misa y conocer a Dios sea fácil para todos.</h2>
+      <h2 id="misionT">Para que ir a misa y conocer a Dios sea fácil para todos</h2>
       <p>Hoy hay misa nace para ayudar: que encontrar una misa, leer el Evangelio, rezar o aprender la fe esté al alcance de cualquiera, estés donde estés. Ojalá sirva para que más gente vaya a misa y conozca un poco más a Dios.</p>
       <p>¿Se te ocurre algo que mejoraría la web, o necesitas una herramienta para tu parroquia, tu comunidad o para ti? Escríbeme. Estoy abierto a añadirlo aquí o a hacerlo a medida para quien lo necesite: iglesias, sacerdotes, comunidades o particulares.</p>
       <div class="mision-cta">
@@ -1638,7 +1638,7 @@ body:not([data-grp=inicio]) .entre{display:none}
         <label class="mision-chk"><input type="checkbox" id="cacc"><span>Acepto que se guarde mi comentario y, si lo dejo, mi email para responderme (ver <a href="legal.html#privacidad">privacidad</a>).</span></label>
         <p class="eerr" id="cerr" role="alert" hidden></p>
         <button type="submit" class="mision-send" id="csend">Enviar comentario</button>
-        <p class="mision-ok" id="cok" role="status" hidden><b>¡Gracias!</b> Lo he recibido. Si me has dejado tu email, te responderé.</p>
+        <p class="mision-ok" id="cok" role="status" hidden><b>Gracias.</b> Lo he recibido. Si me has dejado tu email, te responderé.</p>
       </form>
     </div>
   </section>

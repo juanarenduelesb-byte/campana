@@ -381,7 +381,7 @@ function renderEdit(c){
       const r=await fetch(API+'/api/cambios',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}), d=await r.json().catch(()=>({}));
       if(!r.ok||!d.ok)throw new Error(d.error||'No se ha podido guardar. Inténtalo de nuevo.');
       if(d.cambio){USR=USR||{};USR[c.id]=d.cambio;if(c._orig){Object.assign(c,c._orig);delete c._orig;delete c.usr}applyUsr(c)}
-      EDIT=null; render(); toast('<b>¡Gracias!</b> El horario ya está publicado.');
+      EDIT=null; render(); toast('<b>Gracias.</b> El horario ya está publicado.');
     }catch(x){btn.disabled=false;btn.textContent='Publicar horario';bad(x.message)}
   };
 }
@@ -629,7 +629,7 @@ function alForm(body){
       const r=await fetch(API+'/api/alabanza',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}), d=await r.json().catch(()=>({}));
       if(!r.ok||!d.ok)throw new Error(d.error||'No se ha podido guardar. Inténtalo de nuevo.');
       if(b.sustituye)AL=AL.filter(x=>x.id!==b.sustituye); if(d.item)AL.push(d.item);
-      ALF=null; renderAl(); toast(baja?'<b>Gracias.</b> Ya no aparece en la lista.':'<b>¡Gracias!</b> Ya está publicado.');
+      ALF=null; renderAl(); toast(baja?'<b>Gracias.</b> Ya no aparece en la lista.':'<b>Gracias.</b> Ya está publicado.');
     }catch(x){btn.disabled=false;btn.textContent=baja?'Quitar de la lista':'Publicar';bad(x.message)}
   };
 }
