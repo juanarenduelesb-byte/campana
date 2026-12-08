@@ -17,9 +17,9 @@ for d in idx['dioc']:
     total += len(I)
     if len(I) != d['n']: err.append(f"{d['nombre']}: el índice dice {d['n']} y hay {len(I)}")
     if len(I) < 10: err.append(f"{d['nombre']}: solo {len(I)} iglesias")
-    # cuenta también las fichas que solo tienen misas mensuales o quincenales en observaciones (pueblos pequeños):
-    # son información real; lo que esta regla busca es un lector roto, que deja fichas sin nada
-    util = sum(1 for x in I if x['interpretado'] or re.search(r'\d{1,2}:\d{2}', x.get('obs') or ''))
+    # cuenta también las fichas sin misa semanal pero con lo que publica la diócesis (misa mensual, «solo fiestas»):
+    # es información real; lo que esta regla busca es un lector roto, que deja fichas vacías
+    util = sum(1 for x in I if x['interpretado'] or (x.get('obs') or '').strip())
     if util < 0.6 * len(I): err.append(f"{d['nombre']}: demasiados horarios sin interpretar")
     b = d['bbox']
     if any(not (27 < x['lat'] < 44.5 and -19 < x['lon'] < 5) for x in I): err.append(f"{d['nombre']}: coordenadas fuera de España")
