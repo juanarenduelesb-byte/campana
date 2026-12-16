@@ -2882,5 +2882,748 @@
   "manual": "2026-12-06",
   "url": "https://diocesisdehuelva.es/wp-content/uploads/2026/11/Horarios-Misa-Huelva-Capital-1.pdf",
   "fuente": "Diócesis de Huelva"
+ },
+ "ow15218699": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Parroquia de Nuestra Señora del Pilar y San Lorenzo Mártir",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ]
+    ],
+    "visp": [
+     "19:00"
+    ],
+    "fest": [
+     "12:00",
+     "19:00"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ]
+    ],
+    "visp": [
+     "19:00"
+    ],
+    "fest": [
+     "12:00"
+    ]
+   }
+  },
+  "obs": "En julio solo hay misa los sábados a las 19:00 y los domingos a las 12:00. Los lunes de verano no hay misa.",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://www.xn--parroquianuestraseoradelpilar-n1c.es/",
+  "fuente": "Web de la parroquia",
+  "verano": [
+   6,
+   15,
+   9,
+   15
+  ]
+ },
+ "ow279478350": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Parroquia de San Esteban Protomártir",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "19:30"
+     ],
+     [
+      "19:30"
+     ],
+     [
+      "19:30"
+     ],
+     [
+      "19:00"
+     ],
+     [
+      "19:30"
+     ]
+    ],
+    "visp": [
+     "19:30"
+    ],
+    "fest": [
+     "13:00",
+     "21:15"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [
+      "19:30"
+     ],
+     [
+      "19:30"
+     ],
+     [
+      "19:30"
+     ],
+     [
+      "19:00"
+     ],
+     [
+      "19:30"
+     ]
+    ],
+    "visp": [
+     "19:30"
+    ],
+    "fest": [
+     "13:00",
+     "21:15"
+    ]
+   }
+  },
+  "obs": "",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://sanestebanprotomartir.es/horario-misas/",
+  "fuente": "Web de la parroquia"
+ },
+ "ow239784943": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Parroquia de Santa Catalina y San Agustín",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "10:00",
+      "19:30"
+     ],
+     [
+      "10:00",
+      "19:30"
+     ],
+     [
+      "10:00",
+      "19:30"
+     ],
+     [
+      "10:00",
+      "19:30"
+     ],
+     [
+      "10:00",
+      "19:30"
+     ]
+    ],
+    "visp": [
+     "10:00",
+     "19:30"
+    ],
+    "fest": [
+     "11:00",
+     "12:00",
+     "19:30"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [
+      "10:00",
+      "19:30"
+     ],
+     [
+      "10:00",
+      "19:30"
+     ],
+     [
+      "10:00",
+      "19:30"
+     ],
+     [
+      "10:00",
+      "19:30"
+     ],
+     [
+      "10:00",
+      "19:30"
+     ]
+    ],
+    "visp": [
+     "10:00",
+     "19:30"
+    ],
+    "fest": [
+     "11:00",
+     "12:00",
+     "19:30"
+    ]
+   }
+  },
+  "obs": "Los jueves a las 18:45, exposición del Santísimo.",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://sanagustinvalencia.com/horario-parroquia-san-agustin/",
+  "fuente": "Web de la parroquia"
+ },
+ "ow514601809": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Parroquia de San Nicolás de Bari y San Pedro Mártir",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "17:00",
+      "18:00",
+      "19:00"
+     ],
+     [
+      "10:00"
+     ],
+     [
+      "10:00"
+     ],
+     [
+      "10:00"
+     ],
+     [
+      "10:00"
+     ]
+    ],
+    "visp": [
+     "19:30"
+    ],
+    "fest": [
+     "10:00",
+     "12:00"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "17:00",
+      "18:00",
+      "19:00"
+     ],
+     [
+      "10:00"
+     ],
+     [
+      "10:00"
+     ],
+     [
+      "10:00"
+     ],
+     [
+      "10:00"
+     ]
+    ],
+    "visp": [
+     "19:30"
+    ],
+    "fest": [
+     "10:00",
+     "12:00"
+    ]
+   }
+  },
+  "obs": "Los lunes (lunes de San Nicolás) hay misa cada hora. La parroquia publica cada día su horario en su web, con cambios en fiestas.",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://www.sannicolasvalencia.com/parroquia/horarios-de-culto/",
+  "fuente": "Web de la parroquia"
+ },
+ "ow183237709": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Real Parroquia de los Santos Juanes",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "08:00",
+      "12:00"
+     ]
+    ],
+    "visp": [
+     "10:00",
+     "18:30",
+     "19:30"
+    ],
+    "fest": [
+     "10:00",
+     "12:00"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "08:00",
+      "12:00"
+     ],
+     [
+      "08:00",
+      "12:00"
+     ]
+    ],
+    "visp": [
+     "10:00",
+     "18:30",
+     "19:30"
+    ],
+    "fest": [
+     "10:00",
+     "12:00"
+    ]
+   }
+  },
+  "obs": "La misa del sábado a las 19:30 es en italiano. Las misas se celebran en la capilla de la Comunión.",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://santosjuanesvalencia.com/parroquia/servicios-parroquiales/",
+  "fuente": "Web de la parroquia"
+ },
+ "ow686866322": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Parroquia de Nuestra Señora del Socorro",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "08:15",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "08:15",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "08:15",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "08:15",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "08:15",
+      "10:00",
+      "19:30"
+     ]
+    ],
+    "visp": [
+     "10:00",
+     "18:30",
+     "19:30"
+    ],
+    "fest": [
+     "09:00",
+     "11:00",
+     "12:30",
+     "19:30"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [
+      "08:15",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "08:15",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "08:15",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "08:15",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "08:15",
+      "10:00",
+      "19:30"
+     ]
+    ],
+    "visp": [
+     "10:00",
+     "18:30",
+     "19:30"
+    ],
+    "fest": [
+     "09:00",
+     "11:00",
+     "12:30",
+     "19:30"
+    ]
+   }
+  },
+  "obs": "Horario de invierno, desde el 14 de septiembre de 2026.",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://www.parroquiadelsocorro.org/lugar-horarios/",
+  "fuente": "Web de la parroquia"
+ },
+ "ow135630267": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Catedral de Valencia",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "08:00",
+      "08:45",
+      "09:30",
+      "19:00",
+      "20:00"
+     ],
+     [
+      "08:00",
+      "08:45",
+      "09:30",
+      "19:00",
+      "20:00"
+     ],
+     [
+      "08:00",
+      "08:45",
+      "09:30",
+      "19:00",
+      "20:00"
+     ],
+     [
+      "08:00",
+      "08:45",
+      "09:30",
+      "19:00",
+      "20:00"
+     ],
+     [
+      "08:00",
+      "08:45",
+      "09:30",
+      "19:00",
+      "20:00"
+     ]
+    ],
+    "visp": [
+     "08:00",
+     "08:45",
+     "09:30",
+     "18:00",
+     "19:00",
+     "20:00"
+    ],
+    "fest": [
+     "08:00",
+     "08:45",
+     "09:30",
+     "11:00",
+     "12:00",
+     "13:00",
+     "18:00",
+     "19:00",
+     "20:00"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [
+      "08:00",
+      "08:45",
+      "09:30",
+      "20:00"
+     ],
+     [
+      "08:00",
+      "08:45",
+      "09:30",
+      "20:00"
+     ],
+     [
+      "08:00",
+      "08:45",
+      "09:30",
+      "20:00"
+     ],
+     [
+      "08:00",
+      "08:45",
+      "09:30",
+      "20:00"
+     ],
+     [
+      "08:00",
+      "08:45",
+      "09:30",
+      "20:00"
+     ]
+    ],
+    "visp": [
+     "08:00",
+     "08:45",
+     "09:30",
+     "19:00",
+     "20:00"
+    ],
+    "fest": [
+     "08:00",
+     "08:45",
+     "09:30",
+     "11:00",
+     "12:00",
+     "19:00",
+     "20:00"
+    ]
+   }
+  },
+  "obs": "La misa de 9:30 es cantada. En agosto el horario se reduce más: consulta la web de la Catedral.",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://catedraldevalencia.es/culto/culto-ordinario/",
+  "fuente": "Web de la parroquia",
+  "verano": [
+   7,
+   1,
+   9,
+   30
+  ]
+ },
+ "ow414889062": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Basílica de San Vicente Ferrer (Dominicos)",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "13:00",
+      "20:00"
+     ],
+     [
+      "13:00",
+      "20:00"
+     ],
+     [
+      "13:00",
+      "20:00"
+     ],
+     [
+      "13:00",
+      "20:00"
+     ],
+     [
+      "13:00",
+      "20:00"
+     ]
+    ],
+    "visp": [
+     "13:00",
+     "20:00"
+    ],
+    "fest": [
+     "11:00",
+     "12:00",
+     "13:00",
+     "20:00"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [
+      "13:00"
+     ],
+     [
+      "13:00"
+     ],
+     [
+      "13:00"
+     ],
+     [
+      "13:00"
+     ],
+     [
+      "13:00"
+     ]
+    ],
+    "visp": [
+     "13:00",
+     "20:00"
+    ],
+    "fest": [
+     "11:00",
+     "12:00",
+     "20:00"
+    ]
+   }
+  },
+  "obs": "Del 1 al 15 de julio, de lunes a sábado a las 13:00 y 20:00, y domingos a las 11:00, 12:00 y 20:00.",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://www.basilicasanvicenteferrer.es/horarios/",
+  "fuente": "Web de la parroquia",
+  "verano": [
+   7,
+   16,
+   9,
+   5
+  ]
+ },
+ "ow514313233": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Parroquia de San Antonio Abad (Salesianos)",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "08:30",
+      "20:00"
+     ],
+     [
+      "08:30",
+      "20:00"
+     ],
+     [
+      "08:30",
+      "20:00"
+     ],
+     [
+      "08:30",
+      "20:00"
+     ],
+     [
+      "08:30",
+      "20:00"
+     ]
+    ],
+    "visp": [
+     "08:30",
+     "20:00"
+    ],
+    "fest": [
+     "09:30",
+     "12:00",
+     "20:00"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [
+      "08:30",
+      "20:00"
+     ],
+     [
+      "08:30",
+      "20:00"
+     ],
+     [
+      "08:30",
+      "20:00"
+     ],
+     [
+      "08:30",
+      "20:00"
+     ],
+     [
+      "08:30",
+      "20:00"
+     ]
+    ],
+    "visp": [
+     "08:30",
+     "20:00"
+    ],
+    "fest": [
+     "09:30",
+     "12:00",
+     "20:00"
+    ]
+   }
+  },
+  "obs": "",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://www.antonianosvalencia.com/horario-y-contacto-parroquia",
+  "fuente": "Web de la parroquia"
  }
 }
