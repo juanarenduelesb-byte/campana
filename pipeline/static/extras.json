@@ -443,6 +443,104 @@
    "texto": "",
    "interpretado": true,
    "prov": 27
+  },
+  {
+   "id": "x-valencia-remedio",
+   "nombre": "Parroquia de Nuestra Señora del Remedio",
+   "localidad": "Valencia",
+   "calle": "Calle Grabador Esteve",
+   "num": "12",
+   "cp": "46004",
+   "tel": "",
+   "parroco": "",
+   "rol": "",
+   "arciprestazgo": "",
+   "diocesis": "Valencia",
+   "url": "https://www.parroquiaelremedio.es/horarios-2/",
+   "fuente": "Web de la parroquia",
+   "actualizado": "2026-12-16",
+   "lat": 39.47089,
+   "lon": -0.36782,
+   "aprox": false,
+   "verano": [
+    7,
+    1,
+    8,
+    31
+   ],
+   "idiomas": [
+    "es"
+   ],
+   "res": false,
+   "h": {
+    "inv": {
+     "lab": [
+      [
+       "12:30",
+       "20:00"
+      ],
+      [
+       "12:30",
+       "20:00"
+      ],
+      [
+       "12:30",
+       "20:00"
+      ],
+      [
+       "12:30",
+       "20:00"
+      ],
+      [
+       "12:30",
+       "20:00"
+      ]
+     ],
+     "visp": [
+      "12:30",
+      "20:00"
+     ],
+     "fest": [
+      "11:00",
+      "12:00",
+      "13:00",
+      "20:00",
+      "21:00"
+     ]
+    },
+    "ver": {
+     "lab": [
+      [
+       "20:00"
+      ],
+      [
+       "20:00"
+      ],
+      [
+       "20:00"
+      ],
+      [
+       "20:00"
+      ],
+      [
+       "20:00"
+      ]
+     ],
+     "visp": [
+      "20:00"
+     ],
+     "fest": [
+      "12:00",
+      "13:00",
+      "20:00",
+      "21:00"
+     ]
+    }
+   },
+   "obs": "En agosto no hay misa del domingo a las 12:00.",
+   "texto": "",
+   "interpretado": true,
+   "prov": 45
   }
  ]
 }

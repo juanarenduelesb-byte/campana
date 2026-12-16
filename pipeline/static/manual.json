@@ -3625,5 +3625,353 @@
   "manual": "2026-12-16",
   "url": "https://www.antonianosvalencia.com/horario-y-contacto-parroquia",
   "fuente": "Web de la parroquia"
+ },
+ "ow685524276": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Parroquia del Buen Pastor",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "09:00",
+      "12:00",
+      "19:00",
+      "20:00"
+     ],
+     [
+      "09:00",
+      "12:00",
+      "19:00",
+      "20:00"
+     ],
+     [
+      "09:00",
+      "12:00",
+      "19:00",
+      "20:00"
+     ],
+     [
+      "09:00",
+      "12:00",
+      "19:00",
+      "20:00"
+     ],
+     [
+      "09:00",
+      "12:00",
+      "19:00",
+      "20:00"
+     ]
+    ],
+    "visp": [
+     "09:00",
+     "12:00",
+     "19:00",
+     "20:00"
+    ],
+    "fest": [
+     "09:30",
+     "11:00",
+     "12:00",
+     "13:00",
+     "19:00",
+     "20:00"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [
+      "20:00"
+     ],
+     [
+      "20:00"
+     ],
+     [
+      "20:00"
+     ],
+     [
+      "20:00"
+     ],
+     [
+      "20:00"
+     ]
+    ],
+    "visp": [
+     "19:00",
+     "20:00"
+    ],
+    "fest": [
+     "11:00",
+     "12:00",
+     "20:00"
+    ]
+   }
+  },
+  "obs": "",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://parroquiabuenpastor.es/horarios/",
+  "fuente": "Web de la parroquia",
+  "verano": [
+   6,
+   29,
+   9,
+   13
+  ]
+ },
+ "ow514000994": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Iglesia de San Juan del Hospital",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "07:15",
+      "10:00",
+      "19:00"
+     ],
+     [
+      "07:15",
+      "10:00",
+      "19:00"
+     ],
+     [
+      "07:15",
+      "10:00",
+      "19:00"
+     ],
+     [
+      "07:15",
+      "10:00",
+      "19:00"
+     ],
+     [
+      "07:15",
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "visp": [
+     "10:00",
+     "12:00",
+     "19:00"
+    ],
+    "fest": [
+     "12:00",
+     "13:00",
+     "19:00",
+     "20:00"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [
+      "07:15",
+      "10:00",
+      "19:00"
+     ],
+     [
+      "07:15",
+      "10:00",
+      "19:00"
+     ],
+     [
+      "07:15",
+      "10:00",
+      "19:00"
+     ],
+     [
+      "07:15",
+      "10:00",
+      "19:00"
+     ],
+     [
+      "07:15",
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "visp": [
+     "10:00",
+     "12:00",
+     "19:00"
+    ],
+    "fest": [
+     "12:00",
+     "13:00",
+     "19:00",
+     "20:00"
+    ]
+   }
+  },
+  "obs": "La misa del sábado a las 12:00 es en inglés. El domingo, la de 12:00 es para familias con niños y la de 20:00 para jóvenes.",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://sanjuandelhospital.es/horarios/",
+  "fuente": "Web de la parroquia",
+  "idiomas": [
+   "es",
+   "en"
+  ]
+ },
+ "or14941896": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Parroquia de San Josemaría Escrivá",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [
+      "07:10",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "07:10",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "07:10",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "07:10",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "07:10",
+      "10:00",
+      "19:30"
+     ]
+    ],
+    "visp": [
+     "10:00",
+     "19:30"
+    ],
+    "fest": [
+     "10:00",
+     "11:00",
+     "12:00",
+     "13:00",
+     "19:30",
+     "20:20"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [
+      "07:10",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "07:10",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "07:10",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "07:10",
+      "10:00",
+      "19:30"
+     ],
+     [
+      "07:10",
+      "10:00",
+      "19:30"
+     ]
+    ],
+    "visp": [
+     "10:00",
+     "19:30"
+    ],
+    "fest": [
+     "10:00",
+     "11:00",
+     "12:00",
+     "13:00",
+     "19:30",
+     "20:20"
+    ]
+   }
+  },
+  "obs": "El domingo, la misa de 12:00 es para familias.",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://parroquiasanjosemaria.org/horarios-agenda/",
+  "fuente": "Web de la parroquia"
+ },
+ "ow684374205": {
+  "nota": "Valencia: horario tomado de la web oficial de la parroquia o templo el 2026-12-16.",
+  "nombre": "Parroquia de San Francisco de Borja",
+  "localidad": "Valencia",
+  "h": {
+   "inv": {
+    "lab": [
+     [],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ]
+    ],
+    "visp": [
+     "19:00"
+    ],
+    "fest": [
+     "12:00",
+     "18:00"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ],
+     [
+      "19:00"
+     ]
+    ],
+    "visp": [
+     "19:00"
+    ],
+    "fest": [
+     "12:00",
+     "18:00"
+    ]
+   }
+  },
+  "obs": "Los lunes no hay misa. El domingo a las 18:00, misa en polaco.",
+  "interpretado": true,
+  "manual": "2026-12-16",
+  "url": "https://www.parroquiasanfranciscodeborjavalencia.com/horarios/culto-ordinario",
+  "fuente": "Web de la parroquia",
+  "idiomas": [
+   "es",
+   "pl"
+  ]
  }
 }
