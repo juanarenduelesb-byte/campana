@@ -44,12 +44,34 @@ def genera():
         capas.append({'id': id_, 'tipo': tipo, 'nombre': nombre, 'n': len(I),
                       'ok': sum(1 for x in I if x.get('interpretado')), 'bbox': meta.get('bbox'),
                       'archivo': 'capas/' + id_ + '.json', 'hash': h})
+    sella_versiones(idx, {c['id']: c['hash'] for c in capas})
     out = {'v': 1, 'built': idx['built'], 'espejos': ESPEJOS,
            'cambios': 'https://hoyhaymisa.es/api/cambios', 'alabanza': 'https://hoyhaymisa.es/api/alabanza',
            'n': sum(c['n'] for c in capas), 'ok': sum(c['ok'] for c in capas), 'capas': capas}
     with open(os.path.join(OUT, 'indice.json'), 'w', encoding='utf8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     return out
+
+
+def sella_versiones(idx, hashes):
+    """La app de iOS (≥1.0.3) lee data/indice.json y vuelve a descargar una capa solo cuando cambia su
+    «actualizado» (o «built» si no lo tiene). Las ediciones a mano (manual.py, extras.py) cambian el contenido
+    sin tocar esas fechas, así que aquí se guarda el hash de cada capa y, si cambia, se pone «actualizado» a ahora.
+    La primera vez que una capa no tiene hash solo se guarda, sin cambiar su fecha (no fuerza descargas)."""
+    import datetime
+    ahora = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M')
+    cambio = False
+    for meta in idx['dioc'] + idx.get('osm', {}).get('capas', []):
+        h = hashes.get(meta['id'])
+        if not h or meta.get('hash') == h: continue
+        if meta.get('hash'): meta['actualizado'] = ahora
+        elif 'actualizado' not in meta: meta['actualizado'] = idx['built']
+        meta['hash'] = h
+        cambio = True
+    if cambio:
+        open(os.path.join(DATA, 'indice.json'), 'w', encoding='utf8').write(json.dumps(idx, ensure_ascii=False))
+        open(os.path.join(DATA, 'indice.js'), 'w', encoding='utf8').write(
+            'window.CAMPANA_IDX=' + json.dumps(idx, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
 def al_dia():
