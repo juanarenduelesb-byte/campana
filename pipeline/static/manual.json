@@ -3973,5 +3973,43 @@
    "es",
    "pl"
   ]
+ },
+ "ow555261996": {
+  "nota": "Manilva: horario de la ficha de la parroquia de San Luis (Diócesis de Málaga), 2026-12-20.",
+  "nombre": "Ermita de Nuestra Señora del Carmen (Castillo de la Duquesa)",
+  "localidad": "Castillo de la Duquesa (Manilva)",
+  "h": {
+   "inv": {
+    "lab": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "visp": [],
+    "fest": [
+     "18:00"
+    ]
+   },
+   "ver": {
+    "lab": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "visp": [],
+    "fest": [
+     "18:00"
+    ]
+   }
+  },
+  "obs": "Misa los domingos a las 18:00. Pertenece a la parroquia de San Luis de Sabinillas (951 516 512).",
+  "interpretado": true,
+  "manual": "2026-12-20",
+  "url": "https://diocesismalaga.es/parroquias/81/san-luis-san-luis-de-sabinillas",
+  "fuente": "Diócesis de Málaga"
  }
 }

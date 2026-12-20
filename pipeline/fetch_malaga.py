@@ -2,6 +2,7 @@
 Las fichas traen el horario en texto libre (INVIERNO / VERANO); aquí se interpreta
 y, si una línea no se entiende, se conserva el texto original para mostrarlo tal cual."""
 import re, time
+from norm import titulo
 from misas_lib import *
 
 BASE = 'https://diocesismalaga.es'
@@ -74,12 +75,17 @@ def parse(url, t):
     seg = L[i + 1:fin]
     h = {'inv': empty_season(), 'ver': empty_season()}
     obs, sin_interpretar = [], []
-    sea = None; texto = []
+    sea = None; texto = []; otro = None
     for l in seg:
         if re.match(r'Horarios sujetos|En "Domingos', l):
             continue
         texto.append(l)
         u = l.upper()
+        # Cabecera de otro templo (p. ej. «ERMITA DE NTRA. SRA. DEL CARMEN»): sus misas no son de la parroquia.
+        if l == u and re.match(r'^(ERMITA|CAPILLA|SANTUARIO|IGLESIA|CONVENTO|COLEGIO|RESIDENCIA|HOSPITAL|BAS[IÍ]LICA|CEMENTERIO|MONASTERIO|TEMPLO|ORATORIO)\b', u):
+            otro = titulo(l); obs.append(otro + ':'); continue
+        if otro:
+            obs.append(l.strip()); continue
         if re.match(r'^(INVIERNO|VERANO)\b', u):
             sea = 'inv' if u.startswith('INVIERNO') else 'ver'
             resto = re.sub(r'^(INVIERNO|VERANO)\s*(\([^)]*\))?[:\s]*', '', l, flags=re.I).strip()
