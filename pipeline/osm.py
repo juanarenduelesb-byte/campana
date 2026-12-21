@@ -36,7 +36,7 @@ def _pide(servidor, q):
 
 def descargar():
     """Descarga por zonas (una consulta de toda España de golpe agota el tiempo de los servidores)."""
-    todos = {}
+    todos = {}; faltan = []
     for z in ZONAS:
         ok = False
         for intento in range(2):
@@ -49,9 +49,12 @@ def descargar():
                     print('  zona', z, 'falla', srv, repr(e)[:80], flush=True); time.sleep(10)
             if ok: break
             time.sleep(60)
-        if not ok: print('  zona sin datos:', z, flush=True)
+        if not ok: print('  zona sin datos:', z, flush=True); faltan.append(z)
         time.sleep(5)
     print('Overpass: %d elementos' % len(todos), flush=True)
+    if faltan:
+        # Publicar con zonas vacías borraría provincias enteras (pasó el 21-12-2026): mejor conservar lo anterior.
+        print('Faltan %d zonas; no se publica esta descarga.' % len(faltan), flush=True); return None
     return {'elements': list(todos.values())} if len(todos) > 5000 else None
 
 # ---------- service_times (sintaxis tipo opening_hours) ----------
@@ -188,6 +191,13 @@ def main(fich=None):
         manual.aplica([x])
         grupos.setdefault(provincia_de(lon, lat, P), []).append(x)
     extras.en_grupos(grupos)
+    # Freno: si de golpe hay muchas menos iglesias que en lo publicado, la descarga venía incompleta.
+    try: antes = json.load(open(os.path.join(DATA, 'indice.json'), encoding='utf8'))['osm']['n']
+    except Exception: antes = 0
+    nuevo = sum(len(L) for L in grupos.values())
+    if antes and nuevo < antes * 0.95:
+        print('OSM: %d iglesias frente a %d publicadas (-%d %%); se conservan los datos anteriores.' % (nuevo, antes, round(100 - 100 * nuevo / antes)))
+        return 0
     os.makedirs(DATA, exist_ok=True)
     for f in os.listdir(DATA):
         if f.startswith('osm-'): os.remove(os.path.join(DATA, f))
